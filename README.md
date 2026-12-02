@@ -124,7 +124,7 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m scripts.rollout_grounded \
 | 评测与失败案例 | [对比表](outputs/stage4/comparison.md) · [完整指标](outputs/stage4/comparison.json) · [失败与恢复案例](outputs/stage4/failure_cases.jsonl) |
 | 工程验收 | [端到端审计](outputs/experiment_audit.json) |
 
-## 源码与 GitHub 提交
+## 源码与实验附件
 
 | 路径 | 内容 |
 |---|---|
@@ -134,14 +134,11 @@ CUDA_VISIBLE_DEVICES=0 .venv/bin/python -m scripts.rollout_grounded \
 | [scripts](scripts) · [configs](configs) · [tests](tests) | 环境安装、数据采样、偏好复核、训练、评测和项目自检 |
 | [docs](docs) | 两次 Goal 的设置、实验统计和失败案例 |
 
-在 GitHub 新建空仓库，复制它的 HTTPS 地址。本地工作目录已初始化 `main` 并暂存源码。从源码 ZIP 开始时，先在解压后的目录运行 `git init -b main`。首次提交需要设置 Git 姓名与邮箱，可用 GitHub 提供的 noreply 邮箱。
+从 GitHub 克隆源码和关键结果。
 
 ```bash
-git add .gitignore README.md requirements.txt src scripts configs tests docs
-git diff --cached --stat
-git commit -m "Add ReAct tool agent and DPO experiments"
-git remote add origin https://github.com/YOUR_ACCOUNT/react-dpo-tool-agent.git
-git push -u origin main
+git clone https://github.com/Ju1esZ/react-dpo-tool-agent.git
+cd react-dpo-tool-agent
 ```
 
-分阶段运行所需的模型与数据通过项目脚本准备。复核已跑实验时，可以解压分析附件，用其中的 `START_HERE.md` 和逐题轨迹重算表格。
+在 [GitHub Releases](https://github.com/Ju1esZ/react-dpo-tool-agent/releases/latest) 下载 `react-dpo-analysis.zip` 和 `react-dpo-adapters.zip`。分析包里的 `START_HERE.md` 说明如何用已跑的逐题轨迹重算表格。权重包包含两轮正式实验的 7 个 LoRA adapter。基础模型与数据通过项目脚本准备。
