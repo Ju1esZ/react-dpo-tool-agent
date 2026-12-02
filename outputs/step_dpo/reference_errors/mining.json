@@ -1,0 +1,40 @@
+{
+  "baseline_failure_contexts": 118,
+  "branch_sha256": {
+    "early": "e04d336e3fb278878b92189c62d517fa579b2401364b083fb556a859dd50d3ed",
+    "full_thought": "91c7e6d9c4d601590570812148605f85fba66388ed3d538c0249dc0698ccba3a",
+    "opening": "5f6ec59f55020a185d7c464ea14d3117ca895268c9b83357d0a19d754c82e2b5",
+    "pilot": "ab144882a634c69e908a07656b08d20c4a2c7633eac5774c5859827ff81e4a1e",
+    "unconstrained": "2a21facbe0a58ef200b64eca379942402cff9e1c7e0cf456c4b45a01c810f04e"
+  },
+  "eligible_by_profile": {
+    "early": 14,
+    "full_thought": 9,
+    "opening": 10,
+    "pilot": 13,
+    "unconstrained": 12
+  },
+  "fresh_actual_error_questions": 21,
+  "incremental_actual_error_ids": [
+    "hotpot-5a7af3ce55429931da12c99f",
+    "hotpot-5a7dd2fd5542990b8f503acb",
+    "hotpot-5a7e635955429934daa2fc18",
+    "hotpot-5a81db3d554299676cceb105",
+    "hotpot-5a8214ee554299676cceb20a",
+    "hotpot-5a89e20555429946c8d6e9f7",
+    "hotpot-5a8b76e95542995d1e6f13a6",
+    "hotpot-5a8bc2085542995d1e6f1443",
+    "hotpot-5aba664555429939ce03dcd5",
+    "hotpot-5abd8c3d55429924427fd04f",
+    "hotpot-5ac1b06655429963665198ee",
+    "hotpot-5ac415bb5542991943173906",
+    "hotpot-5ae1e1f6554299422ee996ba"
+  ],
+  "passed": true,
+  "previous_actual_error_questions": 11,
+  "replayed_sampled_actions": 42,
+  "semantic_review_sha256": {
+    "outputs/step_dpo/reference_errors/query_semantic_review.json": "cb0966f79629285b836b45554552af264ebee5b68ba9bb2632668b153238a8a1",
+    "outputs/step_dpo/reference_errors/semantic_review.json": "d432e22cc9d65a3abe0609b7d19d12545118f945909f826d775ffe316eddab1f"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "train_questions": 192,
+  "sampled_trajectories": 768,
+  "train_pipeline_successes": 580,
+  "preference_pairs": 75,
+  "paired_questions": 40,
+  "pair_counts_by_kind": {
+    "numeric": 44,
+    "qa": 31
+  },
+  "pair_counts_by_source": {
+    "builtin/arithmetic/word-problems": 38,
+    "hotpotqa/distractor/train": 31,
+    "iic/MSAgent-Bench/train/calculator-subset": 6
+  },
+  "skipped_questions": {
+    "no_positive": 60,
+    "no_eligible_rejected": 92
+  },
+  "rejection_reasons": {
+    "arg_error": 40,
+    "low_prm": 72,
+    "pipeline_failure": 32,
+    "loop_call": 6,
+    "max_steps_exceeded": 7,
+    "invalid_json": 4
+  },
+  "chosen_mean_prm": 0.938,
+  "rejected_mean_prm": 0.5645,
+  "minimum_chosen_prm": 0.62,
+  "minimum_prm_gap_for_low_prm": 0.18,
+  "preferences_sha256": "3f383c8dce1518f4626951d9e94c720e048748960ac1e7f12e8ed02fd5835356",
+  "baseline_n": 100,
+  "passed": true
+}

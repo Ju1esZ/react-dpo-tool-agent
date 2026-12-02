@@ -1,0 +1,17 @@
+{
+  "by_decision": {
+    "finish": 206,
+    "second_hop": 106
+  },
+  "evaluated": false,
+  "excluded_pair_ids": [
+    "hotpot-5a84f9655542997175ce1f3c:finish:2:0:coverage-supervised"
+  ],
+  "pairs": 312,
+  "preferences_sha256": "439307c8dcd0f4e0f2cc8f58b428ad66181d71e7c74fc837d152bdb099e9f12c",
+  "protocol_pairs": 0,
+  "rationale_review_sha256": "915d14b2b82818c0d1176f9bf9f3016ae7f8b3ede716ddd67ff86465a971a34e",
+  "retained_additions": 3,
+  "source_preferences_sha256": "846ed8f6a98f2274ac6155e9746a73a2d7e1c788bb8158176f018737ac695428",
+  "unique_questions": 47
+}

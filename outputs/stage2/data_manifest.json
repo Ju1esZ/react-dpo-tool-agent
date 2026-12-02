@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "seed": 42,
+  "smoke_n": 20,
+  "disjoint_by": [
+    "id",
+    "normalized_question"
+  ],
+  "sources": [
+    {
+      "name": "hotpot-train.parquet",
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/14f0ace3c3fac7bd86149c616b5b05d8282e5c6a/distractor/train/0000.parquet",
+      "sha256": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+      "byte_range": null
+    },
+    {
+      "name": "hotpot-validation.parquet",
+      "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/14f0ace3c3fac7bd86149c616b5b05d8282e5c6a/distractor/validation/0000.parquet",
+      "sha256": "c20b638ca82b21d04fe12e14ff417ad05153d4d215a65de54497fca4e972f7c6",
+      "byte_range": null
+    },
+    {
+      "name": "msagent-train-prefix.jsonl",
+      "url": "https://modelscope.cn/datasets/iic/MSAgent-Bench/resolve/master/train.jsonl",
+      "sha256": "b3946e36bff9564c7a4fc27b49e897b85f126503b2c1f093e4473062b8bee17a",
+      "byte_range": "0-10485759"
+    }
+  ],
+  "msagent_fallback": null,
+  "train": {
+    "n": 192,
+    "by_source": {
+      "hotpotqa/distractor/train": 136,
+      "builtin/arithmetic/word-problems": 50,
+      "iic/MSAgent-Bench/train/calculator-subset": 6
+    },
+    "by_kind": {
+      "qa": 136,
+      "numeric": 56
+    },
+    "path": "data/processed/train.jsonl",
+    "sha256": "7b4bc1107051219515c40c63d091692353578489b871e632e4005ed65e9e742a"
+  },
+  "test": {
+    "n": 100,
+    "by_source": {
+      "hotpotqa/distractor/validation": 70,
+      "builtin/arithmetic/word-problems": 30
+    },
+    "by_kind": {
+      "qa": 70,
+      "numeric": 30
+    },
+    "path": "data/processed/test.jsonl",
+    "sha256": "329ae88b8e5fb18dcb16e1527dc559236f32e95614e7611e541ab814a7e1b33c"
+  }
+}

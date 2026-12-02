@@ -1,0 +1,16 @@
+{
+  "confirmation_sha256": "076aa65e933ad7e2979c02f4d7e2a091c17f3d2443965bb35777c9694eda9674",
+  "dev_sha256": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+  "read_test_outcomes_for_selection": false,
+  "select": "Total success on the fixed development set across two seeds; then total F1; then tie order.",
+  "selection_paths": [
+    "outputs/step_dpo/hard_level/semantic_review/dpo/selection.json",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/selection.json",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_fields/selection.json"
+  ],
+  "tie_order": [
+    "full-action",
+    "targeted-forks",
+    "decision-fields"
+  ]
+}

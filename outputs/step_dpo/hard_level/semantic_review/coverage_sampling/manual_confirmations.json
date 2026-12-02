@@ -1,0 +1,66 @@
+{
+  "confirmed": [
+    {
+      "answer": "yes",
+      "evidence": [
+        {
+          "text": "He achieved a career-high doubles ranking of World No. 14 in February 2010.",
+          "title": "Franti\u0161ek \u010cerm\u00e1k"
+        },
+        {
+          "text": "currently ranked World No. 9 in doubles.",
+          "title": "Horia Tec\u0103u"
+        }
+      ],
+      "id": "hotpot-5adcfee455429947343537f8",
+      "reason": "\u010cerm\u00e1k peaked at world No. 14 in doubles. Therefore both players did not reach the top ten."
+    },
+    {
+      "answer": "Gibbons v. Ogden",
+      "evidence": [
+        {
+          "text": "granted to Congress by the Commerce Clause of the United States Constitution",
+          "title": "Gibbons v. Ogden"
+        },
+        {
+          "text": "the Second Amendment protects an individual's right to possess a firearm",
+          "title": "District of Columbia v. Heller"
+        }
+      ],
+      "id": "hotpot-5a84f9655542997175ce1f3c",
+      "reason": "The Gibbons excerpt describes commerce-clause powers. Heller considered and decided a Second Amendment question, so Gibbons does not address more amendments in the supplied evidence."
+    },
+    {
+      "answer": "Grendel",
+      "evidence": [
+        {
+          "text": "Grindylows and Jenny Greenteeth are similar water spirits.",
+          "title": "Peg Powler"
+        },
+        {
+          "text": "The name is thought to be connected to Grendel, a name or term used in \"Beowulf\"",
+          "title": "Grindylow"
+        }
+      ],
+      "id": "hotpot-5adfc38755429942ec259b3f",
+      "reason": "The question asks for the water spirit similar to Peg Powler. The excerpts identify Grindylow as that spirit and Grendel as the Beowulf comparison, not the spirit's name."
+    },
+    {
+      "answer": "Charley and the Angel",
+      "evidence": [
+        {
+          "text": "Charley and the Angel is a 1973 Disney family/comedy film",
+          "title": "Charley and the Angel"
+        },
+        {
+          "text": "Planes is a 2013 American 3D computer-animated sports comedy film",
+          "title": "Planes (film)"
+        }
+      ],
+      "id": "hotpot-5a8885b4554299206df2b2e4",
+      "reason": "The first film is dated 1973 and Planes is dated 2013. Planes was released later."
+    }
+  ],
+  "criterion": "Same matching base answer and an unambiguous factual contradiction from the shared observation. Inherited exclusions remain binding for this release.",
+  "review_sha256": "44a82782a7ac503a5d925d218cf3e84399ef9ad1df8b3b5900b53c024df23211"
+}

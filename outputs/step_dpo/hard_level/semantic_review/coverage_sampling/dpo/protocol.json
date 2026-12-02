@@ -1,0 +1,26 @@
+{
+  "beta": 0.1,
+  "chosen_action_nll": 0.1,
+  "confirmation_gate": "lower paired 95% bound above zero for both seeds on original 400",
+  "epochs": 2,
+  "input_sha256": {
+    "outputs/grounded/data/confirmation.jsonl": "883a53bf7ad912a8bee9032d3e96213840cb945371eb2519c4714c45d9039c59",
+    "outputs/grounded/data/dev.jsonl": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "outputs/grounded/data/holdout.jsonl": "ba9217fe235b5f864d0549d3b6e79369e20127bf5e07f32538fa074fbf82a85d",
+    "outputs/step_dpo/hard_level/semantic_review/complete/preferences.jsonl": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/added_preferences.jsonl": "9f935e4033f36723fcf1ffa251677a33fc27ed343904442065f278ee67e0a237",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/added_tasks.jsonl": "b053f6fc85f2799ea776677d5efa881e5e50e1eb2974628fa3b8e80582abb936",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/manifest.json": "4da124573225c06a9b11455741fd8e93a7c24c32677ab1ce7973e13111f6e752",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/preferences.jsonl": "846ed8f6a98f2274ac6155e9746a73a2d7e1c788bb8158176f018737ac695428",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/weights.json": "27267e9d04b204ed2cabde1f928711272926300b91672f8c6b000629e2cd4b69",
+    "outputs/step_dpo/hard_level/semantic_review/dpo/reference_logps.json": "016e036654cc80cc07eb17597bb54a0c7eec3d5323f99f83f65577f56b8d373a",
+    "outputs/step_dpo/hard_level/semantic_review/dpo/selection.json": "ee8a38b8cee3be5609d47cdfaac3e983162d99edf5fb85c3e2968efd9a0363ba"
+  },
+  "learning_rate": 1e-05,
+  "original_400": "previously opened; repeat before any independent confirmation",
+  "scope": "complete action DPO with per-question balancing",
+  "seeds": [
+    42,
+    43
+  ]
+}

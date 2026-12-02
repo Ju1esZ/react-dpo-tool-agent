@@ -1,0 +1,21 @@
+{
+  "grounding_failures": [
+    {
+      "claim": "Heineken is brewed in the Netherlands.",
+      "code": "1",
+      "evidence": [
+        {
+          "text": "It also brews and markets Heineken in Denmark.",
+          "title": "Royal Unibrew"
+        },
+        {
+          "text": "and Denmark where it is produced",
+          "title": "Faxe Brewery"
+        }
+      ],
+      "reason": "The question asks for a shared brewing country. The thought assigns the beers to different countries and omits the observed fact that the same Danish brewer also brews Heineken in Denmark. The Netherlands claim could be true independently, but the stated thought does not justify its Denmark answer.",
+      "task_id": "hotpot-5abea3e75542997ec76fd341"
+    }
+  ],
+  "shortlist_sha256": "f87440196b5af9bc853ba3232fc93bd5c1d8d33bd52b1ab5bb5c33b9e719eb52"
+}

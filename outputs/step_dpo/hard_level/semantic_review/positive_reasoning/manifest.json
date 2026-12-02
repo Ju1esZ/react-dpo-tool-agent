@@ -1,0 +1,17 @@
+{
+  "affected_pairs": 3,
+  "by_decision": {
+    "finish": 203,
+    "second_hop": 106
+  },
+  "evaluated": false,
+  "manual_replacements_sha256": "b2e1fe8b48bf8e18ed1268aada925777b280fa5b55638b6780024638ede57948",
+  "manual_review_sha256": "031ed22e224c566c401af6c6274e0df85bdd1ff0c9af4fe7f532a9fceb01bab8",
+  "meets_pair_budget": true,
+  "pairs": 309,
+  "preferences_sha256": "62ad86fe44d1328ff6c18a9d1724f7028aa43c49bd656209da4a5af56d5db453",
+  "removed_pairs": 3,
+  "replaced_pairs": 0,
+  "source_pairs_sha256": "439307c8dcd0f4e0f2cc8f58b428ad66181d71e7c74fc837d152bdb099e9f12c",
+  "unique_questions": 46
+}

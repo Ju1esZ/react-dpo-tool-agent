@@ -1,0 +1,36 @@
+{
+  "sampled_questions": 500,
+  "finish_evidence_questions": 499,
+  "pairs": 400,
+  "unique_questions": 291,
+  "by_decision_type": {
+    "finish": 356,
+    "second_hop": 44
+  },
+  "questions_by_decision_type": {
+    "finish": 277,
+    "second_hop": 30
+  },
+  "candidates_by_decision_type": {
+    "finish": {
+      "sampled": 1996,
+      "eligible_correct": 746,
+      "eligible_wrong": 1088,
+      "excluded_recovered_errors": 0
+    },
+    "second_hop": {
+      "sampled": 2000,
+      "eligible_correct": 1536,
+      "eligible_wrong": 452,
+      "excluded_recovered_errors": 2
+    }
+  },
+  "partial_overlap_wrong_finishes": 266,
+  "greedy_wrong_questions_covered": 48,
+  "second_hop_pairs_ranking_support_earlier": 13,
+  "protocol_pairs": 0,
+  "examples": {
+    "finish": "hotpot-5a7709b35542994aec3b71ca:finish:1:2",
+    "second_hop": "hotpot-5ae1e411554299422ee996bd:second_hop:0:1"
+  }
+}

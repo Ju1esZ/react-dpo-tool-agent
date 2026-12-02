@@ -1,0 +1,22 @@
+{
+  "flagged_actions": 66,
+  "flagged_pairs": 104,
+  "flagged_questions": 27,
+  "judges": {
+    "1": {
+      "invalid_responses": 14,
+      "valid_responses": 33
+    },
+    "2": {
+      "invalid_responses": 6,
+      "valid_responses": 41
+    }
+  },
+  "shortlist_sha256": "f87440196b5af9bc853ba3232fc93bd5c1d8d33bd52b1ab5bb5c33b9e719eb52",
+  "sources_sha256": {
+    "outputs/step_dpo/hard_level/semantic_review/positive_reasoning/judge-1.jsonl": "563235d78e97adeb34603e79fd46ea8e95da0da867179b5388135249af6e4abf",
+    "outputs/step_dpo/hard_level/semantic_review/positive_reasoning/judge-1.run.json": "d25eec89b187da8c8d21d0a46301bd196863a838696b3ff6b0a6c5c543a05f06",
+    "outputs/step_dpo/hard_level/semantic_review/positive_reasoning/judge-2.jsonl": "8fcdc5f07859698cd9f708888f3dcd41156366a64539fe025008487c977951b7",
+    "outputs/step_dpo/hard_level/semantic_review/positive_reasoning/judge-2.run.json": "d936c9f1d735c49b2b75909aa259ef725322b1c10a293c2e5d9837eeb3080717"
+  }
+}

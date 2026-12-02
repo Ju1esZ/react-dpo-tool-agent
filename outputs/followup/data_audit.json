@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "disjoint_total_questions": 700,
+  "extra_train_rollouts": 432,
+  "sets": {
+    "focused-old": {
+      "pairs": 147,
+      "audited_types": {
+        "trajectory": 75,
+        "copy_result": 36,
+        "bridge_query": 15,
+        "answer_span": 21
+      }
+    },
+    "preferences": {
+      "pairs": 193,
+      "audited_types": {
+        "trajectory": 97,
+        "answer_span": 34,
+        "copy_result": 33,
+        "bridge_query": 29
+      }
+    }
+  }
+}

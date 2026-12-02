@@ -1,0 +1,33 @@
+{
+  "answer_retention_weight": 0.5,
+  "beta": 0.3,
+  "chosen_action_nll": 0.1,
+  "chosen_floor": 0.15,
+  "epochs": 2,
+  "fork_margin": 0.5,
+  "fork_margin_weight": 4.0,
+  "independent_confirmation_trigger": "lower paired 95% bound above zero for both seeds on original 400",
+  "input_sha256": {
+    "outputs/grounded/data/confirmation.jsonl": "883a53bf7ad912a8bee9032d3e96213840cb945371eb2519c4714c45d9039c59",
+    "outputs/grounded/data/dev.jsonl": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "outputs/grounded/data/holdout.jsonl": "ba9217fe235b5f864d0549d3b6e79369e20127bf5e07f32538fa074fbf82a85d",
+    "outputs/step_dpo/hard_level/semantic_review/complete/manifest.json": "1f6ad774d9cdb8c80913a0368c05b077f4fb64cccb9c2220215efa30f258368d",
+    "outputs/step_dpo/hard_level/semantic_review/complete/preferences.jsonl": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+    "outputs/step_dpo/hard_level/semantic_review/complete/weights.json": "346b4be29541d45b9a9275b21ced81227a69531905c52359ad1d83d18faf46e9",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/fork_margin_targets.json": "44f5a8406a7f969cf347e8109d4c304d08ac0669fa68bbbf5aaabf8065c84e44",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/answer_margins.json": "1af427674a0ef5cc76a51fa2e4f1eb198a5a5184a5f125d9d4de488fe0d5a4ce",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/reference_logps.json": "e21101a82b71620679285271f2c9bd70d37edf6e8f467d5b1d07c83865313895",
+    "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/selection.json": "5b80fb53f417a4f16a9a5d74aafeea2ca57872b0d303bd1fd93753c18cf29f74"
+  },
+  "learning_rate": 1e-05,
+  "original_400": "previously opened; repeat before any fresh confirmation",
+  "prefixes": 16,
+  "questions": 11,
+  "seeds": [
+    42,
+    43
+  ],
+  "selection": "beta fixed to the earlier targeted experiment's development selection",
+  "targets": 27,
+  "workflow": "full-document BM25, precision-preserving calculator, temperature zero"
+}

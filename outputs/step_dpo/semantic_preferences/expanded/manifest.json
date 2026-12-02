@@ -1,0 +1,44 @@
+{
+  "by_decision": {
+    "finish": 315,
+    "second_hop": 10
+  },
+  "complete_action_sampled_pairs": 9,
+  "distinct_negative_answers": 159,
+  "non_boolean_abstention_rejects": 91,
+  "pair_cap_per_question": 3,
+  "pairs": 325,
+  "preferences_sha256": "00d610fd9a8c7e603ef21b956b83db99bf0c01b55eaad44fc6d042daf9e73d58",
+  "protocol_pairs": 0,
+  "replayed_actions": 500,
+  "review_counts": {
+    "accepted": 100,
+    "accepted_manual": 60,
+    "exclude_manual": 57,
+    "exclude_question": 49,
+    "excluded": 499
+  },
+  "sample_streams": {
+    "early": 2,
+    "evidence-seeded": 251,
+    "free-finish": 7,
+    "free-second_hop": 2,
+    "full_thought": 1,
+    "opening": 3,
+    "original": 55,
+    "reasoning": 4
+  },
+  "semantic_decisions_sha256": "10e4a5df8f2d8e83e8e7b4647ff6c8c82e79bf7d17aeb55123a152cd6d5353c1",
+  "sources": {
+    "outputs/step_dpo/semantic_preferences/expanded/judgement-1.jsonl": "7facff3877b2d9bc99bb5ff24787dc1d2408efe0cec707fa190088d249a11e6e",
+    "outputs/step_dpo/semantic_preferences/expanded/judgement-1.run.json": "506e7e45c248a241134fc55349672385a0512e29438406648eae000ab0201b9b",
+    "outputs/step_dpo/semantic_preferences/expanded/judgement-2.jsonl": "cc9f4db2ae6a10f72b6da2eb58a5d8f0300ec871f2a90ab4a9d59820ea332876",
+    "outputs/step_dpo/semantic_preferences/expanded/judgement-2.run.json": "72b626ecb3b4727ea1afe8c633feb0276b9a885fb1218fa1f4d07070e846b47f",
+    "outputs/step_dpo/semantic_preferences/expanded/manual_audit.json": "ce94824d5b214447dfc24bb3463fed987ef220435213976affccc7de0d066bab",
+    "outputs/step_dpo/semantic_preferences/expanded/review_pool_protocol.json": "48b622aa347e0ecd3c2405e905e2ff58031ff6bd77bcb5ca36934fab0645b899",
+    "outputs/step_dpo/semantic_preferences/manual_audit.json": "bfe7d2bda6534e14d234367124ad1a341da6daca73387749cf5c4283b3c255e0",
+    "outputs/step_dpo/semantic_preferences/manual_review.json": "0e9c2d8f50a7cea26e229b01fccc2141048a75536f8ea640a7cbddfc38f087f7"
+  },
+  "target_pairs": 325,
+  "unique_questions": 140
+}

@@ -1,0 +1,12 @@
+{
+  "by_decision": {
+    "finish": 203,
+    "second_hop": 106
+  },
+  "initial_preferences_sha256": "814a7828265d38136c1c53466f180a808b9ae7c7c0ef1a7bb830f5782d4fa589",
+  "pairs": 309,
+  "preferences_sha256": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+  "release": "outputs/step_dpo/hard_level/semantic_review/complete/manifest.json",
+  "release_sha256": "1f6ad774d9cdb8c80913a0368c05b077f4fb64cccb9c2220215efa30f258368d",
+  "unique_questions": 44
+}

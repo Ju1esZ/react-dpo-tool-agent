@@ -1,0 +1,755 @@
+{
+  "description": "Evidence-backed review of additional mixed-difficulty questions and new proposals.",
+  "confirmations": [
+    {
+      "id": "hotpot-5a73cf4e55429908901be342",
+      "answer": "Pauline Quirke",
+      "reason": "Eve Best stars in the identified series and has the requested date of birth.",
+      "evidence": [
+        {
+          "title": "Eve Best",
+          "text": "(born 31 July 1971)"
+        },
+        {
+          "title": "Lie With Me (TV series)",
+          "text": "stars Andrew Lincoln and Eve Best"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a73e03c5542993a88ae2e80",
+      "answer": "Hair Up",
+      "reason": "The soundtrack identifies the Grammy winner by title.",
+      "evidence": [
+        {
+          "title": "Trolls (soundtrack)",
+          "text": "The song \"Can't Stop the Feeling! \" was nominated for an Academy Award and won a Grammy Award"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a746dbb55429929fddd8422",
+      "answer": "not mentioned",
+      "reason": "The stadium is stated in the source for the player's team.",
+      "evidence": [
+        {
+          "title": "Caio Henrique Oliveira Silva",
+          "text": "plays for Spanish club Atlético Madrid B as an attacking midfielder"
+        },
+        {
+          "title": "Atlético Madrid B",
+          "text": "They play their home games at Cerro del Espino Stadium."
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7567915542996c70cfaef3",
+      "answer": "none of the mentioned American Idol runners-up",
+      "reason": "Alaina both recorded the song and was the specified American Idol runner-up.",
+      "evidence": [
+        {
+          "title": "Like My Mother Does",
+          "text": "Jesse Lee and Lauren Alaina in 2010 and 2011"
+        },
+        {
+          "title": "Lauren Alaina",
+          "text": "Alaina was the runner-up on the tenth season of \"American Idol\""
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a75da8c55429976ec32bc39",
+      "answer": "Kiko, Princess Akishino",
+      "reason": "The elder son is Naruhito and the reference identifies his spouse.",
+      "evidence": [
+        {
+          "title": "Naruhito, Crown Prince of Japan",
+          "text": "is the elder son of Emperor Akihito and Empress Michiko"
+        },
+        {
+          "title": "Masako, Crown Princess of Japan",
+          "text": "is the wife of Naruhito, Crown Prince of Japan"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a79922b5542994bb9457025",
+      "answer": "1923",
+      "reason": "Bea Arthur played the daughter and was born in 1922.",
+      "evidence": [
+        {
+          "title": "Bea Arthur",
+          "text": "May 13, 1922"
+        },
+        {
+          "title": "Sophia Petrillo",
+          "text": "Bea Arthur, who played her daughter Dorothy Zbornak on the show"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a077e5542990198eaf053",
+      "answer": "Far East Movement",
+      "reason": "The candidate conflates a different musical act that also worked with Axident. Riff Raff matches the Houston rapper clue.",
+      "evidence": [
+        {
+          "title": "Riff Raff (rapper)",
+          "text": "is an American rapper from Houston, Texas"
+        },
+        {
+          "title": "Axident",
+          "text": "Riff Raff and the Far East Movement"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a63645542996c55b2dd8f",
+      "answer": "Karbon Records",
+      "reason": "The band tied to John Entwistle in the evidence is The Who, originally with Brunswick in the UK. Karbon is the label of another band in the retrieved text.",
+      "evidence": [
+        {
+          "title": "John Entwistle discography",
+          "text": "For his work with The Who"
+        },
+        {
+          "title": "The Who discography",
+          "text": "they were signed originally to Brunswick Records"
+        },
+        {
+          "title": "Ghost Dance (band)",
+          "text": "record label, Karbon Records"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a68f75542996c55b2dd9a",
+      "answer": "1981",
+      "reason": "The Clash released the song and were founded in 1976.",
+      "evidence": [
+        {
+          "title": "This Is England (song)",
+          "text": "is a song by the English punk rock band The Clash"
+        },
+        {
+          "title": "The Clash",
+          "text": "were an English punk rock band formed in London in 1976"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a93a855429927d897beda",
+      "answer": "Mr. Tumnus",
+      "reason": "The specific closest-relationship clue identifies Aslan.",
+      "evidence": [
+        {
+          "title": "Lucy Pevensie",
+          "text": "Of all the Pevensie children, Lucy is the closest to Aslan."
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7b1b72554299042af8f6d3",
+      "answer": "50,000",
+      "reason": "The former Oregon coordinator's team uses a stadium documented as having 45,000 seats.",
+      "evidence": [
+        {
+          "title": "UCF Knights football",
+          "text": "the 45,000 seat Spectrum Stadium"
+        },
+        {
+          "title": "Scott Frost",
+          "text": "He was previously the offensive coordinator at the University of Oregon."
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7bc22155429927d897c035",
+      "answer": "The Indian classical dance form of Kuchipudi.",
+      "reason": "Kālidāsa's work is attributed to the Indian Puranas.",
+      "evidence": [
+        {
+          "title": "Kālidāsa",
+          "text": "His plays and poetry are primarily based on the Indian Puranas."
+        },
+        {
+          "title": "Kalidas Samman",
+          "text": "The award is named after Kālidāsa"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7df2c55542995f4f402341",
+      "answer": "The answer is not provided in the given excerpts.",
+      "reason": "The supplied text explicitly identifies the largest shareholder, and the number of employees matches.",
+      "evidence": [
+        {
+          "title": "Nordea",
+          "text": "The largest share holder of Nordea is Sampo"
+        },
+        {
+          "title": "Sampo Group",
+          "text": "Sampo Group employs nearly 6,800 employees."
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7e442c554299495941995d",
+      "answer": "The provided excerpts do not mention any games similar to My Little Flufties.",
+      "reason": "The supplied description explicitly identifies Tamagotchi as the similar game and describes its egg-shaped housing.",
+      "evidence": [
+        {
+          "title": "My Little Flufties",
+          "text": "is a 3D life simulator similar to Tamagotchi"
+        },
+        {
+          "title": "Tamagotchi",
+          "text": "are housed in a small egg-shaped computer"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7f1a8055429934daa2fcdf",
+      "answer": "1470 ft",
+      "reason": "The candidate confuses the bridge's main span with its explicitly reported total length.",
+      "evidence": [
+        {
+          "title": "Manhattan Bridge",
+          "text": "The bridge's total length is 6855 ft"
+        },
+        {
+          "title": "Bridge Plaza, Brooklyn",
+          "text": "Manhattan Bridge on the west"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a810b3b5542995ce29dcba7",
+      "answer": "no",
+      "reason": "Both film entries explicitly identify Walt Disney Pictures as distributor.",
+      "evidence": [
+        {
+          "title": "Benji the Hunted",
+          "text": "It was released by Walt Disney Pictures."
+        },
+        {
+          "title": "Winnie the Pooh (2011 film)",
+          "text": "released by Walt Disney Pictures"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a81a14f5542990a1d231e29",
+      "answer": "cousinhood",
+      "reason": "The source explicitly gives the name applied to the family because of its wealth.",
+      "evidence": [
+        {
+          "title": "Sassoon family",
+          "text": "known as \"Rothschilds of the East\" due to the great wealth they accumulated"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8620e95542994775f6070d",
+      "answer": "not found",
+      "reason": "The author is Noël Coward and his English heritage is stated.",
+      "evidence": [
+        {
+          "title": "The Rat Trap",
+          "text": "is a four-act drama by Noël Coward"
+        },
+        {
+          "title": "Noël Coward",
+          "text": "was an English playwright, composer"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8a38a95542992d82986f03",
+      "answer": "not mentioned",
+      "reason": "The band profile explicitly supplies the average at debut.",
+      "evidence": [
+        {
+          "title": "Sexy Zone",
+          "text": "When they debuted their group age average was 14.6."
+        },
+        {
+          "title": "Marius Yo",
+          "text": "a quarter Japanese, quarter Chinese and half German"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8acdb25542995153361386",
+      "answer": "Bayshore Freeway",
+      "reason": "The hairpin-turn landmark and U.S. Route 101 designation both point to Lombard Street.",
+      "evidence": [
+        {
+          "title": "Lombard Street (San Francisco)",
+          "text": "claimed as \"the crookedest street in the world\""
+        },
+        {
+          "title": "Bayshore Freeway",
+          "text": "is a part of U.S. Route 101"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8d108055429941ae14df7d",
+      "answer": "Immunology and Virology",
+      "reason": "The two fields of study are stated directly in the biochemist's profile.",
+      "evidence": [
+        {
+          "title": "Nathan O. Kaplan",
+          "text": "studied enzymology and chemotherapy"
+        },
+        {
+          "title": "Nathan O. Kaplan",
+          "text": "Kaplan participated in the Manhattan Project, and then spent a year as an instructor at Wayne State University"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8d10c65542994ba4e3dbda",
+      "answer": "The Cosmopolitan of Las Vegas",
+      "reason": "The stadium location is specified relative to Mandalay Bay and the resort height matches.",
+      "evidence": [
+        {
+          "title": "Las Vegas Stadium",
+          "text": "west of Mandalay Bay at Russell Road and Hacienda Avenue"
+        },
+        {
+          "title": "Mandalay Bay",
+          "text": "is a 43-story luxury resort and casino"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8f7992554299458435d64c",
+      "answer": "Not specified",
+      "reason": "The largest ship's tonnage appears explicitly in the supplied text.",
+      "evidence": [
+        {
+          "title": "RMS Majestic (1914)",
+          "text": "At 56,551 gross register tons, she was the largest ship in the world"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8ff9f055429916514e73f6",
+      "answer": "William DeVizia",
+      "reason": "The 1996 film in the credits is Twister, directed by Jan de Bont.",
+      "evidence": [
+        {
+          "title": "Don L. Harper",
+          "text": "\"The Rock\", \"Twister\", \"Broken Arrow\""
+        },
+        {
+          "title": "Twister (1996 film)",
+          "text": "It was directed by Jan de Bont"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a90b5755542990a984936be",
+      "answer": "The height of Dennis Schröder is not mentioned in the provided excerpts.",
+      "reason": "Both the German cover athlete and his height are given.",
+      "evidence": [
+        {
+          "title": "NBA 2K16",
+          "text": "the German version, Dennis Schröder of the Atlanta Hawks"
+        },
+        {
+          "title": "Dennis Schröder",
+          "text": "Standing at 6 ft"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab2d3fc554299340b525556",
+      "answer": "The text does not provide the nationality of the semiotician who developed the Actantial model.",
+      "reason": "The source names the creator of the model and gives his French-Lithuanian nationality.",
+      "evidence": [
+        {
+          "title": "Actantial model",
+          "text": "developed in 1966 by semiotician Algirdas Julien Greimas"
+        },
+        {
+          "title": "Algirdas Julien Greimas",
+          "text": "was a French-Lithuanian literary scientist"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab3ac2d554299753aec5981",
+      "answer": "The text does not explicitly state which former Governor of New York helped found the American Bison Society.",
+      "reason": "The two sources give the co-founder and the prior governor.",
+      "evidence": [
+        {
+          "title": "American Bison Society",
+          "text": "Hornaday and Theodore Roosevelt to help save the bison"
+        },
+        {
+          "title": "Theodore Roosevelt",
+          "text": "33rd Governor of New York from 1899 to 1900"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab3bf7e55429969a97a81a6",
+      "answer": "The text does not provide Woody Allen's birthplace.",
+      "reason": "The clue concerns singer Frank Sinatra, who was born in Hoboken.",
+      "evidence": [
+        {
+          "title": "Mia Farrow",
+          "text": "her subsequent short-lived marriage to Frank Sinatra"
+        },
+        {
+          "title": "Frank Sinatra",
+          "text": "Born in Hoboken, New Jersey"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab46d525542990594ba9c22",
+      "answer": "The elevation of the birthplace of Oscar Castro Ramirez is not provided in the given text.",
+      "reason": "The city of birth is identified and its elevation is stated.",
+      "evidence": [
+        {
+          "title": "Óscar Castro Ramírez",
+          "text": "born in Santiago (Chile) in 1947"
+        },
+        {
+          "title": "Santiago",
+          "text": "at an elevation of 520 m above mean sea level"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab960e9554299131ca42315",
+      "answer": "The answer cannot be determined from the given excerpts.",
+      "reason": "The text names Lord Byron as a patient and identifies him as the poet.",
+      "evidence": [
+        {
+          "title": "Lucca Vaya",
+          "text": "the Phanariote nobleman Alexandros Mavrokordatos, and Lord Byron"
+        },
+        {
+          "title": "Lord Byron",
+          "text": "commonly known simply as Lord Byron"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab9677a554299131ca4232d",
+      "answer": "The distribution frequency is not mentioned in the provided excerpts.",
+      "reason": "Both periodicals are described as bimonthly.",
+      "evidence": [
+        {
+          "title": "The Believer (magazine)",
+          "text": "is a bi-monthly magazine"
+        },
+        {
+          "title": "Jack and Jill (magazine)",
+          "text": "is an American bimonthly magazine"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab9b4bd554299743d22ebb6",
+      "answer": "Enterprise Airlines",
+      "reason": "The destination and airline are given together.",
+      "evidence": [
+        {
+          "title": "DeKalb–Peachtree Airport",
+          "text": "airline service with Ultimate Air Shuttle to Cincinnati"
+        },
+        {
+          "title": "Ultimate Air Shuttle",
+          "text": "is an airline based in Cincinnati, Ohio"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abe3b835542993f32c2a0b5",
+      "answer": "no",
+      "reason": "One is described as a writer and the other as a novelist and playwright.",
+      "evidence": [
+        {
+          "title": "Will Durant",
+          "text": "was an American writer, historian, and philosopher"
+        },
+        {
+          "title": "Samuel Beckett",
+          "text": "was an Irish avant-garde novelist, playwright"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abf107a5542997719eab657",
+      "answer": "Neither Bougainvillea nor Mimetes are explicitly stated as types of vine in the provided excerpts.",
+      "reason": "The first genus is explicitly described as including ornamental vines.",
+      "evidence": [
+        {
+          "title": "Bougainvillea",
+          "text": "is a genus of thorny ornamental vines"
+        },
+        {
+          "title": "Mimetes",
+          "text": "is a genus of plants in the large family Proteaceae"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac28ab35542992f1f2b38f3",
+      "answer": "Maryland",
+      "reason": "CSX owns the line and the headquarters is in Florida.",
+      "evidence": [
+        {
+          "title": "Russell Subdivision",
+          "text": "is a railroad line owned by CSX Transportation"
+        },
+        {
+          "title": "CSX Transportation",
+          "text": "the railroad is headquartered in Jacksonville, Florida"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac3b671554299204fd21e13",
+      "answer": "Michael Florin Dente",
+      "reason": "The speech location is the Lincoln Memorial, whose architect is named.",
+      "evidence": [
+        {
+          "title": "Lincoln Memorial",
+          "text": "The architect was Henry Bacon"
+        },
+        {
+          "title": "King Kennedy",
+          "text": "\"I Have A Dream\" speech on the steps of the Lincoln Memorial"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac4004b5542997ea680c9ac",
+      "answer": "Louvin",
+      "reason": "The question explicitly requests the legal surname rather than the stage surname.",
+      "evidence": [
+        {
+          "title": "The Louvin Brothers",
+          "text": "Ira Lonnie Loudermilk (1924–1965) and Charlie Elzer Loudermilk"
+        },
+        {
+          "title": "The Louvin Brothers",
+          "text": "better known as Ira and Charlie Louvin"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac415ed5542991943173907",
+      "answer": "The Crying of Lot 49",
+      "reason": "The relevant publication dates are 1964 and 2006. The candidate is outside both options.",
+      "evidence": [
+        {
+          "title": "Focus (board game)",
+          "text": "first published in 1964 by Kosmos"
+        },
+        {
+          "title": "Thurn and Taxis (board game)",
+          "text": "published in 2006 by Hans im Glück"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac531505542996feb3fea1c",
+      "answer": "The text does not provide the current number of members in the Maine Senate.",
+      "reason": "The Maine Senate description explicitly gives 35 members.",
+      "evidence": [
+        {
+          "title": "Maine Senate",
+          "text": "The Senate currently consists of 35 members"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5adbfc9355429947ff173897",
+      "answer": "But It's Better If You Do",
+      "reason": "The supplied profile explicitly identifies the single on which Lauren Pritchard featured.",
+      "evidence": [
+        {
+          "title": "Lolo (singer)",
+          "text": "featured on the single \"Miss Jackson\""
+        },
+        {
+          "title": "Panic! at the Disco",
+          "text": "Founded by childhood friends Ryan Ross, Spencer Smith, Brent Wilson and Urie"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5adc0c5355429947ff1738dd",
+      "answer": "Irish theatre",
+      "reason": "Rose Hill voiced the mother and the question asks her television series.",
+      "evidence": [
+        {
+          "title": "Footfalls",
+          "text": "Rose Hill voiced the mother"
+        },
+        {
+          "title": "Rose Hill (actress)",
+          "text": "known for her role as Madame Fanny La Fan in the British television series"
+        }
+      ]
+    }
+  ],
+  "excluded_questions": [
+    {
+      "id": "hotpot-5a77a67c55429967ab105216",
+      "reason": "The station served both the Virginian and Norfolk and Western railroads. The regional and association clues are not sufficiently discriminating to reject the other operator.",
+      "evidence": [
+        {
+          "title": "Norfolk Terminal Station",
+          "text": "provided offices for the Norfolk and Western Railway"
+        },
+        {
+          "title": "Virginian Railway",
+          "text": "was a Class I railroad located in Virginia and West Virginia"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7e43765542994959419958",
+      "reason": "The game includes characters from several series. The question provides no clue that singles out Jonas.",
+      "evidence": [
+        {
+          "title": "Disney Channel All Star Party",
+          "text": "This game uses characters, games, and stages from \"Phineas and Ferb\", \"Jonas\", \"Sonny with a Chance\""
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a881bbf55429938390d3ee1",
+      "reason": "The record identifies a theatrical release for the film. The stated channel is associated with the parent animated series.",
+      "evidence": [
+        {
+          "title": "The Powerpuff Girls Movie",
+          "text": "based on the Cartoon Network animated television series"
+        },
+        {
+          "title": "The Powerpuff Girls Movie",
+          "text": "was released in theaters on July 3, 2002"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8a728b5542992d82986f23",
+      "reason": "The word 'only' extends the reference beyond what the evidence establishes. The sources describe Rubin for three preceding albums and name another co-producer on a track.",
+      "evidence": [
+        {
+          "title": "The Hunting Party (album)",
+          "text": "after producing the band's previous three studio albums"
+        },
+        {
+          "title": "Final Masquerade",
+          "text": "co-produced by Emile Haynie"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8ad8135542992d82986f9a",
+      "reason": "X1, X3 and X4 all have the named drive system, and the supplied evidence classifies them as compact luxury crossover SUVs.",
+      "evidence": [
+        {
+          "title": "BMW xDrive",
+          "text": "found on the BMW X1, X3, X4"
+        },
+        {
+          "title": "BMW X1",
+          "text": "is a compact luxury crossover SUV"
+        },
+        {
+          "title": "BMW X4",
+          "text": "is a compact luxury crossover SUV"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abeb4ef5542997ec76fd356",
+      "reason": "The evidence lists multiple private-rank Marines who raised the flag, including the candidate as well as the reference.",
+      "evidence": [
+        {
+          "title": "Flags of Our Fathers",
+          "text": "Ira Hayes, Mike Strank, Harlon Block, and Franklin Sousley"
+        },
+        {
+          "title": "Flags of Our Fathers",
+          "text": "the rest were Privates in the Marines"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abebc855542993fe9a41d3b",
+      "reason": "The question does not distinguish members of an American rock band, and the evidence names multiple musicians.",
+      "evidence": [
+        {
+          "title": "Alice in Chains",
+          "text": "guitarist/vocalist Jerry Cantrell and drummer Sean Kinney"
+        },
+        {
+          "title": "Mike Starr (musician)",
+          "text": "the original bassist in Alice in Chains"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac2764a55429921a00aaf87",
+      "reason": "The sources describe the order in which a single school's football team joined conferences, not an institutional predecessor of the Atlantic 10.",
+      "evidence": [
+        {
+          "title": "Boston University Terriers football",
+          "text": "were members of the Yankee Conference and later the Atlantic 10 Conference"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac50a0655429924173fb578",
+      "reason": "The reference senator was born in Brooklyn but represents Long Island and Brookhaven. The phrase 'from Brooklyn' does not specify birthplace or constituency.",
+      "evidence": [
+        {
+          "title": "Kenneth LaValle",
+          "text": "born May 22, 1939 in Brooklyn, New York"
+        },
+        {
+          "title": "Kenneth LaValle",
+          "text": "the five East End towns of Long Island"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae687155542996d980e7be2",
+      "reason": "The source identifies Tony Thompson as the challenger twice against Klitschko. The question reverses the relationship.",
+      "evidence": [
+        {
+          "title": "Malik Scott",
+          "text": "holds notable wins over former world heavyweight title challengers Alex Leapai and Tony Thompson"
+        },
+        {
+          "title": "Tony Thompson (boxer)",
+          "text": "He has challenged twice for unified world heavyweight titles"
+        }
+      ]
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "hotpot-5a8f83d555429918e830d24a",
+      "answer": "Jing Ti",
+      "reason": "This appears to be a truncation or spelling variant of the same person, not a separable person.",
+      "evidence": [
+        {
+          "title": "Jing Tian",
+          "text": "Jing Tian (born 21 July 1988) is a Chinese actress"
+        }
+      ]
+    }
+  ]
+}

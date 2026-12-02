@@ -1,0 +1,16 @@
+{
+  "count": 500,
+  "counts": {
+    "annotated_evidence_teacher": 500,
+    "base_greedy_errors_covered": 118
+  },
+  "demonstrations_sha256": "6892f7e3977e87fb37e6d634681c7abc235e05ac1373d2a74bb078a6a6a9721f",
+  "source_sha256": {
+    "outputs/step_dpo/data/train.jsonl": "d664260191438940e73d7c5941b50f32496f8ad3ae5c7139a09577a7dfa0478d",
+    "outputs/step_dpo/seed_decisions.jsonl": "63e2245dfd7b33b060e2c8ac93349ece86edb3baf214f3dde0aa13a74cfe22c8",
+    "outputs/step_dpo/supervised_bridge/teacher-0.jsonl": "2b09560cac910d55f20bf76f5e5bf3cd47ef4683e0a872835c152b126fc0d040",
+    "outputs/step_dpo/supervised_bridge/teacher-0.run.json": "c534a3db6cb42342f344b0799ac3b87bff913a18d96f936e0997d9fb3e267d67",
+    "outputs/step_dpo/supervised_bridge/teacher-1.jsonl": "462a03cb87bfd38dda8cc57cf0889e1a4771873421208b1dfa45415e2b3303de",
+    "outputs/step_dpo/supervised_bridge/teacher-1.run.json": "ff8d719fe46dfc4515b63c219af06dffd378a780f884ec327833c843625dd98c"
+  }
+}

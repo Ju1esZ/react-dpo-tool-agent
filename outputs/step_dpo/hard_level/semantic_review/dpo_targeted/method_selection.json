@@ -1,0 +1,24 @@
+{
+  "method": "targeted-forks",
+  "metrics": {
+    "decision-fields": {
+      "beta": 0.3,
+      "selection_sha256": "8c3a12d88aa32cec11392997f695a2672e48a71107c8871cfb07143ca996edfb",
+      "total_f1": 1.7317654567654568,
+      "total_success": 151
+    },
+    "full-action": {
+      "beta": 0.1,
+      "selection_sha256": "ee8a38b8cee3be5609d47cdfaac3e983162d99edf5fb85c3e2968efd9a0363ba",
+      "total_f1": 1.7248174048174048,
+      "total_success": 150
+    },
+    "targeted-forks": {
+      "beta": 0.3,
+      "selection_sha256": "5b80fb53f417a4f16a9a5d74aafeea2ca57872b0d303bd1fd93753c18cf29f74",
+      "total_f1": 1.7318693528693527,
+      "total_success": 152
+    }
+  },
+  "protocol_sha256": "f73962280a3f4c7fb7b31feb011e64820667976fd0c99e5cf4c1ff67d17a2a69"
+}

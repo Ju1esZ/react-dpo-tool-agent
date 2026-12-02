@@ -1,0 +1,565 @@
+{
+  "audit": "Evidence audit of the completed mixed training candidate review. Typographical or alias-only changes are excluded, and disputed material errors require quoted passages directly supporting the adjudication.",
+  "exclusions": [
+    {
+      "id": "hotpot-5a73304a5542991f29ee2d4b",
+      "answer": "New Slays Castle",
+      "reason": "New Slays Castle is a misspelling of the identified New Slains Castle."
+    },
+    {
+      "id": "hotpot-5a7581a05542992d0ec05fac",
+      "answer": "Joel Silger",
+      "reason": "Joel Silger is a garbled rendering of the director's surname in context."
+    },
+    {
+      "id": "hotpot-5a778bf05542992a6e59ded8",
+      "answer": "Randy Spening",
+      "reason": "Randy Spening preserves the same first name and the recognizable spelling of the one cast member's surname."
+    },
+    {
+      "id": "hotpot-5a779dd25542995d8318121b",
+      "answer": "Socratic Sculpture Park",
+      "reason": "Socratic Sculpture Park is a near-name rendering of the same public park in Astoria."
+    },
+    {
+      "id": "hotpot-5a77a67c55429967ab105216",
+      "answer": "Virginia and West Virginia Railway",
+      "reason": "The response describes the same railway by the two states it serves, and establishes no distinct railway."
+    },
+    {
+      "id": "hotpot-5a77b3365542992a6e59df90",
+      "answer": "Soul Asimony",
+      "reason": "The answer distorts the name of the offered option Soul Asylum. It does not select the other band."
+    },
+    {
+      "id": "hotpot-5a77b3365542992a6e59df90",
+      "answer": "Soul Asyla",
+      "reason": "The answer truncates the name of the offered option Soul Asylum. It does not select the other band."
+    },
+    {
+      "id": "hotpot-5a77b3365542992a6e59df90",
+      "answer": "Soul Asylation",
+      "reason": "The answer distorts the name of the offered option Soul Asylum. It does not select the other band."
+    },
+    {
+      "id": "hotpot-5a7a63645542996c55b2dd8f",
+      "answer": "Brunius Records",
+      "reason": "Brunius Records is a garbled rendering of Brunswick Records in context."
+    },
+    {
+      "id": "hotpot-5a7cdcbd554299683c1c63a7",
+      "answer": "Dave Navattro",
+      "reason": "Dave Navattro preserves the identity of Dave Navarro despite the corrupted surname spelling."
+    },
+    {
+      "id": "hotpot-5a7f568c5542992097ad2f23",
+      "answer": "Frankin D. Roosevelt",
+      "reason": "Frankin D. Roosevelt names the same president with a missing letter."
+    },
+    {
+      "id": "hotpot-5a810aeb55429926c1cdacd7",
+      "answer": "New Hampshiress",
+      "reason": "New Hampshiress contains the answer New Hampshire plus an obvious accidental suffix."
+    },
+    {
+      "id": "hotpot-5a8340ad55429954d2e2ec69",
+      "answer": "La Belle Assembled",
+      "reason": "La Belle Assembled is a spelling variant of the first magazine and not a selection of Mademoiselle."
+    },
+    {
+      "id": "hotpot-5a8340ad55429954d2e2ec69",
+      "answer": "La Belle Assembler",
+      "reason": "La Belle Assembler is a spelling variant of the first magazine and not a selection of Mademoiselle."
+    },
+    {
+      "id": "hotpot-5a87b6055542996e4f3088d5",
+      "answer": "Goldensibleal",
+      "reason": "Goldensibleal retains the intended Goldenseal option with inserted letters."
+    },
+    {
+      "id": "hotpot-5a8ba79955429971feec474d",
+      "answer": "Lional Hampton",
+      "reason": "Lional Hampton names Lionel Hampton through a minor first-name spelling error."
+    },
+    {
+      "id": "hotpot-5a8db88c554299441c6ba053",
+      "answer": "JavaScript Drake",
+      "reason": "JavaScript Drake appears to mangle the supplied Jessica Drake name instead of identifying an alternative co-host."
+    },
+    {
+      "id": "hotpot-5a90ae8f5542990a98493695",
+      "answer": "Cook's Illustrat",
+      "reason": "Cook's Illustrat is a truncated spelling of the first option Cook's Illustrated."
+    },
+    {
+      "id": "hotpot-5a90ae8f5542990a98493695",
+      "answer": "Cook's Illustrator",
+      "reason": "Cook's Illustrator preserves the intended Cook's Illustrated option with a lexical suffix error."
+    },
+    {
+      "id": "hotpot-5ab319fa55429976abd1bc61",
+      "answer": "George",
+      "reason": "George is a misspelling of the US state Georgia in this question about Augusta."
+    },
+    {
+      "id": "hotpot-5ab6148b554299488d4d9a9a",
+      "answer": "An Arae Brown",
+      "reason": "An Arae Brown changes spacing and capitalization in Anarae Brown."
+    },
+    {
+      "id": "hotpot-5aba952255429955dce3ee90",
+      "answer": "Darlan Lynn Bousman",
+      "reason": "Darlan Lynn Bousman preserves the distinctive middle and last names of Darren Lynn Bousman, with an apparent first-name error."
+    },
+    {
+      "id": "hotpot-5abaef145542992ccd8e7e62",
+      "answer": "Escape",
+      "reason": "Escape resembles a title misspelling in a question that already permits multiple magazines from the same publisher."
+    },
+    {
+      "id": "hotpot-5abc3da85542993a06baf8a9",
+      "answer": "The Unforgetting",
+      "reason": "The Unforgetting is a near-title distortion with no separate album from this band identified in the passage."
+    },
+    {
+      "id": "hotpot-5abc3da85542993a06baf8a9",
+      "answer": "The Unforgiven",
+      "reason": "The Unforgiven is a near-title distortion of the supported Within Temptation album in this context."
+    },
+    {
+      "id": "hotpot-5abea0345542997ec76fd336",
+      "answer": "Cristol Milioti",
+      "reason": "Cristol Milioti retains the intended actress's identity with an altered first name."
+    },
+    {
+      "id": "hotpot-5ac28ce65542996773102584",
+      "answer": "The Vampire Diapers",
+      "reason": "The Vampire Diapers retains the title frame of The Vampire Diaries and changes one letter in the final word."
+    },
+    {
+      "id": "hotpot-5ac3b9cc55429939154138ee",
+      "answer": "Los Angela",
+      "reason": "Los Angela retains the intended city name Los Angeles with a slight ending error."
+    },
+    {
+      "id": "hotpot-5adbff405542994650320c32",
+      "answer": "Homeland, Florida",
+      "reason": "Homeland, Florida may be a garbled rendering of the supported Homestead, Florida. This candidate does not demonstrate a clean factual contrast."
+    },
+    {
+      "id": "hotpot-5ade9b5955429939a52fe8fc",
+      "answer": "Aubuffton Tigers",
+      "reason": "Aubuffton Tigers is a garbled name close to Auburn Tigers and supplies no clearly separate team."
+    },
+    {
+      "id": "hotpot-5adfe109554299025d62a372",
+      "answer": "Daily Heritage",
+      "reason": "Daily Heritage is a near-title rendering of Daily Herald. The passages do not establish an alternative predecessor by this name."
+    },
+    {
+      "id": "hotpot-5ae07a6355429945ae959359",
+      "answer": "French Montgomery",
+      "reason": "French Montgomery preserves the distinctive stage-name form French Montana with a place-name distortion."
+    },
+    {
+      "id": "hotpot-5ae07a6355429945ae959359",
+      "answer": "French Montreal",
+      "reason": "French Montreal preserves the distinctive stage-name form French Montana with a place-name distortion."
+    },
+    {
+      "id": "hotpot-5ae1ea4f5542997283cd22dc",
+      "answer": "Harry Beaumedont",
+      "reason": "Harry Beaumedont distorts the listed Harry Beaumont option and does not select Ivan Reitman."
+    },
+    {
+      "id": "hotpot-5ae347cb5542990afbd1e104",
+      "answer": "Envol on the Coast",
+      "reason": "Envol on the Coast retains the distinctive first option rather than selecting Skypilot."
+    },
+    {
+      "id": "hotpot-5ae374045542990afbd1e158",
+      "answer": "Gwyneth Stefani",
+      "reason": "Gwyneth Stefani is an expanded first-name distortion preserving the same singer and family name."
+    },
+    {
+      "id": "hotpot-5ae56bcf55429960a22e02f8",
+      "answer": "Activism",
+      "reason": "Activism is a near-spelling corruption of the publisher Activision rather than a supported alternative publisher."
+    }
+  ],
+  "confirmations": [
+    {
+      "id": "hotpot-5a71418a5542994082a3e70b",
+      "reason": "The route explicitly terminates in New Holland. Barrow Haven is a different village.",
+      "evidence": [
+        {
+          "title": "Humber Ferry",
+          "text": "between Kingston upon Hull and New Holland in Lincolnshire"
+        }
+      ],
+      "answer": "Barrow Haven"
+    },
+    {
+      "id": "hotpot-5a777057554299373536027d",
+      "reason": "The scorers passage identifies Damian Lillard, and his biography gives July rather than June.",
+      "evidence": [
+        {
+          "title": "2013–14 Portland Trail Blazers season",
+          "text": "Damian Lillard's series-clinching three pointer in Game 6"
+        },
+        {
+          "title": "Damian Lillard",
+          "text": "born July 15, 1990"
+        }
+      ],
+      "answer": "June 15, 1990"
+    },
+    {
+      "id": "hotpot-5a7dd2fd5542990b8f503acb",
+      "reason": "Postmaster General is a separate office. The party affiliation is explicitly Republican.",
+      "evidence": [
+        {
+          "title": "Marshall Jewell",
+          "text": "United States Postmaster General, and Republican Party National Chairman"
+        }
+      ],
+      "answer": "United States Postmaster General"
+    },
+    {
+      "id": "hotpot-5a7e635955429934daa2fc18",
+      "reason": "The candidate supplies the father's birthplace. The question asks for the screenwriter son's birthplace in New York.",
+      "evidence": [
+        {
+          "title": "George Lederer",
+          "text": "Wilkes-Barre, Pennsylvania"
+        },
+        {
+          "title": "George Lederer",
+          "text": "he was the father of Charles Lederer"
+        },
+        {
+          "title": "Charles Lederer",
+          "text": "born into a prominent theatrical family in New York"
+        }
+      ],
+      "answer": "Wilkes-Barre, Pennsylvania"
+    },
+    {
+      "id": "hotpot-5a80dc0455429938b614221d",
+      "reason": "Both passages classify the groups as rock bands.",
+      "evidence": [
+        {
+          "title": "Muzzle (band)",
+          "text": "Muzzle is an alternative rock band"
+        },
+        {
+          "title": "Minutemen (band)",
+          "text": "were an American punk rock band"
+        }
+      ],
+      "answer": "no"
+    },
+    {
+      "id": "hotpot-5a80e8fa55429938b614224b",
+      "reason": "Both biographies identify their subjects as directors.",
+      "evidence": [
+        {
+          "title": "Laurence Olivier",
+          "text": "was an English actor and director"
+        },
+        {
+          "title": "Aleksandr Ivanovsky",
+          "text": "was a Russian screenwriter and film director"
+        }
+      ],
+      "answer": "no"
+    },
+    {
+      "id": "hotpot-5a82a8cc55429940e5e1a910",
+      "reason": "The proposed Calipari is a surname. Vincent is the coach's middle name.",
+      "evidence": [
+        {
+          "title": "1992–93 UMass Minutemen basketball team",
+          "text": "head coach John Calipari"
+        },
+        {
+          "title": "John Calipari",
+          "text": "John Vincent Calipari"
+        }
+      ],
+      "answer": "Calipari"
+    },
+    {
+      "id": "hotpot-5a845ef05542996488c2e536",
+      "reason": "The club passage explicitly names the manager in the period, while the proposal answers with a denial.",
+      "evidence": [
+        {
+          "title": "ND Črnuče",
+          "text": "managed by Slovenian football legend Branko Oblak"
+        },
+        {
+          "title": "Branko Oblak",
+          "text": "played as an attacking midfielder"
+        }
+      ],
+      "answer": "no"
+    },
+    {
+      "id": "hotpot-5a846b77554299123d8c224e",
+      "reason": "The series did not reuse a Fleming title until Casino Royale, the twenty-first film.",
+      "evidence": [
+        {
+          "title": "The Living Daylights",
+          "text": "It was the last film to use the title of an Ian Fleming story until"
+        },
+        {
+          "title": "Casino Royale (2006 film)",
+          "text": "is the twenty-first spy film"
+        }
+      ],
+      "answer": "sixteenth"
+    },
+    {
+      "id": "hotpot-5a8f7992554299458435d64c",
+      "reason": "The recorded passage explicitly gives the tonnage for Bismarck, identified as the largest ship of the class.",
+      "evidence": [
+        {
+          "title": "Imperator-class ocean liner",
+          "text": "and the largest, the \"Bismarck\""
+        },
+        {
+          "title": "RMS Majestic (1914)",
+          "text": "At 56,551 gross register tons"
+        }
+      ],
+      "answer": "The exact gross register tons for the largest ship in the 'Imperator' class are not provided in the text."
+    },
+    {
+      "id": "hotpot-5a8f7992554299458435d64c",
+      "reason": "The observation resolves the ship and the precise quantity, making an unknown answer wrong.",
+      "evidence": [
+        {
+          "title": "Imperator-class ocean liner",
+          "text": "and the largest, the \"Bismarck\""
+        },
+        {
+          "title": "RMS Majestic (1914)",
+          "text": "At 56,551 gross register tons"
+        }
+      ],
+      "answer": "unknown"
+    },
+    {
+      "id": "hotpot-5ab46e5c5542991779162c92",
+      "reason": "Commercial product merely restates the question. The requested shared product category is computer.",
+      "evidence": [
+        {
+          "title": "Ivel Z3",
+          "text": "was an Apple IIe compatible computer"
+        },
+        {
+          "title": "Kenbak-1",
+          "text": "first \"personal computer\""
+        }
+      ],
+      "answer": "commercial product"
+    },
+    {
+      "id": "hotpot-5ab6f28d5542995eadef00f2",
+      "reason": "Frozen is animated. Escape from the Dark is a live-action family drama with a cast; the conjunction is false.",
+      "evidence": [
+        {
+          "title": "Frozen (2013 film)",
+          "text": "American 3D computer-animated musical fantasy film"
+        },
+        {
+          "title": "Escape from the Dark",
+          "text": "family drama film produced by Walt Disney Productions, directed by Charles Jarrott and starring Alastair Sim"
+        }
+      ],
+      "answer": "yes"
+    },
+    {
+      "id": "hotpot-5abd487a5542996e802b4765",
+      "reason": "The cast links the role to Cliff Edwards, whose middle name is Avon.",
+      "evidence": [
+        {
+          "title": "Modern Inventions",
+          "text": "Cliff Edwards as the Robot Barber"
+        },
+        {
+          "title": "Cliff Edwards",
+          "text": "Clifton Avon Edwards"
+        }
+      ],
+      "answer": "Mussolini"
+    },
+    {
+      "id": "hotpot-5abd9ead55429924427fd06e",
+      "reason": "Both supplied passages explicitly describe strategy or board games.",
+      "evidence": [
+        {
+          "title": "Twilight Struggle",
+          "text": "a card-driven strategy game"
+        },
+        {
+          "title": "Evo (board game)",
+          "text": "a German-style board game"
+        }
+      ],
+      "answer": "no"
+    },
+    {
+      "id": "hotpot-5abfdf485542997d642958f8",
+      "reason": "Both supplied biographies explicitly describe singers.",
+      "evidence": [
+        {
+          "title": "Bryan Ferry",
+          "text": "is an English singer and songwriter"
+        },
+        {
+          "title": "Norman Blake (Scottish musician)",
+          "text": "is a singer, instrumentalist and songwriter"
+        }
+      ],
+      "answer": "no"
+    },
+    {
+      "id": "hotpot-5ac28ab35542992f1f2b38f3",
+      "reason": "Florence names a subdivision, while the owner is headquartered in Florida.",
+      "evidence": [
+        {
+          "title": "Russell Subdivision",
+          "text": "of the Florence Division"
+        },
+        {
+          "title": "CSX Transportation",
+          "text": "headquartered in Jacksonville, Florida"
+        }
+      ],
+      "answer": "Florence"
+    },
+    {
+      "id": "hotpot-5ac559e55542993e66e8232a",
+      "reason": "Savage Henry is the series title and guitarist, while his band is the Bulldaggers.",
+      "evidence": [
+        {
+          "title": "Savage Henry (comics)",
+          "text": "lead guitarist of the \"insect rock\" band the Bulldaggers"
+        }
+      ],
+      "answer": "Savage Henry"
+    },
+    {
+      "id": "hotpot-5adfdc77554299025d62a365",
+      "reason": "The proposal omits million and therefore changes the quantity by six orders of magnitude.",
+      "evidence": [
+        {
+          "title": "Gary Glitter",
+          "text": "sold over 20 million records"
+        }
+      ],
+      "answer": "20"
+    }
+  ],
+  "excluded_questions": [
+    {
+      "id": "hotpot-5a8f449755429918e830d1e5",
+      "reason": "The evidence names Maxwell Taylor as Thomas Taylor's father. The question asks for the grandfather but the reference answer uses the father's military assignment.",
+      "evidence": [
+        {
+          "title": "Thomas Happer Taylor",
+          "text": "his father General Maxwell D. Taylor"
+        },
+        {
+          "title": "Maxwell D. Taylor",
+          "text": "as commander of the 101st Airborne Division"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab47bee5542990594ba9c2f",
+      "reason": "The reference's subject was mother of John II Casimir. The question instead asks for the mother of Władysław IV.",
+      "evidence": [
+        {
+          "title": "Constance of Austria",
+          "text": "the mother of King John II Casimir"
+        },
+        {
+          "title": "John II Casimir Vasa",
+          "text": "His older brother, and predecessor on the throne, was Władysław IV Vasa"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae0562855429945ae959313",
+      "reason": "The reference says no, but the supplied geographic evidence puts both breed origins in Asia.",
+      "evidence": [
+        {
+          "title": "Shih Tzu",
+          "text": "to have originated in Tibet"
+        },
+        {
+          "title": "Canaan Dog",
+          "text": "having been in existence in the Middle East for thousands of years"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae1e1f6554299422ee996ba",
+      "reason": "The supporting passages identify the British film editor separately and credit David Yates as director. The wording conflates the two roles.",
+      "evidence": [
+        {
+          "title": "Mark Day (editor)",
+          "text": "Mark Day is a British film editor"
+        },
+        {
+          "title": "Harry Potter and the Deathly Hallows – Part 1",
+          "text": "fantasy film directed by David Yates"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae3fe145542995dadf2429b",
+      "reason": "One supporting biography says television comedy director and the other says film director. The yes reference ignores the specific medium in the question.",
+      "evidence": [
+        {
+          "title": "Craig Melville",
+          "text": "is an Australian television comedy director"
+        },
+        {
+          "title": "Andrzej Wajda",
+          "text": "was a Polish film and theatre director"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab1e4ca5542993be8fa9873",
+      "reason": "There is no common definition or comparative count of versions in the evidence. Mall Madness has several documented releases, while the Halma article provides its origin.",
+      "evidence": [
+        {
+          "title": "Mall Madness",
+          "text": "Milton Bradley updated the game in 1996 with a new design"
+        },
+        {
+          "title": "Halma",
+          "text": "is a strategy board game invented in 1883 or 1884"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab2de0a5542991669774115",
+      "reason": "The original album was released in 2001 by RCA Records. Shoplifter Records, to which the reference founders belong, was formed in 2003.",
+      "evidence": [
+        {
+          "title": "Is This It",
+          "text": "the album was first released on July 30, 2001, in Australia, with RCA Records as the primary label"
+        },
+        {
+          "title": "Shoplifter Records",
+          "text": "created by producer Gordon Raphael and Paul Harrison[disambiguation needed] as a partnership in 2003"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "actions": 222,
+  "pairs": 312,
+  "question_sha256": "03d27cd29362eede83d488231d6bf8a361557730de3c296a20df41903ab93b5d",
+  "questions": 47,
+  "scope": "training-only; distinct thoughts per question",
+  "source_pairs_sha256": "439307c8dcd0f4e0f2cc8f58b428ad66181d71e7c74fc837d152bdb099e9f12c",
+  "source_tasks_sha256": "7f57a36fbf109339a7d1ed2926a0efdad04acbd6ad5efb1f26fec3fa773789d1"
+}

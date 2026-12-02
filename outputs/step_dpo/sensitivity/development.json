@@ -1,0 +1,37 @@
+{
+  "passed_dev_gate": true,
+  "dev_sha256": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+  "metrics": {
+    "42": {
+      "prior_1e5_success": 77,
+      "rate_2e5_success": 78,
+      "n": 100,
+      "f1": 0.8841226551226552,
+      "chosen_logp_delta_last_20": -0.3926474836965402,
+      "rejected_logp_delta_last_20": -6.947175900141399,
+      "adapter_sha256": "c6ba1d675b667ceda6b0e94c002a03d7281ab4315c9563e536dce68000d7a0de"
+    },
+    "43": {
+      "prior_1e5_success": 77,
+      "rate_2e5_success": 78,
+      "n": 100,
+      "f1": 0.8841226551226552,
+      "chosen_logp_delta_last_20": -0.5205148120100299,
+      "rejected_logp_delta_last_20": -7.103546768426895,
+      "adapter_sha256": "fb9a8c81bdac564ddea9b16f3112173f9db05656025db69f9d68a367cf3667f8"
+    }
+  },
+  "protocol": {
+    "beta": 0.3,
+    "learning_rate": 2e-05,
+    "seeds": [
+      42,
+      43
+    ],
+    "epochs": 2,
+    "chosen_nll_weight": 0.1,
+    "rationale": "Use the other allowed learning rate at the beta selected before opening the original blind results.",
+    "screening": "Use only the existing 100-question dev split. Both seeds must match the frozen 1e-5 run (77/100 each), and at least one must exceed it.",
+    "original_400": "The original four runs remain the preregistered blind comparison. Any rerun with new settings will be reported as exploratory for this set."
+  }
+}

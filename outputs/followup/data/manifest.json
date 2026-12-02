@@ -1,0 +1,36 @@
+{
+  "seed": 20261201,
+  "original_split_hashes": {
+    "smoke": "c242517313e40007f79939162d72eac9da22c04588260e43ba26f3d1bb1f0c7f",
+    "train": "7b4bc1107051219515c40c63d091692353578489b871e632e4005ed65e9e742a",
+    "test": "329ae88b8e5fb18dcb16e1527dc559236f32e95614e7611e541ab814a7e1b33c"
+  },
+  "splits": {
+    "holdout": {
+      "size": 200,
+      "sha256": "07f3a5bf8d7fbd7a85f584bfc19157aca30314d7d85fd87f46d59a35d33ed647",
+      "by_kind": {
+        "qa": 140,
+        "numeric": 60
+      },
+      "path": "outputs/followup/data/holdout.jsonl"
+    },
+    "dev": {
+      "size": 80,
+      "sha256": "724aca3c4b18f448cd0e6cb7da7d84f8d23a895a01f43145496109dc4032ea33",
+      "by_kind": {
+        "qa": 56,
+        "numeric": 24
+      },
+      "path": "outputs/followup/data/dev.jsonl"
+    },
+    "train_extension": {
+      "size": 108,
+      "sha256": "0574493a0756b24f2235db5a4ba2637d878f8920a6663c68d8aa583647c8d227",
+      "by_kind": {
+        "qa": 108
+      },
+      "path": "outputs/followup/data/train_extension.jsonl"
+    }
+  }
+}

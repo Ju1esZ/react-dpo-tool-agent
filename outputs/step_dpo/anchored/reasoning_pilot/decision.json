@@ -1,0 +1,15 @@
+{
+  "new_greedy_failure_questions": [
+    "hotpot-5a7af3ce55429931da12c99f",
+    "hotpot-5a7dd2fd5542990b8f503acb",
+    "hotpot-5a89e20555429946c8d6e9f7",
+    "hotpot-5ab960e9554299131ca42315",
+    "hotpot-5aba664555429939ce03dcd5",
+    "hotpot-5ac1b06655429963665198ee",
+    "hotpot-5ae1e1f6554299422ee996ba"
+  ],
+  "original_covered_greedy_failures": 48,
+  "passed": false,
+  "pilot_comparison_sha256": "35f4a5aad6b081cf61654d817996f1adc71d80f6877611cf25e0b68db55b0bbe",
+  "rule_sha256": "5f50f6f7c68cdf3a2720355cf737c33b365fa6531b0168ef621bc4ac66eac00d"
+}

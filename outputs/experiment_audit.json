@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "replayed_smoke_trajectories": 20,
+  "replayed_train_trajectories": 768,
+  "replayed_test_trajectories": 400,
+  "valid_llm_judgements_in_train_and_test": 1532,
+  "preference_pairs": 75,
+  "trained_betas": [
+    "0.05",
+    "0.1",
+    "0.3"
+  ],
+  "evaluated_models": [
+    "Baseline",
+    "DPO β=0.05",
+    "DPO β=0.1",
+    "DPO β=0.3"
+  ],
+  "readme": "README.md"
+}

@@ -1,0 +1,91 @@
+{
+  "models": {
+    "309-s42": {
+      "chosen_is_first_at_actual_fork": 0,
+      "median_chosen_rank_at_actual_fork": 2.0,
+      "median_logp_changes": {
+        "base_greedy_gap": 0.16777771711349487,
+        "chosen": 0.4324159622192383,
+        "sampled_gap": 0.3269186019897461
+      },
+      "positive_continuations": {
+        "first_token": 0,
+        "thought": 3,
+        "unforced": 0
+      },
+      "questions": 4,
+      "relative_to": "base"
+    },
+    "309-s43": {
+      "chosen_is_first_at_actual_fork": 0,
+      "median_chosen_rank_at_actual_fork": 2.0,
+      "median_logp_changes": {
+        "base_greedy_gap": -0.5706616640090942,
+        "chosen": -0.1974353790283203,
+        "sampled_gap": -0.2682762145996094
+      },
+      "positive_continuations": {
+        "first_token": 0,
+        "thought": 3,
+        "unforced": 0
+      },
+      "questions": 4,
+      "relative_to": "base"
+    },
+    "313-s42": {
+      "chosen_is_first_at_actual_fork": 0,
+      "median_chosen_rank_at_actual_fork": 2.0,
+      "median_logp_changes": {
+        "base_greedy_gap": 0.2106950283050537,
+        "chosen": 0.3033628463745117,
+        "sampled_gap": 1.450434684753418
+      },
+      "positive_continuations": {
+        "first_token": 0,
+        "thought": 3,
+        "unforced": 0
+      },
+      "questions": 4,
+      "relative_to": "309-s42"
+    },
+    "313-s43": {
+      "chosen_is_first_at_actual_fork": 1,
+      "median_chosen_rank_at_actual_fork": 2.0,
+      "median_logp_changes": {
+        "base_greedy_gap": 1.96133553981781,
+        "chosen": 1.7357101440429688,
+        "sampled_gap": 1.972311019897461
+      },
+      "positive_continuations": {
+        "first_token": 0,
+        "thought": 3,
+        "unforced": 0
+      },
+      "questions": 4,
+      "relative_to": "309-s43"
+    },
+    "base": {
+      "chosen_is_first_at_actual_fork": 0,
+      "median_chosen_rank_at_actual_fork": 2.5,
+      "median_logp_changes": {
+        "base_greedy_gap": 0.0,
+        "chosen": 0.0,
+        "sampled_gap": 0.0
+      },
+      "positive_continuations": {
+        "first_token": 0,
+        "thought": 3,
+        "unforced": 0
+      },
+      "questions": 4,
+      "relative_to": "base"
+    }
+  },
+  "outputs_sha256": {
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/309-s42.json": "e573458cd258b263ace23a9ee8241fba22c71a8d7dd81e1c39cac68597b5819c",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/309-s43.json": "d54561ed1777cd116c8057f87e1a6017ecf6f00943a7d68a838653cf1ec39d07",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/313-s42.json": "d08872d25a900774da5c726c9758edffb01c71c7b3e21e4db0ab5ccd49045b0d",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/313-s43.json": "c3ea8fa01ba878fd6b8202a15fc95a937b03c9bbf0a9f8e0090231ca53b9869f",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/base.json": "5b8e7d3a34215a08053f682e062ba69db65ea0a75f2b62c3039c033f49d387cf"
+  }
+}

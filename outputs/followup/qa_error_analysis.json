@@ -1,0 +1,1028 @@
+{
+  "failed_hotpotqa": 60,
+  "cases": [
+    {
+      "id": "hotpot-5a84c01e5542991dd0999dd6",
+      "question": "In which period the first King of Norway's son who was the king of Norway?",
+      "gold_answer": "934 to 961",
+      "final_answer": "The first King of Norway was Harald Fairhair, and his son Bjørn Farmann was a king of Vestfold, though the exact period of Bjørn Farmann's reign is not clearly documented.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 1,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7a103b5542990783324e27",
+      "question": "What album succeeded Kendrick Lamar's album that had the song Money Trees in it?",
+      "gold_answer": "Section.80",
+      "final_answer": "To Pimp a Butterfly",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab7bbbf55429928e1fe38bf",
+      "question": " William Cammisano was part of which Mafia family?",
+      "gold_answer": "Kansas City crime family",
+      "final_answer": "Nicholas Civella's Kansas City crime family",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab5e13c5542992aa134a3bf",
+      "question": "What type of musician does Beau Bokan and Jason Scheff have in common?",
+      "gold_answer": "singer",
+      "final_answer": "rock",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ae4be5c5542995ad6573e3a",
+      "question": "Who recorded the song written by Johnny Russell",
+      "gold_answer": "Buck Owens",
+      "final_answer": "Johnny Russell",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5adfde09554299025d62a369",
+      "question": " Robert Lewis \"Bob\" Pruett coached many high-profile National Football League players, including a wide reciver that holds what 2007 NFL record?",
+      "gold_answer": "single-season touchdown reception",
+      "final_answer": "single-season touchdown reception record",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5abd5b0355429933744ab789",
+      "question": "McLemore Avenue is to Booker T. & the M.G.s as what road in the city of Westminster in London is to the Beatles?",
+      "gold_answer": "This road is best known for the Abbey Road Studios and the 1969 album, \"Abbey Road\", by The Beatles.",
+      "final_answer": "Abbey Road",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ae395d85542992f92d82313",
+      "question": "What US city between New York and Quebec Canada was the most effected during the Taconic orogeny?",
+      "gold_answer": "New England",
+      "final_answer": "Champlain Valley",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 1,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5adf3c155542993a75d2643a",
+      "question": "What is the given name of the character depicted as Juliet Hulme in Heavenly Creatures?",
+      "gold_answer": "Anne Perry",
+      "final_answer": null,
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 5,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 1
+      }
+    },
+    {
+      "id": "hotpot-5a84ed765542994c784dda8b",
+      "question": "What type of word play does \"What Are Little Girls Made Of?\" and \"What Are Little Boys Made Of?\" have in common?",
+      "gold_answer": "rhyme",
+      "final_answer": "pun",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab2f6bd554299166977415e",
+      "question": "Whose helmet is it discovered in 1939 which is well preserved and together with the Coppergate Helmet?",
+      "gold_answer": "is widely believed to have been the helmet of King Rædwald of East Anglia",
+      "final_answer": "The Coppergate Helmet is an eighth-century Anglo-Saxon helmet found in York, and its owner is not specified in the available information.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7dbc175542995ed0d1666b",
+      "question": "What russian Marxist revolutionary born in 1875 was part of the Vpered organization?",
+      "gold_answer": "Anatoly Vasilyevich Lunacharsky",
+      "final_answer": "Anatoly Lunacharsky",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7e283655429965cec5eaab",
+      "question": "The founder of this Canadian owned, American manufacturer of business jets for civilian and military developed this portable tape system.",
+      "gold_answer": "8-track",
+      "final_answer": "William Powell Lear",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab7948b5542995dae37e969",
+      "question": "Are both The Day the Universe Changed and Lennon or McCartney American documentary short films?",
+      "gold_answer": "no",
+      "final_answer": "Yes",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ade9545554299728e26c741",
+      "question": "What is special about the wristwatches that Favre-Leuba manufactures?",
+      "gold_answer": "Swiss made",
+      "final_answer": "Favre-Leuba wristwatches are special due to their historical significance as a Swiss watchmaker and their contribution to the Swiss watchmaking industry. Additionally, some wristwatches use the Lavet type stepping motor, which requires very little power, making batteries last for many years.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7734ce5542993735360217",
+      "question": "What was Randy Shughart's rank when he died?",
+      "gold_answer": "Sergeant First Class",
+      "final_answer": "United States Army soldier",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab3eac5554299753aec59ec",
+      "question": "Which season did Brain Billick coach the Baltimore Ravens though in 2001?",
+      "gold_answer": "6th season",
+      "final_answer": "2001",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab492155542991779162ce3",
+      "question": "Palestine Brigade RAF was a response to which English soldier's request for an air formation?",
+      "gold_answer": "Field Marshal Edmund Henry Hynman Allenby",
+      "final_answer": "General Allenby",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a8b7d925542995d1e6f13bd",
+      "question": "\"Horrible Bosses\" is written by a writer in which career?",
+      "gold_answer": "comedy",
+      "final_answer": "writer, producer, and actor",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a87ab9b5542996e4f3088c2",
+      "question": "In what century did this Native warrior and chief, whose brother Tenskwatawa led the Tippecanoe order of battle, become the primary leader of a large, multi tribal confederacy?",
+      "gold_answer": "nineteenth",
+      "final_answer": "18th",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ae736cb5542991bbc9761c2",
+      "question": "This aircraft carrier served as a recovery ship for this flight which circled the earth how many times?",
+      "gold_answer": "three",
+      "final_answer": "3",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5abe822155429976d4830b48",
+      "question": "Who directed the film where Susanne Pollatschek voiced Olivia Flaversham?",
+      "gold_answer": "Burny Mattinson, David Michener, and the team of John Musker and Ron Clements",
+      "final_answer": "Burny Mattinson, David Michener, John Musker, and Ron Clements",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a89007355429938390d4026",
+      "question": "What Brooklyn-based rapper has worked with both Rafeal Casal and Mos Def?",
+      "gold_answer": "Talib Kweli",
+      "final_answer": "Mos Def",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab80e1455429916710eafd7",
+      "question": "What part of the great power concerts such as the EU trio, the Nato Quint, the G7, and the G20, is Italy associated with?",
+      "gold_answer": "G20",
+      "final_answer": "G7 and G20",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab925fd554299131ca42281",
+      "question": "The lead vocalist of the group \"Tenacious D\" plays a supporting role along with Dennis Leary and Will Patton in a film that received what award at the 1999 Venice Film Festival?",
+      "gold_answer": "Ecumenical Award",
+      "final_answer": null,
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 4,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 1
+      }
+    },
+    {
+      "id": "hotpot-5ac3a7ce554299391541388f",
+      "question": "Dichroa and Lathyrus, both native to Europe?",
+      "gold_answer": "no",
+      "final_answer": "No, Dichroa is not native to Europe, while some Lathyrus species are native to Europe.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a87a47c5542994846c1cdbd",
+      "question": "What is the name of this French former footballer whom football fans refer the football player Wilfred Bamnjo to as?",
+      "gold_answer": "Makélélé",
+      "final_answer": "Hong Kong Makélélé",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab93841554299131ca422cb",
+      "question": "Phil Urban CEO of Mitchells & Bustlers manages what in the United Kingdom?",
+      "gold_answer": "pubs, bars and restaurants",
+      "final_answer": "managed pubs, bars and restaurants",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ac1b8ee5542994d76dccedc",
+      "question": "Which filmmaker was known for animation, Lev Yilmaz or Pamela B. Green?",
+      "gold_answer": "Levni Yilmaz",
+      "final_answer": "Lev Yilmaz",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7f57a45542992097ad2f29",
+      "question": "What party was Johan Henrik Deuntzer a part of before the party that translates to the \"Radical Left?\"",
+      "gold_answer": "Liberal \"Venstre\" party",
+      "final_answer": "Venstre",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a79305755429907847277dd",
+      "question": "What prince is a claimant to the former throne of Italy and born in September 1943?",
+      "gold_answer": "Prince Amedeo",
+      "final_answer": "Prince Amedeo, Duke of Aosta",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ae68a065542991bbc97611e",
+      "question": "How many newspapers are in the group that Hills Valley Weekly is a part of?",
+      "gold_answer": "11",
+      "final_answer": "Messenger Newspapers",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a8ba3ff55429971feec4744",
+      "question": "Stokely Webster has paintings can be found at the official residence of whom?",
+      "gold_answer": "Mayor of the City of New York",
+      "final_answer": "the President of the United States",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7e7c725542991319bc94be",
+      "question": "In what year did Farda Amiga win a race at the Saratoga Race course?",
+      "gold_answer": "(foaled February 1, 1999)",
+      "final_answer": "The provided information does not specify the year Farda Amiga won a race at the Saratoga Race course.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab207f65542993be8fa98b8",
+      "question": "Edmund Robert Harris is the principal benefactor of a museum located where ?",
+      "gold_answer": "Preston",
+      "final_answer": "Preston, Lancashire, UK",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7735f55542994aec3b7226",
+      "question": "Who won Miss America 2013, which was the 86th Miss America pageant held at the PH Live in Las Vegas?",
+      "gold_answer": "Mallory Hytes Hagan",
+      "final_answer": "Mallory Hagan",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ae3d4345542992f92d82387",
+      "question": "The group formed during the summer of 2007 included what girl born in 1987?",
+      "gold_answer": "Mollie Elizabeth King",
+      "final_answer": "Mollie King",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a82a55955429966c78a6a70",
+      "question": "Who acquired a luxury hotel and casino in Las Vegas? ",
+      "gold_answer": "Timothy Poster and Thomas Breitling",
+      "final_answer": null,
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 2,
+        "max_steps_exceeded": 1
+      }
+    },
+    {
+      "id": "hotpot-5ae5f47c5542996de7b71a82",
+      "question": "Which combat technique also known as Wushu Sanda, is the character of Wu Jing trained with in the 2006 Hong Kong martial arts film, written, produced and directed by Dennis Law.",
+      "gold_answer": "Sanshou (Wushu Sanshou)",
+      "final_answer": "Sanshou",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab8634e5542990e739ec8de",
+      "question": "In regards to Value premium an expert argued that no value premium exisits, what did this expert found?",
+      "gold_answer": "The Vanguard Group",
+      "final_answer": "The expert found that Fama and French's research is period dependent.",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab726415542993667793f52",
+      "question": "What type of group does Roses Are Red and Sleeping with Sirens have in common?",
+      "gold_answer": "rock band",
+      "final_answer": "rock",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a8089535542992bc0c4a762",
+      "question": "Maria Curcio taught a classical pianist who is of what South American lineage?",
+      "gold_answer": "Argentine",
+      "final_answer": "Russian",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a80e5f5554299260e20a1ae",
+      "question": "How many of the 12 million immigrants to the United States through Ellis Island were Italian immigrants?",
+      "gold_answer": "5.3 million",
+      "final_answer": "The exact number of Italian immigrants who passed through Ellis Island is not available in the provided sources.",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ac270e05542992f1f2b38c9",
+      "question": "What is the highest peak in the mountain range in which Elk Valley, Tennessee is located in?",
+      "gold_answer": "High Knob",
+      "final_answer": "4223",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7cdf89554299683c1c63b0",
+      "question": "The Environment Act 1995 passed under the tutelage of a politician associated with what political party?",
+      "gold_answer": "British Conservative Party",
+      "final_answer": "Conservative Party",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a8b8f5b55429949d91db5e1",
+      "question": "What form of play does Yameen and Activision have in common?",
+      "gold_answer": "video game",
+      "final_answer": "gaming",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a7a0a2d5542990783324e06",
+      "question": "The Dressing Point massacre occurred 2 years after which important document was passed in Mexican Texas?",
+      "gold_answer": "1824 Constitution of Mexico",
+      "final_answer": "Gutiérrez–O'Connor Treaty",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a716dc15542994082a3e82b",
+      "question": "Who is younger Kirk Humphreys or Tom Coburn?",
+      "gold_answer": "Kirk Humphreys",
+      "final_answer": "Tom Coburn",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a84c4135542994c784dda31",
+      "question": "Are Yingkou and Fuding the same level of city?",
+      "gold_answer": "no",
+      "final_answer": "No, Yingkou and Fuding are not the same level of city. Yingkou is a prefecture-level city, while Fuding is a county-level city.",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a778b1e55429949eeb29ee3",
+      "question": "What band is a tribute to a band originally known as the Grizzly River Boys?",
+      "gold_answer": "Nashville Tribute Band",
+      "final_answer": "Diamond Rio",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5aded1595542995ec70e8f29",
+      "question": "Juhi Parmar who appears in colors TV's high rated mythological show shani which premiered on November 7 2013 was born when?",
+      "gold_answer": "born 14 December 1980",
+      "final_answer": "14 December 1980",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5add566b5542995b365fab14",
+      "question": "What multinational networking and telecommunications equipment and services company used to occupy the space in Umea, Sweden that is now occupied by Minerva Gymnasium?",
+      "gold_answer": "Ericsson (\"Telefonaktiebolaget L. M. Ericsson\")",
+      "final_answer": "Ericsson",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab674ee5542995eadeefff2",
+      "question": "Hivange is a village in a country that has how many official languages ?",
+      "gold_answer": "three official languages",
+      "final_answer": "3",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ac19ba355429963665198b7",
+      "question": "Where was David Angell headed when he died aboard the American Airlines Flight 11?",
+      "gold_answer": "Los Angeles, California",
+      "final_answer": "Cape Cod",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5a76f5b155429972597f1400",
+      "question": "What American composer born in 1937 pioneered minimal music?",
+      "gold_answer": "Philip Morris Glass",
+      "final_answer": "Philip Glass",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5adc914d5542994ed6169b90",
+      "question": "The British longhair is defined by what registries?",
+      "gold_answer": "domestic cat",
+      "final_answer": null,
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 1
+      }
+    },
+    {
+      "id": "hotpot-5a79bed05542994bb9457053",
+      "question": "Who is younger, Dan Bejar and Makoto Koshinaka?",
+      "gold_answer": "Makoto, born July 15, 1980",
+      "final_answer": "Makoto Koshinaka",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": true,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5adff45c55429925eb1afb8c",
+      "question": "When was the actor born who starred in Sugarfoot?",
+      "gold_answer": "January 23, 1898",
+      "final_answer": "May 5, 1930",
+      "all_support_titles_retrieved": false,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5adff056554299603e4183cc",
+      "question": "What year did The Chronicle of Philanthropy's publishing overlap with Antic?",
+      "gold_answer": "1988",
+      "final_answer": "1988-1990",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": true,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    },
+    {
+      "id": "hotpot-5ab295eb554299194fa93412",
+      "question": "Were both Ernst Messerschmid and Reinhold Ewald ESA astronauts?",
+      "gold_answer": "no",
+      "final_answer": "Yes",
+      "all_support_titles_retrieved": true,
+      "gold_span_observed": false,
+      "partial_f1": false,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      }
+    }
+  ],
+  "all_support_titles_retrieved": 35,
+  "gold_span_observed": 41,
+  "partial_f1": 25
+}

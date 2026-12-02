@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "tasks": 500,
+  "pairs": 400,
+  "by_decision_type": {
+    "finish": 356,
+    "second_hop": 44
+  },
+  "unique_questions": 291,
+  "replayed_branches": 707,
+  "recovered_argument_error_negatives": 0,
+  "protocol_pairs": 0,
+  "sha256": {
+    "outputs/step_dpo/data/train.jsonl": "d664260191438940e73d7c5941b50f32496f8ad3ae5c7139a09577a7dfa0478d",
+    "outputs/step_dpo/preferences.jsonl": "814a7828265d38136c1c53466f180a808b9ae7c7c0ef1a7bb830f5782d4fa589",
+    "outputs/step_dpo/branches.jsonl": "c441f94de1ecf9dc811392034ecaa939a2ba0a64dae0f20509f8f2d9027ebd5b",
+    "outputs/step_dpo/seed_decisions.jsonl": "63e2245dfd7b33b060e2c8ac93349ece86edb3baf214f3dde0aa13a74cfe22c8"
+  }
+}

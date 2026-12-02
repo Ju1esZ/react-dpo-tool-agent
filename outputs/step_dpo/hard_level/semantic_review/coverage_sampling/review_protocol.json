@@ -1,0 +1,37 @@
+{
+  "base_has_positive": 22,
+  "by_teacher": {
+    "supervised": {
+      "has_mixed": 38,
+      "has_positive": 42,
+      "new_positive_vs_base_draws": 23
+    },
+    "supervised-intensive": {
+      "has_mixed": 45,
+      "has_positive": 51,
+      "new_positive_vs_base_draws": 36
+    }
+  },
+  "new_positive_vs_base_draws": 41,
+  "pool_sha256": "113987014f9e5001ceba9241c0d6e15b147e306275aa1c2514d436de792919ad",
+  "questions": 167,
+  "review_pairs": 131,
+  "review_proposals": 52,
+  "review_questions": 35,
+  "review_sha256": "44a82782a7ac503a5d925d218cf3e84399ef9ad1df8b3b5900b53c024df23211",
+  "sources_sha256": {
+    "outputs/step_dpo/hard_level/branches.jsonl": "f489aa5f2878fc3996c73f55c2b08d0ea18d76160ba5bdcd5ebccfa62e860049",
+    "outputs/step_dpo/hard_level/complete_actions/finish-1/branches.jsonl": "ee54c17f77d782e24e13716bd19544ae1bbd0d0cbb2208e888bf81067881597a",
+    "outputs/step_dpo/hard_level/complete_actions/finish-2/branches.jsonl": "f1c0e34467c3ee5d1275f741e437fbeba16377d857956e7a15c0b321aa9f4438",
+    "outputs/step_dpo/hard_level/data/train.jsonl": "7f57a36fbf109339a7d1ed2926a0efdad04acbd6ad5efb1f26fec3fa773789d1",
+    "outputs/step_dpo/hard_level/seed_decisions.jsonl": "7b912c43d12df1178fab8ec71e751ac9a762889c9cc999946ab745b6af180a22",
+    "outputs/step_dpo/hard_level/semantic_review/complete/preferences.jsonl": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+    "outputs/step_dpo/hard_level/semantic_review/complete/semantic_decisions.jsonl": "0f262a204c6f0b3e1c33b58063b1cb8823f44c58a2a98c9ca20f7b5d4d6224c8",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised-intensive/branches.jsonl": "604f638b6d4611ea524d829b6bcb6ffe58c07d741e888537f58232bb486a9ef6",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised-intensive/protocol.json": "056f3b1ebea71874e2e3689d62449bf32eb8a86a82f8d817fda8069ae5925692",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised/branches.jsonl": "8d6dfa1b242b36da46cdc7f6141e3aaed5f45f4733b4720129af60997888f171",
+    "outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised/protocol.json": "7197c3134c14e486e1a10019dbf849bc1496faacb5cd05ecccacf02d9d06cf28"
+  },
+  "teacher_has_mixed": 58,
+  "teacher_has_positive": 60
+}

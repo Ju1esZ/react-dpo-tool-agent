@@ -1,0 +1,40 @@
+{
+  "selection_split": "dev",
+  "selection_rule": "highest chain success, then highest F1, then lowest mean steps",
+  "candidate_results": {
+    "focused-old-checkpoint-20": {
+      "adapter": "outputs/followup/models/focused-old-checkpoint-20/adapter",
+      "adapter_sha256": "fce3ba69971ca8b170c2399b6185a6a68edecb459d48eaef61ead4689ba5deba",
+      "successes": 56,
+      "f1": 0.7498369565217391,
+      "avg_steps": 2.475
+    },
+    "focused-old": {
+      "adapter": "outputs/followup/models/focused-old/adapter",
+      "adapter_sha256": "24598ecbad84b93c2181d4ca09896ecbdeae9f65b4cc7be43a53aaed284eb513",
+      "successes": 57,
+      "f1": 0.7644202898550724,
+      "avg_steps": 2.4875
+    },
+    "expanded-checkpoint-20": {
+      "adapter": "outputs/followup/models/expanded-checkpoint-20/adapter",
+      "adapter_sha256": "5503550bee770390e2ef22e7586362f9683678acb4b04a6fff5b2f22010b9ff2",
+      "successes": 55,
+      "f1": 0.7509827898550724,
+      "avg_steps": 2.3875
+    },
+    "expanded": {
+      "adapter": "outputs/followup/models/expanded/adapter",
+      "adapter_sha256": "7173b515902c17bde2a6b6b34eaae76f49ab7370afa2cb9c46263760ba983f80",
+      "successes": 57,
+      "f1": 0.7608018688024408,
+      "avg_steps": 2.35
+    }
+  },
+  "chosen": "focused-old",
+  "adapter": "outputs/followup/models/focused-old/adapter",
+  "adapter_sha256": "24598ecbad84b93c2181d4ca09896ecbdeae9f65b4cc7be43a53aaed284eb513",
+  "successes": 57,
+  "f1": 0.7644202898550724,
+  "avg_steps": 2.4875
+}

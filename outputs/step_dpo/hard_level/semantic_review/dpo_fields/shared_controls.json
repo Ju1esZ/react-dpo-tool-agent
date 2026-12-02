@@ -1,0 +1,25 @@
+{
+  "tasks_sha256": "076aa65e933ad7e2979c02f4d7e2a091c17f3d2443965bb35777c9694eda9674",
+  "runs": {
+    "full-action-s42": {
+      "source": "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/eval/fresh-full-action-s42.jsonl",
+      "rows_sha256": "5318b19d5548e81bca0e3992564140f7d9e5a8dd13e647ceac76471de3bda4bc",
+      "source_run_sha256": "a9cfed2ed767c885c677e3a0e5d3f1080126cf56c1eb0c0ef8ff7acf8a64b4e3"
+    },
+    "full-action-s43": {
+      "source": "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/eval/fresh-full-action-s43.jsonl",
+      "rows_sha256": "8608b35cba7cc0a6de0f55c2895bf4ef7ce1dd7874fede1da7af84d787c24e72",
+      "source_run_sha256": "c634d692878887d57a29ccb3395564623d7773709eed85d6f73a180fc9b60a85"
+    },
+    "trajectory": {
+      "source": "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/eval/fresh-trajectory.jsonl",
+      "rows_sha256": "b0f490147b1111c17fb63f96bba0e2e5fde2ff39a8a62e4685d591d7aa06b6cd",
+      "source_run_sha256": "fba6b7ffa3abc31252ee7ddfc4bca99a73694d4b7125e07a8b5e582718bad3f2"
+    },
+    "base": {
+      "source": "outputs/step_dpo/hard_level/semantic_review/dpo_targeted/eval/fresh-base.jsonl",
+      "rows_sha256": "876432a76e984c553cfdc719671a57aaa183ec34b6b8ff6b59a688ba861bdd7c",
+      "source_run_sha256": "f77679e6bb458808bc89d77d89072c737f731acb50e830e028e8af157a27cb5e"
+    }
+  }
+}

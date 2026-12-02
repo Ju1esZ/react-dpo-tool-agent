@@ -1,0 +1,656 @@
+{
+  "split": "dev",
+  "nonexclusive_counters": {
+    "qa_failures": 30,
+    "missed_support_document": 6,
+    "gold_span_in_observation": 25,
+    "nested_answer_span": 12,
+    "missing_final_answer": 1,
+    "arithmetic_failures": 3
+  },
+  "cases": [
+    {
+      "id": "hotpot-5a8b9cd65542997f31a41d8b",
+      "kind": "qa",
+      "question": "Whose third name comes first in alphabetical order, Juan Carlos Onetti or Richard Llewellyn?",
+      "reference": "Juan Carlos Onetti Borges",
+      "prediction": "Onetti",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5ab6266555429953192ad277",
+      "kind": "qa",
+      "question": "Ashes in the Snow is a World War II drama based on a best-seller novel that was translated to how many languages ?",
+      "reference": "27 languages",
+      "prediction": "27",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5a8740ee5542994846c1cd35",
+      "kind": "qa",
+      "question": "Which KaBoom! Entertainment Inc. film is based on a story by Rudyard Kipling?",
+      "reference": "The Jungle Book (1894)",
+      "prediction": "The Jungle Book",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "The Jungle Book"
+      ],
+      "gold_span_in_observation": false,
+      "nested_answer_span": true
+    },
+    {
+      "id": "arith-grounded-dev-005",
+      "kind": "numeric",
+      "question": "A Thornhill charity gives away 7 of its 33 water bottles, then distributes the rest evenly to 6 teams, allowing fractional bottles. How many bottles does each team get?",
+      "reference": "4.333333333333333",
+      "prediction": "4.33",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "calculator_outputs": [
+        4.333333333333333
+      ]
+    },
+    {
+      "id": "hotpot-5abdd30c5542991f66106052",
+      "kind": "qa",
+      "question": "The 2015 MTV Video Music Awards pre-show premiered the music video for a love ballad with a prominent what?",
+      "reference": "dream pop influence",
+      "prediction": "dream pop",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5abf44025542993fe9a41def",
+      "kind": "qa",
+      "question": "which writer has the highest number of skill  Langston Hughes or  Ian McEwan",
+      "reference": "Langston Hughes",
+      "prediction": "Ian McEwan",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a7a01b15542996c55b2dcd1",
+      "kind": "qa",
+      "question": "Who lived longer, Alejandro Jodorowsky or Philip Saville?",
+      "reference": "Alejandro Jodorowsky Prullansky",
+      "prediction": "Philip Saville",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a83de04554299334474609f",
+      "kind": "qa",
+      "question": "The second studio album by The D.O.C was named as a reference to Charles Manson's idea of a Beatles' song which was a product of McCartney's attempt to create what kind of sound?  ",
+      "reference": "as loud and dirty as possible",
+      "prediction": "loud and dirty",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5a77d4eb55429949eeb29f74",
+      "kind": "qa",
+      "question": "Who was born first, Yanka Dyagileva or Alexander Bashlachev?",
+      "reference": "Alexander Nickolaevich Bashlachev",
+      "prediction": "Alexander Bashlachev",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a75e67d5542992db9473709",
+      "kind": "qa",
+      "question": "What was a series of battles during the Revolutionary War, for control of New York City and the state of New Jersey, fought on October 28, 1776 near White Plains, New York?",
+      "reference": "New York and New Jersey campaign",
+      "prediction": "Battle of White Plains",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5ac259125542992f1f2b3867",
+      "kind": "qa",
+      "question": "Where was the sitcom filmed that Judy Greer played Kitty Sanchez in?",
+      "reference": "primarily in Culver City and Marina del Rey",
+      "prediction": "Culver City and Marina del Rey",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5abd04bd5542992ac4f381a9",
+      "kind": "qa",
+      "question": "When did an IndyCar race driver drive a Formula 1 car designed by Peter McCool?",
+      "reference": "2007 Formula One season",
+      "prediction": "2007",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5add63845542992ae4cec541",
+      "kind": "qa",
+      "question": "What was the release date and price for the release of Mac OS X that has the software for creating WWF files?",
+      "reference": "April 29, 2005 for US$129.95",
+      "prediction": "The release date of Mac OS X 10.4 (Tiger) was April 29, 2005, and the price was US$129.95.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a749e1855429979e28829c3",
+      "kind": "qa",
+      "question": "Which tennis player is older, Emilio Sánchez or Andrei Olhovskiy?",
+      "reference": "Emilio Ángel Sánchez Vicario",
+      "prediction": "Emilio Sánchez",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a89e92c5542993b751ca9af",
+      "kind": "qa",
+      "question": "What was the 54th edition the 2009 UEFA Champions League Final, Europe's premier club football tournament , played?",
+      "reference": "Stadio Olimpico in Rome, Italy",
+      "prediction": "Barcelona",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "arith-grounded-dev-011",
+      "kind": "numeric",
+      "question": "A Summit charity gives away 29 of its 50 water bottles, then distributes the rest evenly to 9 teams, allowing fractional bottles. How many bottles does each team get?",
+      "reference": "2.3333333333333335",
+      "prediction": "2.33",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "calculator_outputs": [
+        21,
+        2.3333333333333335
+      ]
+    },
+    {
+      "id": "hotpot-5ab2f85b55429929539468dc",
+      "kind": "qa",
+      "question": "The Oera Linda Book is a manuscript written in a language spoken between what centuries?",
+      "reference": "8th and 16th centuries",
+      "prediction": "between the 9th and 13th centuries",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "Old Frisian"
+      ],
+      "gold_span_in_observation": false,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5abcf5ec55429959677d6b76",
+      "kind": "qa",
+      "question": "Clone of clones played alongside a band from where? ",
+      "reference": "Cleveland, Ohio",
+      "prediction": "Washington, D.C.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "SomeKindaWonderful"
+      ],
+      "gold_span_in_observation": false,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5ade26db5542997c77aded77",
+      "kind": "qa",
+      "question": "Why is Bangor Daily News talkin about Sawin Millett?",
+      "reference": "Commissioner by the Maine Senate",
+      "prediction": "The Bangor Daily News is talking about Sawin Millett because he was ranked as the ninth most influential person in Maine politics in a poll of policymakers by the Bangor Daily News in December 2011.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a747a3755429974ef308c09",
+      "kind": "qa",
+      "question": "What two occupations did Scott Weiland and Richard Hawley have in common?",
+      "reference": "singer and songwriter",
+      "prediction": "musician and singer-songwriter",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5ab833ad5542990e739ec86f",
+      "kind": "qa",
+      "question": "Carlos Alberto Hurtado played on loan from a mexican team which plays where?",
+      "reference": "Estadio Victoria",
+      "prediction": "Aguascalientes",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5adf0ae45542992d7e9f9286",
+      "kind": "qa",
+      "question": "Where was the film set in which the daughter of Shashi Kapoor, along side Sarat Pujari and Navni Parihar, set?",
+      "reference": "Orissa",
+      "prediction": "rural Orissa",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5ae377c45542990afbd1e16b",
+      "kind": "qa",
+      "question": "The last film that Kim Hyun-seok wrote was in 2015, what day was it released?",
+      "reference": "February 5, 2015",
+      "prediction": "February 5",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5ab56b3a554299637185c585",
+      "kind": "qa",
+      "question": "Matt McKenzie had a role on the television show that focused on the lives of teenage friends from what Wisconsin town?",
+      "reference": "Point Place",
+      "prediction": "Point Place, Wisconsin",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "Matt McKenzie"
+      ],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5a70eee85542994082a3e3f0",
+      "kind": "qa",
+      "question": "Which group of people in West Africa with significant populations in Ghana, Ivory Coast, Liberia and Sierra Leone use the Ida?",
+      "reference": "The Yoruba",
+      "prediction": "Yoruba people",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5add4dd35542992ae4cec507",
+      "kind": "qa",
+      "question": "How are Ceephax Acid Crew  and Squarepusher's music similar?",
+      "reference": "drum and bass electronic musician",
+      "prediction": "Ceephax Acid Crew and Squarepusher are brothers and both create electronic music, sharing influences in genres like acid house, drum and bass, and techno.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5adf0cbd5542993a75d263e0",
+      "kind": "qa",
+      "question": "When was the English-born South Australian brewer whose brewery was amalgamated with W. K. Simms's West End Brewery. born ",
+      "reference": "6 April 1830",
+      "prediction": "The birth date of the English-born South Australian brewer is not provided in the available documents.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "Edwin Thomas Smith"
+      ],
+      "gold_span_in_observation": false,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5abd0553554299700f9d7963",
+      "kind": "qa",
+      "question": "Archie Norman will succeed Robert Swannell as chairman of what British multinational retailer that is headquartered in the city of Westminster, London?",
+      "reference": "Marks and Spencer plc",
+      "prediction": "Marks & Spencer",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5a89e98955429946c8d6ea0c",
+      "kind": "qa",
+      "question": "While at the University of Michigan, Louis Smith played with what American jazz trumpeter, bandleader, and composer?",
+      "reference": "Miles Dewey Davis III",
+      "prediction": "Thad Jones",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [
+        "Miles Davis"
+      ],
+      "gold_span_in_observation": false,
+      "nested_answer_span": false
+    },
+    {
+      "id": "hotpot-5ab8cd3d5542991b5579f009",
+      "kind": "qa",
+      "question": "How did the name of Peter Gifford's rock band (1980-1987) come to be chosen?",
+      "reference": "drawing the name out of a hat",
+      "prediction": "The name of Peter Gifford's rock band, Midnight Oil, was chosen by drawing it out of a hat.",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    },
+    {
+      "id": "arith-grounded-dev-020",
+      "kind": "numeric",
+      "question": "The Thornhill bakery splits 220 kg of flour evenly among 5 shelves, then moves 11 extra kg onto one shelf. How many kg are on that shelf now?",
+      "reference": "55",
+      "prediction": "66",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "calculator_outputs": [
+        55.0
+      ]
+    },
+    {
+      "id": "hotpot-5a7616755542992d0ec06028",
+      "kind": "qa",
+      "question": "Where is the county seat for people living in Henderson Point, Mississippi?",
+      "reference": "Gulfport, Biloxi",
+      "prediction": "Biloxi",
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 0,
+        "max_steps_exceeded": 0
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": true
+    },
+    {
+      "id": "hotpot-5ab98d70554299753720f82f",
+      "kind": "qa",
+      "question": "What kind of action does Mark's Pizzeria and Patxi's Chicago Pizza have in common?",
+      "reference": "founded",
+      "prediction": null,
+      "error_counts": {
+        "invalid_json": 0,
+        "tool_hallucination": 0,
+        "arg_error": 0,
+        "tool_runtime_error": 0,
+        "loop_call": 1,
+        "max_steps_exceeded": 1
+      },
+      "missing_support_titles": [],
+      "gold_span_in_observation": true,
+      "nested_answer_span": false
+    }
+  ],
+  "gold_document_selection_diagnostic": {
+    "n": 70,
+    "correct_count": 42,
+    "pipeline_success_count": 42,
+    "accuracy": 0.6,
+    "pipeline_success_rate": 0.6,
+    "overall_em": 0.6,
+    "overall_f1": 0.7958994580176845,
+    "avg_steps": 2.0,
+    "avg_tool_calls": 1.0,
+    "avg_successful_tool_calls": 1.0,
+    "error_counts": {
+      "invalid_json": 0,
+      "tool_hallucination": 0,
+      "arg_error": 0,
+      "tool_runtime_error": 0,
+      "loop_call": 0,
+      "max_steps_exceeded": 0
+    },
+    "error_step_rates": {
+      "invalid_json": 0.0,
+      "tool_hallucination": 0.0,
+      "arg_error": 0.0,
+      "tool_runtime_error": 0.0,
+      "loop_call": 0.0,
+      "max_steps_exceeded": 0.0
+    },
+    "error_episode_rates": {
+      "invalid_json": 0.0,
+      "tool_hallucination": 0.0,
+      "arg_error": 0.0,
+      "tool_runtime_error": 0.0,
+      "loop_call": 0.0,
+      "max_steps_exceeded": 0.0
+    }
+  }
+}

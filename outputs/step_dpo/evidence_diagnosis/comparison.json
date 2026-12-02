@@ -1,0 +1,227 @@
+{
+  "training": {
+    "tasks": 500,
+    "greedy_errors": 118,
+    "evidence_seen": 118,
+    "sampled_valid_positive": 59,
+    "sampled_without_valid_positive": 59,
+    "failure_type_counts": {
+      "bridge": 89,
+      "comparison": 29
+    },
+    "positive_by_file": {
+      "outputs/step_dpo/branches.jsonl": 41,
+      "outputs/step_dpo/anchored/reasoning_pilot/branches.jsonl": 26,
+      "outputs/step_dpo/reference_errors/sampling/opening/branches.jsonl": 25,
+      "outputs/step_dpo/reference_errors/sampling/early/branches.jsonl": 25,
+      "outputs/step_dpo/reference_errors/sampling/full_thought/branches.jsonl": 24,
+      "outputs/step_dpo/reference_errors/sampling/unconstrained/branches.jsonl": 25
+    },
+    "oracle": {
+      "correct": 29,
+      "n": 118,
+      "mean_documents": 2.0,
+      "correct_without_a_prior_sampled_positive": 6
+    }
+  },
+  "development": {
+    "all_documents": {
+      "correct": 45,
+      "n": 70
+    },
+    "oracle": {
+      "correct": 47,
+      "n": 70,
+      "mean_documents": 2.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5a7e05635542995f4f40238f",
+          "hotpot-5ab6633b55429954757d3278",
+          "hotpot-5ab833ad5542990e739ec86f",
+          "hotpot-5adf0cbd5542993a75d263e0"
+        ],
+        "regressed_ids": [
+          "hotpot-5a7a01b15542996c55b2dcd1",
+          "hotpot-5ab6238e554299710c8d1e6d"
+        ],
+        "improved": 4,
+        "regressed": 2
+      },
+      "ci95": [
+        -0.04285714285714286,
+        0.1
+      ]
+    },
+    "oracle-sentences": {
+      "correct": 48,
+      "n": 70,
+      "mean_documents": 2.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5a7e05635542995f4f40238f",
+          "hotpot-5a75e67d5542992db9473709",
+          "hotpot-5ab6633b55429954757d3278",
+          "hotpot-5ab833ad5542990e739ec86f",
+          "hotpot-5adf0cbd5542993a75d263e0"
+        ],
+        "regressed_ids": [
+          "hotpot-5ab6238e554299710c8d1e6d",
+          "hotpot-5aba33985542994dbf0198c3"
+        ],
+        "improved": 5,
+        "regressed": 2
+      },
+      "ci95": [
+        -0.02857142857142857,
+        0.11428571428571428
+      ]
+    },
+    "bm25-top2": {
+      "correct": 34,
+      "n": 70,
+      "mean_documents": 2.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5a7e05635542995f4f40238f",
+          "hotpot-5ab6633b55429954757d3278"
+        ],
+        "regressed_ids": [
+          "hotpot-5ab446875542990594ba9bea",
+          "hotpot-5a7a01b15542996c55b2dcd1",
+          "hotpot-5adf51595542993344016c52",
+          "hotpot-5add63845542992ae4cec541",
+          "hotpot-5a75d9b4554299109176e5a7",
+          "hotpot-5a749e1855429979e28829c3",
+          "hotpot-5ab2f85b55429929539468dc",
+          "hotpot-5abcf5ec55429959677d6b76",
+          "hotpot-5ab6238e554299710c8d1e6d",
+          "hotpot-5aba33985542994dbf0198c3",
+          "hotpot-5a8b57f25542995d1e6f1371",
+          "hotpot-5a7526945542993748c897d2",
+          "hotpot-5adbfc945542996e68525296"
+        ],
+        "improved": 2,
+        "regressed": 13
+      },
+      "ci95": [
+        -0.2571428571428571,
+        -0.05714285714285714
+      ]
+    },
+    "learned-top2": {
+      "correct": 42,
+      "n": 70,
+      "mean_documents": 2.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5a7e05635542995f4f40238f",
+          "hotpot-5ab6633b55429954757d3278"
+        ],
+        "regressed_ids": [
+          "hotpot-5a7a01b15542996c55b2dcd1",
+          "hotpot-5add63845542992ae4cec541",
+          "hotpot-5ab6238e554299710c8d1e6d",
+          "hotpot-5aba6d0f55429955dce3ee19",
+          "hotpot-5a8b57f25542995d1e6f1371"
+        ],
+        "improved": 2,
+        "regressed": 5
+      },
+      "ci95": [
+        -0.11428571428571428,
+        0.02857142857142857
+      ]
+    },
+    "learned-first": {
+      "correct": 47,
+      "n": 70,
+      "mean_documents": 10.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5abf44025542993fe9a41def",
+          "hotpot-5ab6633b55429954757d3278",
+          "hotpot-5adf0cbd5542993a75d263e0"
+        ],
+        "regressed_ids": [
+          "hotpot-5aba33985542994dbf0198c3"
+        ],
+        "improved": 3,
+        "regressed": 1
+      },
+      "ci95": [
+        -0.02857142857142857,
+        0.08571428571428572
+      ]
+    },
+    "native": {
+      "correct": 42,
+      "n": 70,
+      "mean_documents": 10.0,
+      "paired": {
+        "improved_ids": [
+          "hotpot-5a7e05635542995f4f40238f",
+          "hotpot-5abf44025542993fe9a41def",
+          "hotpot-5a747a3755429974ef308c09"
+        ],
+        "regressed_ids": [
+          "hotpot-5a7a01b15542996c55b2dcd1",
+          "hotpot-5a75d9b4554299109176e5a7",
+          "hotpot-5aba6d0f55429955dce3ee19",
+          "hotpot-5aba33985542994dbf0198c3",
+          "hotpot-5ab56b3a554299637185c585",
+          "hotpot-5ae72a975542991e8301cb75"
+        ],
+        "improved": 3,
+        "regressed": 6
+      },
+      "ci95": [
+        -0.12857142857142856,
+        0.04285714285714286
+      ]
+    }
+  },
+  "evidence_ranker_development": {
+    "dev_sha256": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "questions": 70,
+    "support_documents_in_top_two": {
+      "bm25": {
+        "0": 3,
+        "1": 36,
+        "2": 31
+      },
+      "learned": {
+        "0": 2,
+        "1": 11,
+        "2": 57
+      }
+    }
+  },
+  "source_sha256": {
+    "outputs/step_dpo/data/train.jsonl": "d664260191438940e73d7c5941b50f32496f8ad3ae5c7139a09577a7dfa0478d",
+    "outputs/grounded/data/dev.jsonl": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "outputs/step_dpo/seed_decisions.jsonl": "63e2245dfd7b33b060e2c8ac93349ece86edb3baf214f3dde0aa13a74cfe22c8",
+    "outputs/step_dpo/eval/direct-base-dev.jsonl": "ed912b29cfb352ccada921e28702dbde815a921865d0fd4be3e759274dbf40b2",
+    "outputs/step_dpo/branches.jsonl": "c441f94de1ecf9dc811392034ecaa939a2ba0a64dae0f20509f8f2d9027ebd5b",
+    "outputs/step_dpo/anchored/reasoning_pilot/branches.jsonl": "ab144882a634c69e908a07656b08d20c4a2c7633eac5774c5859827ff81e4a1e",
+    "outputs/step_dpo/reference_errors/sampling/opening/branches.jsonl": "5f6ec59f55020a185d7c464ea14d3117ca895268c9b83357d0a19d754c82e2b5",
+    "outputs/step_dpo/reference_errors/sampling/early/branches.jsonl": "e04d336e3fb278878b92189c62d517fa579b2401364b083fb556a859dd50d3ed",
+    "outputs/step_dpo/reference_errors/sampling/full_thought/branches.jsonl": "91c7e6d9c4d601590570812148605f85fba66388ed3d538c0249dc0698ccba3a",
+    "outputs/step_dpo/reference_errors/sampling/unconstrained/branches.jsonl": "2a21facbe0a58ef200b64eca379942402cff9e1c7e0cf456c4b45a01c810f04e",
+    "outputs/step_dpo/evidence_diagnosis/dev-oracle.jsonl": "db6d273ff53d9528741ca6fe782457dec96e5af7617633de240c3c92c70a1fb0",
+    "outputs/step_dpo/evidence_diagnosis/dev-oracle.run.json": "0ef0b288fb93eff86bcc97248a0ca79f891393c2dfbb9421c406fefeb1480ac4",
+    "outputs/step_dpo/evidence_diagnosis/dev-oracle-sentences.jsonl": "f7f7545b186f2077609593545fa89d04768e21ccb4e146ceb25c3d322da6fcba",
+    "outputs/step_dpo/evidence_diagnosis/dev-oracle-sentences.run.json": "e5334e658c41f0302280c84710d6c5ff063a095a9d2a7703ee28a8d2111e48c0",
+    "outputs/step_dpo/evidence_diagnosis/dev-bm25-top2.jsonl": "9f7149f17aeaf99119667c110049a144e9de9271ab8b07865d70df49a3a77452",
+    "outputs/step_dpo/evidence_diagnosis/dev-bm25-top2.run.json": "4309fa69a9fa8b42bdea290b3e4a41fef6fc0364a5b57daa602fab1e83fe2222",
+    "outputs/step_dpo/evidence_diagnosis/dev-learned-top2.jsonl": "c53a515713c4efc85ababe7d794cdaa9f56c92980fb8ff09477a26210dceb39e",
+    "outputs/step_dpo/evidence_diagnosis/dev-learned-top2.run.json": "7eff0dfb707c14a728670b547d0cefa977b1593d006b94408ff479281d7b0dd8",
+    "outputs/step_dpo/evidence_diagnosis/dev-learned-first.jsonl": "c86655fa36abd3494667d83fe3736c61f3452f838db55efdfe55916c4fe83d1a",
+    "outputs/step_dpo/evidence_diagnosis/dev-learned-first.run.json": "9b8a459cc5ed1642b6672e6f863108f75d85bd0128ba0e1716ad45f8264e25e5",
+    "outputs/step_dpo/evidence_diagnosis/dev-native.jsonl": "e8f0b3f24a2f2cc64bc28886c5158d0b7b347bd21139a5db9e3545cfdd754aec",
+    "outputs/step_dpo/evidence_diagnosis/dev-native.run.json": "dafe1213ea16a27dee065f6eb0f5b50686ace6a39a79bb863fd05e144cfabffd",
+    "outputs/step_dpo/evidence_diagnosis/train-oracle.jsonl": "5cdb67755d8b91cf7f2600a2ede19c88e1e7b85597ec7bb8fb695f5b77c1743a",
+    "outputs/step_dpo/evidence_diagnosis/train-oracle.run.json": "d8b64d19fd6143cb4714b1c42fb8d63db6f314bc267bdbdbe8b9106df388dfe0",
+    "outputs/step_dpo/evidence_diagnosis/pair_ranker.json": "89d7f0973e7fdce889571365b928957ad9ef4d3bd5cd308061106eea9b8de972",
+    "outputs/step_dpo/evidence_diagnosis/pair_ranker_dev.json": "204df5bf9692e0950ce0fd5721791c414835e0b6f27346f9ca19bc8f7f22cf96"
+  }
+}

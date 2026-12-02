@@ -1,0 +1,62 @@
+{
+  "preferences_sha256": "846ed8f6a98f2274ac6155e9746a73a2d7e1c788bb8158176f018737ac695428",
+  "reviews": [
+    {
+      "evidence": [
+        {
+          "text": "the decision did not address the question of whether the Second Amendment's protections are incorporated by the Due Process Clause of the Fourteenth Amendment against the states",
+          "title": "District of Columbia v. Heller"
+        }
+      ],
+      "pair_id": "hotpot-5a84f9655542997175ce1f3c:finish:2:0:coverage-supervised",
+      "reason": "The sampled rationale says Heller addressed the Fourteenth Amendment. Its evidence explicitly says the incorporation issue was not addressed in Heller.",
+      "status": "unsupported"
+    },
+    {
+      "evidence": [
+        {
+          "text": "Grindylows and Jenny Greenteeth are similar water spirits.",
+          "title": "Peg Powler"
+        },
+        {
+          "text": "The name is thought to be connected to Grendel, a name or term used in \"Beowulf\"",
+          "title": "Grindylow"
+        }
+      ],
+      "pair_id": "hotpot-5adfc38755429942ec259b3f:finish:0:1:coverage-supervised-intensive",
+      "reason": "The Peg Powler passage names Grindylows as similar spirits, and the Grindylow passage links the name to Grendel.",
+      "status": "supported"
+    },
+    {
+      "evidence": [
+        {
+          "text": "Charley and the Angel is a 1973 Disney family/comedy film",
+          "title": "Charley and the Angel"
+        },
+        {
+          "text": "Planes is a 2013 American 3D computer-animated sports comedy film",
+          "title": "Planes (film)"
+        }
+      ],
+      "pair_id": "hotpot-5a8885b4554299206df2b2e4:finish:0:1:coverage-supervised-intensive",
+      "reason": "The sampled order follows the passages' release years.",
+      "status": "supported"
+    },
+    {
+      "evidence": [
+        {
+          "text": "He achieved a career-high doubles ranking of World No. 14 in February 2010.",
+          "title": "Franti\u0161ek \u010cerm\u00e1k"
+        },
+        {
+          "text": "currently ranked World No. 9 in doubles.",
+          "title": "Horia Tec\u0103u"
+        }
+      ],
+      "pair_id": "hotpot-5adcfee455429947343537f8:finish:2:0:coverage-supervised-intensive",
+      "reason": "The sampled doubles rankings are taken from the passages and \u010cerm\u00e1k's career high rules out both reaching the top ten.",
+      "status": "supported"
+    }
+  ],
+  "scope": "four supplemental positives only"
+}

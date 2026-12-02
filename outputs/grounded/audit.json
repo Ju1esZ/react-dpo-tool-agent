@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "distinct_questions": 1200,
+  "winner": "examples-span-dpo",
+  "runs": {
+    "holdout/direct-span-baseline": {
+      "trajectories": 200,
+      "pipeline_successes": 141,
+      "span_projections": [
+        {
+          "rule": "observed_full_person_name",
+          "net_per_case": 1,
+          "count": 1
+        }
+      ]
+    },
+    "holdout/direct-span-dpo": {
+      "trajectories": 200,
+      "pipeline_successes": 141,
+      "span_projections": [
+        {
+          "rule": "observed_full_person_name",
+          "net_per_case": 1,
+          "count": 1
+        }
+      ]
+    },
+    "confirmation/selected-baseline": {
+      "trajectories": 200,
+      "pipeline_successes": 135,
+      "span_projections": []
+    },
+    "confirmation/selected-dpo": {
+      "trajectories": 200,
+      "pipeline_successes": 135,
+      "span_projections": []
+    },
+    "confirmation/direct-span-dpo": {
+      "trajectories": 200,
+      "pipeline_successes": 137,
+      "span_projections": []
+    }
+  },
+  "pooled_direct": {
+    "n": 400,
+    "original_dpo_successes": 254,
+    "evidence_profile_successes": 278,
+    "paired_gain_95": [
+      0.025,
+      0.095
+    ]
+  }
+}

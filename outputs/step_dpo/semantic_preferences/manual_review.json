@@ -1,0 +1,25 @@
+{
+  "scope": "Training-only exclusions confirmed against the frozen HotpotQA question and retrieved passages. Additional reviews may be recorded before publication.",
+  "exclusions": [
+    {"id":"hotpot-5a90395e5542990a984935a8","answer":"1987","reason":"Phoenix Command names several games. Living Steel uses a version of the system and its passage dates the boxed set to 1987."},
+    {"id":"hotpot-5abaef145542992ccd8e7e62","answer":"Men Only","reason":"The question asks for any matching magazine. Both the publisher's catalogue and the Men Only passage confirm that the publisher publishes Men Only."},
+    {"id":"hotpot-5a8214ee554299676cceb20a","answer":"autobiography and documentary film","reason":"The given title identifies a book and its 2002 film adaptation. The negative fits an explicitly documented interpretation of the two titles."},
+    {"id":"hotpot-5a75e02155429976ec32bc5d","answer":"England","reason":"In this cricket question England identifies the English national cricket team."},
+    {"id":"hotpot-5a7709b35542994aec3b71ca","answer":"Wanamaker's Department Stores of Philadelphia","reason":"The answer names Wanamaker's and adds its business type and location."},
+    {"id":"hotpot-5ae4ebd455429960a22e0207","answer":"the Seattle-based Discovery Institute","reason":"The proposal explicitly supplies the requested Seattle location."},
+    {"id":"hotpot-5a7b1a4f5542992d025e6771","answer":"National Association for theAdvancement of Colored People (NAACP)","reason":"A missing space and an explicit acronym preserve the identity of the association."},
+    {"id":"hotpot-5a8274aa55429954d2e2eb4d","answer":"Blackpool","reason":"Blackpool refers to Blackpool Football Club in the question about the player's club."},
+    {"id":"hotpot-5ae20dbe5542997283cd2384","answer":"two parts","reason":"The same count includes the unit requested in the question."},
+    {"id":"hotpot-5a8e89525542995085b37445","answer":"TheWinterQueen","reason":"Only spaces in the correct nickname differ."},
+    {"id":"hotpot-5a8793cb5542996e4f30884e","answer":"Dayton, Ohio","reason":"The answer identifies the requested city and also names the state already given in the question."},
+    {"id":"hotpot-5a8f93c355429918e830d277","answer":"three NFL championships","reason":"Both answers give the same count of three championships."},
+    {"id":"hotpot-5a90b5755542990a984936be","answer":"6 ft tall","reason":"Both answers give the same height."},
+    {"id":"hotpot-5a8a38a95542992d82986f03","answer":"14.6 years old","reason":"Both answers give the same numerical age."},
+    {"id":"hotpot-5a8def3a5542995085b3735e","answer":"The 'I Have a Dream' speech","reason":"The negative identifies the correct speech and states its type."},
+    {"id":"hotpot-5ae4137255429970de88d8e5","answer":"Aram Il'yich Khachaturian","reason":"The answer adds the composer's patronymic while identifying the same person."},
+    {"id":"hotpot-5ac531505542996feb3fea1c","answer":"35 members","reason":"Both answers report the same membership count."},
+    {"id":"hotpot-5ab1f3d3554299449642c825","answer":"芝加哥","reason":"The proposal is the Chinese name for Chicago, the reference city."},
+    {"id":"hotpot-5ae800735542993210984023","answer":"3 billion dollars","reason":"The spelled-out denomination and the dollar sign give the same amount."},
+    {"id":"hotpot-5ab39e9c5542992ade7c6df2","answer":"网球","reason":"The proposal is the Chinese translation of tennis, the reference sport."}
+  ]
+}

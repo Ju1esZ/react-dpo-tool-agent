@@ -1,0 +1,47 @@
+{
+  "beta": 0.3,
+  "seeds": [
+    42,
+    43
+  ],
+  "adapters_sha256": {
+    "step-b0.1-s42": "4485335463343436bee213c3035d881e73d4cd99b5f125156e087a338a7dda6b",
+    "step-b0.1-s43": "9fed473592a5fe67a46ed48f916554ad4f2767e37376ebbcf63dae8346cbbcb8",
+    "step-b0.3-s42": "91de344f7029c90b682de3473f268da1169ee5ef1f45dc8db9b44f8a4d28510a",
+    "step-b0.3-s43": "1d8536c84134a581ad4a9f3d6c97fbb4c2edcbe2ecabd3a99332b6d117777541"
+  },
+  "dev_sha256": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+  "dev": {
+    "base": {
+      "n": 100,
+      "pipeline_success_count": 75,
+      "overall_f1": 0.8633827283827284
+    },
+    "trajectory": {
+      "n": 100,
+      "pipeline_success_count": 75,
+      "overall_f1": 0.8633827283827284
+    },
+    "step-b0.1-s42": {
+      "n": 100,
+      "pipeline_success_count": 76,
+      "overall_f1": 0.8726940836940839
+    },
+    "step-b0.1-s43": {
+      "n": 100,
+      "pipeline_success_count": 77,
+      "overall_f1": 0.8826940836940836
+    },
+    "step-b0.3-s42": {
+      "n": 100,
+      "pipeline_success_count": 77,
+      "overall_f1": 0.8732617855574376
+    },
+    "step-b0.3-s43": {
+      "n": 100,
+      "pipeline_success_count": 77,
+      "overall_f1": 0.8727726551226551
+    }
+  },
+  "rule": "Highest average direct-dev success across both seeds, then F1, then smaller beta."
+}

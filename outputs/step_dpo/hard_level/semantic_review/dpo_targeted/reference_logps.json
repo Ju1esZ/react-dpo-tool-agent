@@ -1,0 +1,1248 @@
+{
+  "settings": {
+    "preferences_sha256": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+    "model": "data/model",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "max_context": 8192,
+    "bf16": true,
+    "first_divergence": true
+  },
+  "pairs": {
+    "hotpot-5a7df0245542995f4f402330:finish:3:0:original": {
+      "ref_chosen_logps": -1.9561296701431274,
+      "ref_rejected_logps": -0.7061296701431274
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -1.2061296701431274,
+      "ref_rejected_logps": -0.7061296701431274
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -1.2061296701431274,
+      "ref_rejected_logps": -0.7061296701431274
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:2:complete-finish-2": {
+      "ref_chosen_logps": -1.2061296701431274,
+      "ref_rejected_logps": -0.7061296701431274
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:3:1:original": {
+      "ref_chosen_logps": -1.9561296701431274,
+      "ref_rejected_logps": -0.7061296701431274
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:3:2:original": {
+      "ref_chosen_logps": -1.9561296701431274,
+      "ref_rejected_logps": -1.2061296701431274
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -3.265780210494995,
+      "ref_rejected_logps": -0.5157802700996399
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:3:original": {
+      "ref_chosen_logps": -2.218547821044922,
+      "ref_rejected_logps": -0.7185479402542114
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:original": {
+      "ref_chosen_logps": -2.0003931522369385,
+      "ref_rejected_logps": -1.0003931522369385
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:original": {
+      "ref_chosen_logps": -2.0003931522369385,
+      "ref_rejected_logps": -0.7503932118415833
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:complete-finish-1": {
+      "ref_chosen_logps": -3.4223275184631348,
+      "ref_rejected_logps": -0.4223274290561676
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:1:original": {
+      "ref_chosen_logps": -1.7014155387878418,
+      "ref_rejected_logps": -0.20141556859016418
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:3:original": {
+      "ref_chosen_logps": -0.69316565990448,
+      "ref_rejected_logps": -0.69316565990448
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.38599881529808044,
+      "ref_rejected_logps": -1.3859988451004028
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.1478506326675415,
+      "ref_rejected_logps": -1.3978506326675415
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:0:original": {
+      "ref_chosen_logps": -0.69316565990448,
+      "ref_rejected_logps": -0.69316565990448
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.7019749879837036,
+      "ref_rejected_logps": -0.7019749879837036
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -1.3139523267745972,
+      "ref_rejected_logps": -0.31395232677459717
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -1.5072184801101685,
+      "ref_rejected_logps": -0.25721850991249084
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:0:2:complete-second_hop-2": {
+      "ref_chosen_logps": -0.6110829710960388,
+      "ref_rejected_logps": -2.1110830307006836
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:1:2:complete-second_hop-2": {
+      "ref_chosen_logps": -2.5788931846618652,
+      "ref_rejected_logps": -0.07889316231012344
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:3:2:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5764412879943848,
+      "ref_rejected_logps": -0.8264412879943848
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:original": {
+      "ref_chosen_logps": -0.6515863537788391,
+      "ref_rejected_logps": -0.9015863537788391
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -0.6515863537788391,
+      "ref_rejected_logps": -0.9015863537788391
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:complete-finish-2": {
+      "ref_chosen_logps": -0.7789758443832397,
+      "ref_rejected_logps": -0.7789758443832397
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -2.176708221435547,
+      "ref_rejected_logps": -0.17670829594135284
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:0:2:original": {
+      "ref_chosen_logps": -2.176708221435547,
+      "ref_rejected_logps": -0.17670829594135284
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:1:2:original": {
+      "ref_chosen_logps": -0.6335033774375916,
+      "ref_rejected_logps": -0.8835033774375916
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.5777381062507629,
+      "ref_rejected_logps": -0.8277381062507629
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.32866135239601135,
+      "ref_rejected_logps": -1.328661322593689
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.32866135239601135,
+      "ref_rejected_logps": -1.328661322593689
+    },
+    "hotpot-5a85cc765542991dd0999e9d:finish:1:0:original": {
+      "ref_chosen_logps": -1.7252633571624756,
+      "ref_rejected_logps": -0.22526341676712036
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.6931538581848145,
+      "ref_rejected_logps": -0.6931538581848145
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:0:3:original": {
+      "ref_chosen_logps": -1.1145431995391846,
+      "ref_rejected_logps": -1.3645431995391846
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:2:3:original": {
+      "ref_chosen_logps": -0.6931538581848145,
+      "ref_rejected_logps": -0.6931538581848145
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:original": {
+      "ref_chosen_logps": -1.2318862676620483,
+      "ref_rejected_logps": -0.48188626766204834
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:2:original": {
+      "ref_chosen_logps": -1.136871337890625,
+      "ref_rejected_logps": -0.3868712782859802
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.2521347403526306,
+      "ref_rejected_logps": -1.5021347999572754
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:1:original": {
+      "ref_chosen_logps": -1.5019334554672241,
+      "ref_rejected_logps": -0.2519334852695465
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:2:original": {
+      "ref_chosen_logps": -1.5019334554672241,
+      "ref_rejected_logps": -0.2519334852695465
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.3134995400905609,
+      "ref_rejected_logps": -1.3134995698928833
+    },
+    "hotpot-5ac31743554299741d48a1c8:finish:0:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.1602552831172943,
+      "ref_rejected_logps": -1.9102553129196167
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -1.9207531213760376,
+      "ref_rejected_logps": -0.1707531362771988
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -2.0057780742645264,
+      "ref_rejected_logps": -0.7557781338691711
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.3132663667201996,
+      "ref_rejected_logps": -1.313266396522522
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:2:complete-post-query-3": {
+      "ref_chosen_logps": -0.07888974994421005,
+      "ref_rejected_logps": -2.578889846801758
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.7229671478271484,
+      "ref_rejected_logps": -0.7229671478271484
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.9953594207763672,
+      "ref_rejected_logps": -0.4953594207763672
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -1.508892297744751,
+      "ref_rejected_logps": -0.25889232754707336
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:2:complete-post-query-3": {
+      "ref_chosen_logps": -0.7216635346412659,
+      "ref_rejected_logps": -0.7216635346412659
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.16033591330051422,
+      "ref_rejected_logps": -1.910335898399353
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.26317524909973145,
+      "ref_rejected_logps": -1.5131752490997314
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:2:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -2.5787973403930664,
+      "ref_rejected_logps": -0.5787973999977112
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.26317524909973145,
+      "ref_rejected_logps": -1.5131752490997314
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.26317524909973145,
+      "ref_rejected_logps": -1.5131752490997314
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:3:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.16033591330051422,
+      "ref_rejected_logps": -1.910335898399353
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:0:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.2318634986877441,
+      "ref_rejected_logps": -0.4818635582923889
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.7710983753204346,
+      "ref_rejected_logps": -3.0210983753204346
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:1:complete-post-query-2": {
+      "ref_chosen_logps": -1.1795613765716553,
+      "ref_rejected_logps": -0.42956140637397766
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.7710983157157898,
+      "ref_rejected_logps": -3.0210983753204346
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.8960983753204346,
+      "ref_rejected_logps": -3.0210983753204346
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -1.138808250427246,
+      "ref_rejected_logps": -0.3888082504272461
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:2:1:complete-post-query-2": {
+      "ref_chosen_logps": -2.7707762718200684,
+      "ref_rejected_logps": -1.6457761526107788
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.8261041045188904,
+      "ref_rejected_logps": -0.5761041045188904
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.6933279037475586,
+      "ref_rejected_logps": -0.6933279037475586
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.25193145871162415,
+      "ref_rejected_logps": -1.5019314289093018
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:original": {
+      "ref_chosen_logps": -1.024335265159607,
+      "ref_rejected_logps": -0.5243352651596069
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.2318871021270752,
+      "ref_rejected_logps": -0.7318871021270752
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:0:original": {
+      "ref_chosen_logps": -1.024335265159607,
+      "ref_rejected_logps": -0.5243352651596069
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:2:original": {
+      "ref_chosen_logps": -1.024335265159607,
+      "ref_rejected_logps": -0.5243352651596069
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:2:original": {
+      "ref_chosen_logps": -1.024335265159607,
+      "ref_rejected_logps": -0.5243352651596069
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -1.024335265159607,
+      "ref_rejected_logps": -3.0243353843688965
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.3290841579437256,
+      "ref_rejected_logps": -2.9540841579437256
+    },
+    "hotpot-5ab764665542993667793fcb:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.1557908058166504,
+      "ref_rejected_logps": -0.4057907462120056
+    },
+    "hotpot-5ab764665542993667793fcb:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.42980247735977173,
+      "ref_rejected_logps": -1.179802417755127
+    },
+    "hotpot-5ab680425542995eadef000e:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.1418379545211792,
+      "ref_rejected_logps": -0.3918379843235016
+    },
+    "hotpot-5ab680425542995eadef000e:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.4740769863128662,
+      "ref_rejected_logps": -0.9740769863128662
+    },
+    "hotpot-5ab680425542995eadef000e:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.1418379545211792,
+      "ref_rejected_logps": -0.3918379843235016
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.5759600400924683,
+      "ref_rejected_logps": -0.8259600400924683
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:3:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.3837147951126099,
+      "ref_rejected_logps": -2.1337146759033203
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.4555248022079468,
+      "ref_rejected_logps": -2.2055249214172363
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.7055248022079468,
+      "ref_rejected_logps": -2.2055249214172363
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.20571862161159515,
+      "ref_rejected_logps": -1.7057186365127563
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.4741116464138031,
+      "ref_rejected_logps": -0.9741116762161255
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.4743492603302002,
+      "ref_rejected_logps": -0.9743492603302002
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.8259743452072144,
+      "ref_rejected_logps": -0.5759743452072144
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.34896567463874817,
+      "ref_rejected_logps": -3.098965644836426
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259743452072144,
+      "ref_rejected_logps": -0.5759743452072144
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:2:complete-second_hop-1": {
+      "ref_chosen_logps": -0.6931806802749634,
+      "ref_rejected_logps": -0.6931806802749634
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.6931806802749634,
+      "ref_rejected_logps": -0.6931806802749634
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:2:complete-second_hop-1": {
+      "ref_chosen_logps": -0.6931806802749634,
+      "ref_rejected_logps": -0.6931806802749634
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:1:original": {
+      "ref_chosen_logps": -2.126941442489624,
+      "ref_rejected_logps": -0.1269414871931076
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:3:complete-second_hop-2": {
+      "ref_chosen_logps": -1.139013409614563,
+      "ref_rejected_logps": -1.139013409614563
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.693195104598999,
+      "ref_rejected_logps": -0.693195104598999
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:1:original": {
+      "ref_chosen_logps": -1.139013409614563,
+      "ref_rejected_logps": -1.139013409614563
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.693195104598999,
+      "ref_rejected_logps": -0.693195104598999
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8259886503219604,
+      "ref_rejected_logps": -0.5759886503219604
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.5759886503219604,
+      "ref_rejected_logps": -0.8259886503219604
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -2.1269426345825195,
+      "ref_rejected_logps": -0.12694275379180908
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.8259886503219604,
+      "ref_rejected_logps": -0.5759886503219604
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.2132258117198944,
+      "ref_rejected_logps": -1.7132258415222168
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.4866273403167725,
+      "ref_rejected_logps": -1.4866273403167725
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.2366273403167725,
+      "ref_rejected_logps": -1.4866273403167725
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.2366273403167725,
+      "ref_rejected_logps": -1.4866273403167725
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8259498476982117,
+      "ref_rejected_logps": -0.5759498476982117
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259498476982117,
+      "ref_rejected_logps": -0.5759498476982117
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -2.5912837982177734,
+      "ref_rejected_logps": -0.09128377586603165
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.4065510630607605,
+      "ref_rejected_logps": -1.1565511226654053
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -2.5912837982177734,
+      "ref_rejected_logps": -0.09128377586603165
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:1:original": {
+      "ref_chosen_logps": -1.5019292831420898,
+      "ref_rejected_logps": -0.25192931294441223
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:2:original": {
+      "ref_chosen_logps": -0.2572363018989563,
+      "ref_rejected_logps": -1.5072362422943115
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:3:original": {
+      "ref_chosen_logps": -0.2572363018989563,
+      "ref_rejected_logps": -1.5072362422943115
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:2:complete-finish-2": {
+      "ref_chosen_logps": -2.697073459625244,
+      "ref_rejected_logps": -0.19707338511943817
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-finish-2": {
+      "ref_chosen_logps": -2.697073459625244,
+      "ref_rejected_logps": -0.19707338511943817
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.9992414712905884,
+      "ref_rejected_logps": -0.49924150109291077
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -2.697073459625244,
+      "ref_rejected_logps": -0.19707338511943817
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:2:original": {
+      "ref_chosen_logps": -1.750525712966919,
+      "ref_rejected_logps": -0.25052571296691895
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:3:original": {
+      "ref_chosen_logps": -1.750525712966919,
+      "ref_rejected_logps": -0.25052571296691895
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:2:complete-finish-1": {
+      "ref_chosen_logps": -2.697073459625244,
+      "ref_rejected_logps": -0.19707338511943817
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:0:original": {
+      "ref_chosen_logps": -0.19707338511943817,
+      "ref_rejected_logps": -2.447073459625244
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -1.1370046138763428,
+      "ref_rejected_logps": -0.3870046138763428
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8390951752662659,
+      "ref_rejected_logps": -0.5890951752662659
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.16022957861423492,
+      "ref_rejected_logps": -1.9102295637130737
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8390951752662659,
+      "ref_rejected_logps": -0.5890951752662659
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8260102868080139,
+      "ref_rejected_logps": -0.5760102868080139
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.16022957861423492,
+      "ref_rejected_logps": -1.9102295637130737
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.16022957861423492,
+      "ref_rejected_logps": -1.9102295637130737
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:finish:0:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1803514957427979,
+      "ref_rejected_logps": -0.4303515553474426
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1801352500915527,
+      "ref_rejected_logps": -0.43013519048690796
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-2": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-1": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:2:3:complete-finish-2": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:2:complete-finish-1": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-1": {
+      "ref_chosen_logps": -0.5869912505149841,
+      "ref_rejected_logps": -0.8369912505149841
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:original": {
+      "ref_chosen_logps": -0.31329014897346497,
+      "ref_rejected_logps": -1.3132901191711426
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.3868841230869293,
+      "ref_rejected_logps": -1.136884093284607
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:original": {
+      "ref_chosen_logps": -1.501940131187439,
+      "ref_rejected_logps": -0.25194016098976135
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -1.3156318664550781,
+      "ref_rejected_logps": -0.3156318962574005
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.3868841230869293,
+      "ref_rejected_logps": -1.136884093284607
+    },
+    "hotpot-5a8b75035542995d1e6f139c:finish:0:2:complete-finish-1": {
+      "ref_chosen_logps": -0.16912415623664856,
+      "ref_rejected_logps": -2.669124126434326
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -1.1713436841964722,
+      "ref_rejected_logps": -0.4213436543941498
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.1713436841964722,
+      "ref_rejected_logps": -0.4213436543941498
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5759831666946411,
+      "ref_rejected_logps": -0.8259831666946411
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259831666946411,
+      "ref_rejected_logps": -0.5759831666946411
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259831666946411,
+      "ref_rejected_logps": -0.5759831666946411
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259831666946411,
+      "ref_rejected_logps": -0.5759831666946411
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4741286337375641,
+      "ref_rejected_logps": -0.9741286039352417
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4741286337375641,
+      "ref_rejected_logps": -0.9741286039352417
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:3:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.12695114314556122,
+      "ref_rejected_logps": -2.126951217651367
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:1:2:original": {
+      "ref_chosen_logps": -2.0740370750427246,
+      "ref_rejected_logps": -2.8240370750427246
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:0:2:original": {
+      "ref_chosen_logps": -0.9368279576301575,
+      "ref_rejected_logps": -3.1868278980255127
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:3:2:original": {
+      "ref_chosen_logps": -1.9368278980255127,
+      "ref_rejected_logps": -3.1868278980255127
+    },
+    "hotpot-5adf01425542995ec70e8f53:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.6696298122406006,
+      "ref_rejected_logps": -2.4196298122406006
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.15268053114414215,
+      "ref_rejected_logps": -2.6526806354522705
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:original": {
+      "ref_chosen_logps": -0.621517539024353,
+      "ref_rejected_logps": -0.871517539024353
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.5133564472198486,
+      "ref_rejected_logps": -1.0133564472198486
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1797544956207275,
+      "ref_rejected_logps": -0.42975446581840515
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:2:complete-finish-2": {
+      "ref_chosen_logps": -3.1215176582336426,
+      "ref_rejected_logps": -0.871517539024353
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.9102270603179932,
+      "ref_rejected_logps": -0.16022704541683197
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.825943112373352,
+      "ref_rejected_logps": -0.575943112373352
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.825943112373352,
+      "ref_rejected_logps": -0.575943112373352
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:1:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.09124884754419327,
+      "ref_rejected_logps": -3.3412487506866455
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.136879563331604,
+      "ref_rejected_logps": -0.3868795335292816
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -1.136879563331604,
+      "ref_rejected_logps": -0.3868795335292816
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -3.2881062030792236,
+      "ref_rejected_logps": -0.03810613602399826
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:3:complete-second_hop-2": {
+      "ref_chosen_logps": -3.2881062030792236,
+      "ref_rejected_logps": -0.03810613602399826
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:3:0:original": {
+      "ref_chosen_logps": -0.5759677886962891,
+      "ref_rejected_logps": -0.8259677886962891
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:2:0:original": {
+      "ref_chosen_logps": -0.5759677886962891,
+      "ref_rejected_logps": -0.8259677886962891
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.8575395941734314,
+      "ref_rejected_logps": -1.1075396537780762
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.8575395941734314,
+      "ref_rejected_logps": -1.1075396537780762
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.6417375802993774,
+      "ref_rejected_logps": -1.1417375802993774
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:2:original": {
+      "ref_chosen_logps": -2.58089280128479,
+      "ref_rejected_logps": -0.08089276403188705
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:2:3:complete-second_hop-1": {
+      "ref_chosen_logps": -2.86323881149292,
+      "ref_rejected_logps": -0.8632389307022095
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:0:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.8259478807449341,
+      "ref_rejected_logps": -0.5759478807449341
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.8259395956993103,
+      "ref_rejected_logps": -0.5759395956993103
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.136871337890625,
+      "ref_rejected_logps": -0.3868712782859802
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.536283552646637,
+      "ref_rejected_logps": -1.0362834930419922
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.9740773439407349,
+      "ref_rejected_logps": -0.47407734394073486
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.6210527420043945,
+      "ref_rejected_logps": -0.8710527420043945
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8710527420043945,
+      "ref_rejected_logps": -0.6210527420043945
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8710527420043945,
+      "ref_rejected_logps": -0.6210527420043945
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.9113686680793762,
+      "ref_rejected_logps": -0.6613686680793762
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.3370630741119385,
+      "ref_rejected_logps": -0.5870630741119385
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.6507048010826111,
+      "ref_rejected_logps": -1.1507048606872559
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.8990730047225952,
+      "ref_rejected_logps": -0.6490730047225952
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.0251317024230957,
+      "ref_rejected_logps": -1.0251317024230957
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:original": {
+      "ref_chosen_logps": -0.7075226306915283,
+      "ref_rejected_logps": -1.2075226306915283
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:second_hop:2:3:original": {
+      "ref_chosen_logps": -1.5019724369049072,
+      "ref_rejected_logps": -0.251972496509552
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:2:complete-finish-2": {
+      "ref_chosen_logps": -1.7664296627044678,
+      "ref_rejected_logps": -0.266429603099823
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:0:complete-finish-2": {
+      "ref_chosen_logps": -0.29638269543647766,
+      "ref_rejected_logps": -2.2963826656341553
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -0.6941295862197876,
+      "ref_rejected_logps": -0.9441295862197876
+    },
+    "hotpot-5ab454745542991779162c75:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.5857670307159424,
+      "ref_rejected_logps": -0.8357670903205872
+    },
+    "hotpot-5ab454745542991779162c75:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.3357670307159424,
+      "ref_rejected_logps": -0.8357670903205872
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.674949049949646,
+      "ref_rejected_logps": -0.924949049949646
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.4994469881057739,
+      "ref_rejected_logps": -0.9994469881057739
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:0:2:original": {
+      "ref_chosen_logps": -0.924949049949646,
+      "ref_rejected_logps": -0.674949049949646
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -0.27231448888778687,
+      "ref_rejected_logps": -1.5223145484924316
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:2:original": {
+      "ref_chosen_logps": -0.924949049949646,
+      "ref_rejected_logps": -0.674949049949646
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.6727504134178162,
+      "ref_rejected_logps": -0.9227504134178162
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -1.4106183052062988,
+      "ref_rejected_logps": -0.910618245601654
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.6878324747085571,
+      "ref_rejected_logps": -1.1878324747085571
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:1:3:complete-finish-1": {
+      "ref_chosen_logps": -0.695639967918396,
+      "ref_rejected_logps": -0.695639967918396
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:0:3:complete-finish-1": {
+      "ref_chosen_logps": -0.41580790281295776,
+      "ref_rejected_logps": -2.9158079624176025
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -1.6878324747085571,
+      "ref_rejected_logps": -1.1878324747085571
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.16605958342552185,
+      "ref_rejected_logps": -1.9160596132278442
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:0:2:complete-second_hop-1": {
+      "ref_chosen_logps": -0.693230390548706,
+      "ref_rejected_logps": -0.693230390548706
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8259837031364441,
+      "ref_rejected_logps": -0.5759837031364441
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8259837031364441,
+      "ref_rejected_logps": -0.5759837031364441
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -2.3502066135406494,
+      "ref_rejected_logps": -0.10020658373832703
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:original": {
+      "ref_chosen_logps": -0.1761769950389862,
+      "ref_rejected_logps": -2.4261770248413086
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:complete-post-query-2": {
+      "ref_chosen_logps": -0.4746617078781128,
+      "ref_rejected_logps": -0.9746617078781128
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.15678910911083221,
+      "ref_rejected_logps": -2.4067890644073486
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.9988744258880615,
+      "ref_rejected_logps": -0.4988744258880615
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.9102479219436646,
+      "ref_rejected_logps": -0.16024796664714813
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.2119525521993637,
+      "ref_rejected_logps": -1.711952567100525
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:original": {
+      "ref_chosen_logps": -0.2119525521993637,
+      "ref_rejected_logps": -1.711952567100525
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.9935078620910645,
+      "ref_rejected_logps": -0.49350786209106445
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -0.2119525521993637,
+      "ref_rejected_logps": -1.711952567100525
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.6691929697990417,
+      "ref_rejected_logps": -0.9191929697990417
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:0:3:original": {
+      "ref_chosen_logps": -0.3869009017944336,
+      "ref_rejected_logps": -1.1369009017944336
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.3869009017944336,
+      "ref_rejected_logps": -1.1369009017944336
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.25358185172080994,
+      "ref_rejected_logps": -1.5035818815231323
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:0:2:original": {
+      "ref_chosen_logps": -0.25334250926971436,
+      "ref_rejected_logps": -1.5033425092697144
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:2:original": {
+      "ref_chosen_logps": -0.8270259499549866,
+      "ref_rejected_logps": -0.5770259499549866
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.8339922428131104,
+      "ref_rejected_logps": -0.5839922428131104
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.6268115043640137,
+      "ref_rejected_logps": -1.1268115043640137
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:2:original": {
+      "ref_chosen_logps": -1.1346824169158936,
+      "ref_rejected_logps": -0.6346824169158936
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:3:original": {
+      "ref_chosen_logps": -0.6346824169158936,
+      "ref_rejected_logps": -1.1346824169158936
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:2:original": {
+      "ref_chosen_logps": -0.3133179545402527,
+      "ref_rejected_logps": -1.3133180141448975
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:3:original": {
+      "ref_chosen_logps": -1.7687689065933228,
+      "ref_rejected_logps": -2.768768787384033
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.59993976354599,
+      "ref_rejected_logps": -1.0999398231506348
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:3:original": {
+      "ref_chosen_logps": -0.4741249978542328,
+      "ref_rejected_logps": -0.9741250276565552
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4741249978542328,
+      "ref_rejected_logps": -0.9741250276565552
+    },
+    "hotpot-5a86613a5542991e77181626:finish:0:1:original": {
+      "ref_chosen_logps": -0.2014806717634201,
+      "ref_rejected_logps": -1.7014806270599365
+    },
+    "hotpot-5a86613a5542991e77181626:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.9104640483856201,
+      "ref_rejected_logps": -0.1604640632867813
+    },
+    "hotpot-5a86613a5542991e77181626:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.3136213421821594,
+      "ref_rejected_logps": -1.3136212825775146
+    },
+    "hotpot-5a86613a5542991e77181626:finish:1:3:complete-finish-1": {
+      "ref_chosen_logps": -0.3136213421821594,
+      "ref_rejected_logps": -1.3136212825775146
+    },
+    "hotpot-5a86613a5542991e77181626:finish:2:1:original": {
+      "ref_chosen_logps": -1.3136212825775146,
+      "ref_rejected_logps": -0.3136213421821594
+    },
+    "hotpot-5a86613a5542991e77181626:finish:3:1:original": {
+      "ref_chosen_logps": -1.9106321334838867,
+      "ref_rejected_logps": -0.16063208878040314
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.1301857978105545,
+      "ref_rejected_logps": -2.130185842514038
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8261833786964417,
+      "ref_rejected_logps": -0.5761833786964417
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-query-2": {
+      "ref_chosen_logps": -1.1368861198425293,
+      "ref_rejected_logps": -0.3868861496448517
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.1974908113479614,
+      "ref_rejected_logps": -0.6974908113479614
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:2:1:complete-post-query-4": {
+      "ref_chosen_logps": -1.1368716955184937,
+      "ref_rejected_logps": -0.38687166571617126
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -2.3524465560913086,
+      "ref_rejected_logps": -0.10244644433259964
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.147362470626831,
+      "ref_rejected_logps": -0.39736247062683105
+    },
+    "hotpot-5a77593b55429972597f1506:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.8281446695327759,
+      "ref_rejected_logps": -0.5781446695327759
+    },
+    "hotpot-5a77593b55429972597f1506:finish:1:0:original": {
+      "ref_chosen_logps": -0.8281446695327759,
+      "ref_rejected_logps": -0.5781446695327759
+    },
+    "hotpot-5a77593b55429972597f1506:finish:3:0:original": {
+      "ref_chosen_logps": -1.5319733619689941,
+      "ref_rejected_logps": -0.28197330236434937
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.47464561462402344,
+      "ref_rejected_logps": -0.9746456146240234
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:0:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.7582298517227173,
+      "ref_rejected_logps": -1.2582298517227173
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.7582298517227173,
+      "ref_rejected_logps": -1.2582298517227173
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:2:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.048679418861866,
+      "ref_rejected_logps": -3.2986793518066406
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:original": {
+      "ref_chosen_logps": -0.6625552773475647,
+      "ref_rejected_logps": -2.66255521774292
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.6934482455253601,
+      "ref_rejected_logps": -0.6934482455253601
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.575939416885376,
+      "ref_rejected_logps": -0.825939416885376
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.6934482455253601,
+      "ref_rejected_logps": -0.6934482455253601
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:original": {
+      "ref_chosen_logps": -0.7452920079231262,
+      "ref_rejected_logps": -3.2452919483184814
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:original": {
+      "ref_chosen_logps": -0.7452920079231262,
+      "ref_rejected_logps": -3.2452919483184814
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -2.580826759338379,
+      "ref_rejected_logps": -0.08082668483257294
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:2:3:complete-finish-2": {
+      "ref_chosen_logps": -0.9818676710128784,
+      "ref_rejected_logps": -0.4818677008152008
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:3:2:complete-finish-1": {
+      "ref_chosen_logps": -0.9979046583175659,
+      "ref_rejected_logps": -0.8729046583175659
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.9811529517173767,
+      "ref_rejected_logps": -0.4811529517173767
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:2:complete-finish-1": {
+      "ref_chosen_logps": -2.580382823944092,
+      "ref_rejected_logps": -0.0803828164935112
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.4811529517173767,
+      "ref_rejected_logps": -0.9811529517173767
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -0.0803828164935112,
+      "ref_rejected_logps": -2.580382823944092
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:2:0:complete-finish-2": {
+      "ref_chosen_logps": -0.0803828164935112,
+      "ref_rejected_logps": -2.580382823944092
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -2.8119723796844482,
+      "ref_rejected_logps": -0.06197243183851242
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.903326153755188,
+      "ref_rejected_logps": -0.4033261835575104
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.8119723796844482,
+      "ref_rejected_logps": -0.06197243183851242
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.8349467515945435,
+      "ref_rejected_logps": -0.33494672179222107
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.8416005969047546,
+      "ref_rejected_logps": -0.5916005969047546
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:1:3:complete-post-query-3": {
+      "ref_chosen_logps": -1.142940878868103,
+      "ref_rejected_logps": -0.3929409086704254
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.8416005969047546,
+      "ref_rejected_logps": -0.5916005969047546
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:1:2:complete-second_hop-1": {
+      "ref_chosen_logps": -1.667288064956665,
+      "ref_rejected_logps": -0.917288064956665
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.667288064956665,
+      "ref_rejected_logps": -0.917288064956665
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.9741000533103943,
+      "ref_rejected_logps": -0.4741000533103943
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.9741000533103943,
+      "ref_rejected_logps": -0.4741000533103943
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.9741036891937256,
+      "ref_rejected_logps": -0.4741036891937256
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.9741036891937256,
+      "ref_rejected_logps": -0.4741036891937256
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.9741036891937256,
+      "ref_rejected_logps": -0.4741036891937256
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-query-2": {
+      "ref_chosen_logps": -0.8271971940994263,
+      "ref_rejected_logps": -0.8271971940994263
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.3202298879623413,
+      "ref_rejected_logps": -1.3202298879623413
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:original": {
+      "ref_chosen_logps": -0.16036048531532288,
+      "ref_rejected_logps": -1.9103604555130005
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-1": {
+      "ref_chosen_logps": -1.5019290447235107,
+      "ref_rejected_logps": -0.25192904472351074
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.2051118165254593,
+      "ref_rejected_logps": -1.7051118612289429
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-2": {
+      "ref_chosen_logps": -0.4791945815086365,
+      "ref_rejected_logps": -0.9791945815086365
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-query-2": {
+      "ref_chosen_logps": -1.9103301763534546,
+      "ref_rejected_logps": -0.16033022105693817
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-1": {
+      "ref_chosen_logps": -1.1473007202148438,
+      "ref_rejected_logps": -0.39730069041252136
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -2.5808756351470947,
+      "ref_rejected_logps": -0.08087572455406189
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -2.3514819145202637,
+      "ref_rejected_logps": -0.10148198157548904
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:original": {
+      "ref_chosen_logps": -0.25193220376968384,
+      "ref_rejected_logps": -1.501932144165039
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:1:0:complete-post-query-3": {
+      "ref_chosen_logps": -1.139106035232544,
+      "ref_rejected_logps": -0.38910597562789917
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.8401724696159363,
+      "ref_rejected_logps": -0.5901724696159363
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.4066588878631592,
+      "ref_rejected_logps": -1.1566588878631592
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-3": {
+      "ref_chosen_logps": -0.3974880874156952,
+      "ref_rejected_logps": -1.1474881172180176
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.9166578054428101,
+      "ref_rejected_logps": -1.16665780544281
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5810244679450989,
+      "ref_rejected_logps": -1.081024408340454
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.696669340133667,
+      "ref_rejected_logps": -0.696669340133667
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:original": {
+      "ref_chosen_logps": -0.6931471824645996,
+      "ref_rejected_logps": -0.6931471824645996
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.9740769863128662,
+      "ref_rejected_logps": -0.4740769863128662
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.6947667598724365,
+      "ref_rejected_logps": -0.6947667598724365
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.6947667598724365,
+      "ref_rejected_logps": -0.6947667598724365
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.0654239654541016,
+      "ref_rejected_logps": -0.5654239654541016
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.3064028322696686,
+      "ref_rejected_logps": -2.3064029216766357
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:original": {
+      "ref_chosen_logps": -0.6931471824645996,
+      "ref_rejected_logps": -0.6931471824645996
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:3:0:original": {
+      "ref_chosen_logps": -1.9274628162384033,
+      "ref_rejected_logps": -0.17746277153491974
+    }
+  }
+}

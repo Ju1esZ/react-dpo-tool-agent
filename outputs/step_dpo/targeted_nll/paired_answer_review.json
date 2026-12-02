@@ -1,0 +1,204 @@
+{
+  "counts": {
+    "improved": {
+      "content_change": 2,
+      "equivalent": 1,
+      "reference_ambiguity": 2
+    },
+    "regressed": {
+      "content_change": 2,
+      "equivalent": 8,
+      "reference_ambiguity": 3
+    }
+  },
+  "scope": "Post-evaluation descriptive review of the union of exact score changes for the two development-selected beta 0.3 policies. Does not enter the score or layout selection.",
+  "sources": {
+    "outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s42.jsonl": "0ad0aa36ff771d42065e700f481acc72922f46ccddc95fb294ef580c9a31c4a3",
+    "outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s43.jsonl": "4fe335026ca07aef1742b8b1bf0cf8279e2321d806d9ad7e6ed03e535802706e",
+    "outputs/step_dpo/targeted_nll/eval/fresh-base.jsonl": "b14ed4550f08072410afd03e979344b9d93221fd088cf51b4130b3e12c026ffb",
+    "outputs/step_dpo/targeted_nll/fresh.jsonl": "f6bd9a83e1c99e1281fb389bb5ff34d725923bc8e7264fc9cf85f34c7ddd32ec",
+    "outputs/step_dpo/targeted_nll/selection.json": "93923ca886c80d04b79cbc85ff68a579b3a99dc0f480afc02ea624ae1674307d"
+  },
+  "tasks": {
+    "hotpot-5a77bc9955429967ab105256": {
+      "answers": {
+        "b0.3-s42": "Bangor International Airport",
+        "b0.3-s43": "Bangor International Airport",
+        "base": "Bangor Air National Guard Base"
+      },
+      "category": "content_change",
+      "direction": "regressed",
+      "reason": "The question asks for the Air Base. The output switched to the airport the base shares."
+    },
+    "hotpot-5a79d8ec5542996c55b2dc7e": {
+      "answers": {
+        "b0.3-s42": "Brea",
+        "b0.3-s43": "Brea",
+        "base": "Brea, California"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "The question already specifies California. Brea denotes the same city."
+    },
+    "hotpot-5a7bb16f554299294a54aa9f": {
+      "answers": {
+        "b0.3-s42": "Lakshmibai, the Rani of Jhansi",
+        "b0.3-s43": "Lakshmibai",
+        "base": "Lakshmibai, the Rani of Jhansi"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "Lakshmibai and Lakshmibai, the Rani of Jhansi name the same queen."
+    },
+    "hotpot-5a7e71ab55429949594199bc": {
+      "answers": {
+        "b0.3-s42": "Reunited Worlds",
+        "b0.3-s43": "Reunited Worlds",
+        "base": "Cinderella and Four Knights"
+      },
+      "category": "reference_ambiguity",
+      "direction": "improved",
+      "reason": "The question asks for a 2016 drama, and the supporting biography dates Cinderella and Four Knights to 2016 and Reunited Worlds to 2017."
+    },
+    "hotpot-5a7f74975542992097ad2f77": {
+      "answers": {
+        "b0.3-s42": "6,241",
+        "b0.3-s43": "350,000",
+        "base": "6,241"
+      },
+      "category": "reference_ambiguity",
+      "direction": "regressed",
+      "reason": "The question asks for a state but the source and reference give the town Meredith's population. The generated 350,000 does not match the supported town figure either."
+    },
+    "hotpot-5a835a265542992ef85e2281": {
+      "answers": {
+        "b0.3-s42": "film industry",
+        "b0.3-s43": "Theater and film.",
+        "base": "Edgar Selwyn worked in theater and film, while Chantal Akerman worked in film and art."
+      },
+      "category": "reference_ambiguity",
+      "direction": "improved",
+      "reason": "Both sources support film as their common industry. The theatre qualifier is supported for Selwyn and the supplied passage does not establish it for Akerman."
+    },
+    "hotpot-5a85ee635542994775f606b4": {
+      "answers": {
+        "b0.3-s42": "Dal Lake",
+        "b0.3-s43": "Dal Lake",
+        "base": "Waterton Lake"
+      },
+      "category": "content_change",
+      "direction": "improved",
+      "reason": "The locations Srinagar and the southern Alberta\u2013Montana border establish Dal Lake as farther south."
+    },
+    "hotpot-5a89e3995542992e4fca844d": {
+      "answers": {
+        "b0.3-s42": "Chippewa",
+        "b0.3-s43": "Chippewa",
+        "base": "Chippewa County"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "The question requests the name of a Michigan county. Chippewa and Chippewa County identify the same county."
+    },
+    "hotpot-5a8a3dd55542995153361360": {
+      "answers": {
+        "b0.3-s42": "yes",
+        "b0.3-s43": "yes",
+        "base": "no"
+      },
+      "category": "reference_ambiguity",
+      "direction": "regressed",
+      "reason": "Hytner is a film director and Deren is a filmmaker. The scope of same role makes the yes or no label ambiguous."
+    },
+    "hotpot-5a8b78f055429971feec471a": {
+      "answers": {
+        "b0.3-s42": "yes",
+        "b0.3-s43": "yes",
+        "base": "Steve Sekely was known by multiple names, while William King Baggot was known by nicknames."
+      },
+      "category": "equivalent",
+      "direction": "improved",
+      "reason": "The baseline prose already affirms that both figures were known by multiple names or nicknames."
+    },
+    "hotpot-5a8febb555429916514e73e4": {
+      "answers": {
+        "b0.3-s42": "Dachshund",
+        "b0.3-s43": "Dachshund",
+        "base": "Dachshunds"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "Dachshund and Dachshunds are singular and plural names for the same breed."
+    },
+    "hotpot-5ab58ee6554299488d4d99d6": {
+      "answers": {
+        "b0.3-s42": "The birthdate of James Vallo is not provided in the given excerpts.",
+        "b0.3-s43": "February 13, 1946",
+        "base": "The birthdate of James Vallo is not provided in the given excerpts."
+      },
+      "category": "content_change",
+      "direction": "improved",
+      "reason": "The movie lists Joe Estevez and his biography establishes February 13, 1946. The baseline identified James Vallo instead."
+    },
+    "hotpot-5abaa8b355429901930fa87f": {
+      "answers": {
+        "b0.3-s42": "Metro Vancouver",
+        "b0.3-s43": "Metro Vancouver regional district",
+        "base": "Metro Vancouver regional district"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "Metro Vancouver names the same regional district identified in the question."
+    },
+    "hotpot-5abea85f5542990832d3a070": {
+      "answers": {
+        "b0.3-s42": "June",
+        "b0.3-s43": "June 2007",
+        "base": "June 2007"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "The question asks for the month and the model gives June in both cases."
+    },
+    "hotpot-5adc1af75542994650320c75": {
+      "answers": {
+        "b0.3-s42": "1998",
+        "b0.3-s43": "2003",
+        "base": "1998"
+      },
+      "category": "content_change",
+      "direction": "regressed",
+      "reason": "The single Believe was released in 1998. The model used the compilation album's 2003 release year."
+    },
+    "hotpot-5adcde475542994d58a2f709": {
+      "answers": {
+        "b0.3-s42": "eastern India",
+        "b0.3-s43": "eastern",
+        "base": "eastern India"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "The question already supplies India, so eastern and eastern India give the same region."
+    },
+    "hotpot-5ade630e55429975fa854eb7": {
+      "answers": {
+        "b0.3-s42": "extinct fossil species",
+        "b0.3-s43": "Old World fossil representatives",
+        "base": "Old World fossil representatives"
+      },
+      "category": "reference_ambiguity",
+      "direction": "regressed",
+      "reason": "The question says lions, the supporting paragraph is about the genus Puma, and the output loses the geographical qualifier on the fossils."
+    },
+    "hotpot-5ae7ef625542994a481bbe40": {
+      "answers": {
+        "b0.3-s42": "Umina Beach",
+        "b0.3-s43": "Umina Beach",
+        "base": "Umina Beach, New South Wales"
+      },
+      "category": "equivalent",
+      "direction": "regressed",
+      "reason": "Umina Beach and Umina Beach, New South Wales name the same suburb."
+    }
+  }
+}

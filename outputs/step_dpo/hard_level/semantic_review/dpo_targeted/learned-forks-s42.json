@@ -1,0 +1,1561 @@
+{
+  "settings": {
+    "preferences_sha256": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+    "model": "data/model",
+    "model_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "max_context": 8192,
+    "bf16": true,
+    "first_divergence": true,
+    "save_top_tokens": true,
+    "reference_adapter_sha256": "bebf34137df2e4d03fb95b9fa77158935196cc968785121987a82b2801168c6f"
+  },
+  "pairs": {
+    "hotpot-5a7df0245542995f4f402330:finish:3:0:original": {
+      "ref_chosen_logps": -1.5686273574829102,
+      "ref_rejected_logps": -0.8186272978782654
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -1.3186273574829102,
+      "ref_rejected_logps": -0.8186272978782654
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -1.3186273574829102,
+      "ref_rejected_logps": -0.8186272978782654
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:1:2:complete-finish-2": {
+      "ref_chosen_logps": -1.3186273574829102,
+      "ref_rejected_logps": -0.8186272978782654
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:3:1:original": {
+      "ref_chosen_logps": -1.5686273574829102,
+      "ref_rejected_logps": -0.8186272978782654
+    },
+    "hotpot-5a7df0245542995f4f402330:finish:3:2:original": {
+      "ref_chosen_logps": -1.5686273574829102,
+      "ref_rejected_logps": -1.3186273574829102
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -2.885032892227173,
+      "ref_rejected_logps": -0.6350328326225281
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:3:original": {
+      "ref_chosen_logps": -1.9949097633361816,
+      "ref_rejected_logps": -0.9949097037315369
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:original": {
+      "ref_chosen_logps": -2.000156879425049,
+      "ref_rejected_logps": -0.750156819820404
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:original": {
+      "ref_chosen_logps": -2.000156879425049,
+      "ref_rejected_logps": -1.0001568794250488
+    },
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:complete-finish-1": {
+      "ref_chosen_logps": -3.264373302459717,
+      "ref_rejected_logps": -0.5143731832504272
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:1:original": {
+      "ref_chosen_logps": -1.9102269411087036,
+      "ref_rejected_logps": -0.1602269411087036
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:3:original": {
+      "ref_chosen_logps": -0.9740997552871704,
+      "ref_rejected_logps": -0.4740997552871704
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.3890186548233032,
+      "ref_rejected_logps": -1.3890186548233032
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.0916392803192139,
+      "ref_rejected_logps": -1.5916392803192139
+    },
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:0:original": {
+      "ref_chosen_logps": -0.9740997552871704,
+      "ref_rejected_logps": -0.4740997552871704
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.4793134033679962,
+      "ref_rejected_logps": -0.9793133735656738
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -1.3140044212341309,
+      "ref_rejected_logps": -0.31400439143180847
+    },
+    "hotpot-5a790b8f554299148911f9d1:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -1.7078200578689575,
+      "ref_rejected_logps": -0.20782002806663513
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:0:2:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5421081781387329,
+      "ref_rejected_logps": -2.2921080589294434
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:1:2:complete-second_hop-2": {
+      "ref_chosen_logps": -3.2880465984344482,
+      "ref_rejected_logps": -0.03804657980799675
+    },
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:3:2:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5765833258628845,
+      "ref_rejected_logps": -0.8265833258628845
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:original": {
+      "ref_chosen_logps": -0.4764024615287781,
+      "ref_rejected_logps": -1.2264025211334229
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -0.4764024615287781,
+      "ref_rejected_logps": -1.2264025211334229
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:complete-finish-2": {
+      "ref_chosen_logps": -0.5567217469215393,
+      "ref_rejected_logps": -1.0567216873168945
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -2.1790223121643066,
+      "ref_rejected_logps": -0.179022416472435
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:0:2:original": {
+      "ref_chosen_logps": -2.1790223121643066,
+      "ref_rejected_logps": -0.179022416472435
+    },
+    "hotpot-5a8097285542996402f6a57e:finish:1:2:original": {
+      "ref_chosen_logps": -0.6335033774375916,
+      "ref_rejected_logps": -0.8835033774375916
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.47663652896881104,
+      "ref_rejected_logps": -0.976636528968811
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.2657114267349243,
+      "ref_rejected_logps": -1.5157114267349243
+    },
+    "hotpot-5abea3e75542997ec76fd341:finish:0:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.2657114267349243,
+      "ref_rejected_logps": -1.5157114267349243
+    },
+    "hotpot-5a85cc765542991dd0999e9d:finish:1:0:original": {
+      "ref_chosen_logps": -1.7256081104278564,
+      "ref_rejected_logps": -0.22560814023017883
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:1:3:original": {
+      "ref_chosen_logps": -1.1368770599365234,
+      "ref_rejected_logps": -0.38687700033187866
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:0:3:original": {
+      "ref_chosen_logps": -0.9613020420074463,
+      "ref_rejected_logps": -1.4613020420074463
+    },
+    "hotpot-5ac31743554299741d48a1c8:second_hop:2:3:original": {
+      "ref_chosen_logps": -1.1368770599365234,
+      "ref_rejected_logps": -0.38687700033187866
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:original": {
+      "ref_chosen_logps": -1.4151231050491333,
+      "ref_rejected_logps": -0.4151230752468109
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:2:original": {
+      "ref_chosen_logps": -0.9740772843360901,
+      "ref_rejected_logps": -0.4740772843360901
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.31359389424324036,
+      "ref_rejected_logps": -1.313593864440918
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:1:original": {
+      "ref_chosen_logps": -2.3502087593078613,
+      "ref_rejected_logps": -0.10020873695611954
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:2:original": {
+      "ref_chosen_logps": -2.3502087593078613,
+      "ref_rejected_logps": -0.10020873695611954
+    },
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.3136396110057831,
+      "ref_rejected_logps": -1.3136396408081055
+    },
+    "hotpot-5ac31743554299741d48a1c8:finish:0:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.25194886326789856,
+      "ref_rejected_logps": -1.5019488334655762
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -1.9207161664962769,
+      "ref_rejected_logps": -0.17071615159511566
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -1.921412467956543,
+      "ref_rejected_logps": -0.6714124083518982
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.25193431973457336,
+      "ref_rejected_logps": -1.501934289932251
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:2:complete-post-query-3": {
+      "ref_chosen_logps": -0.12692804634571075,
+      "ref_rejected_logps": -2.1269280910491943
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.858500599861145,
+      "ref_rejected_logps": -0.608500599861145
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.000126600265503,
+      "ref_rejected_logps": -0.5001266598701477
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -1.1473791599273682,
+      "ref_rejected_logps": -0.39737918972969055
+    },
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:2:complete-post-query-3": {
+      "ref_chosen_logps": -0.6079303622245789,
+      "ref_rejected_logps": -0.8579303622245789
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.2520811855792999,
+      "ref_rejected_logps": -1.5020811557769775
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.0659433975815773,
+      "ref_rejected_logps": -2.815943479537964
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:2:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -2.356478691101074,
+      "ref_rejected_logps": -0.6064788103103638
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.0659433975815773,
+      "ref_rejected_logps": -2.815943479537964
+    },
+    "hotpot-5a8ec5c35542995a26add50e:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.0659433975815773,
+      "ref_rejected_logps": -2.815943479537964
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:3:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.2520811855792999,
+      "ref_rejected_logps": -1.5020811557769775
+    },
+    "hotpot-5a8ac5d25542992d82986f7a:finish:0:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.2581738233566284,
+      "ref_rejected_logps": -0.5081738233566284
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.760474681854248,
+      "ref_rejected_logps": -3.510474681854248
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:1:complete-post-query-2": {
+      "ref_chosen_logps": -1.3591378927230835,
+      "ref_rejected_logps": -0.3591378629207611
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.7604746222496033,
+      "ref_rejected_logps": -3.510474681854248
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.760474681854248,
+      "ref_rejected_logps": -3.510474681854248
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -1.139031171798706,
+      "ref_rejected_logps": -0.38903117179870605
+    },
+    "hotpot-5ae12a0e5542990adbacf724:finish:2:1:complete-post-query-2": {
+      "ref_chosen_logps": -2.9539623260498047,
+      "ref_rejected_logps": -1.8289622068405151
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.826119065284729,
+      "ref_rejected_logps": -0.576119065284729
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.9742910861968994,
+      "ref_rejected_logps": -0.4742911159992218
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.16022664308547974,
+      "ref_rejected_logps": -1.910226583480835
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:original": {
+      "ref_chosen_logps": -0.8713542819023132,
+      "ref_rejected_logps": -0.6213542819023132
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.013967752456665,
+      "ref_rejected_logps": -0.763967752456665
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:0:original": {
+      "ref_chosen_logps": -0.8713542819023132,
+      "ref_rejected_logps": -0.6213542819023132
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:2:original": {
+      "ref_chosen_logps": -0.8713542819023132,
+      "ref_rejected_logps": -0.6213542819023132
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:2:original": {
+      "ref_chosen_logps": -0.8713542819023132,
+      "ref_rejected_logps": -0.6213542819023132
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -0.8713542819023132,
+      "ref_rejected_logps": -3.121354341506958
+    },
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.5762566328048706,
+      "ref_rejected_logps": -2.95125675201416
+    },
+    "hotpot-5ab764665542993667793fcb:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.1662521362304688,
+      "ref_rejected_logps": -0.41625213623046875
+    },
+    "hotpot-5ab764665542993667793fcb:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.19301815330982208,
+      "ref_rejected_logps": -1.9430181980133057
+    },
+    "hotpot-5ab680425542995eadef000e:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.3200262784957886,
+      "ref_rejected_logps": -0.32002630829811096
+    },
+    "hotpot-5ab680425542995eadef000e:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.575939416885376,
+      "ref_rejected_logps": -0.825939416885376
+    },
+    "hotpot-5ab680425542995eadef000e:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.3200262784957886,
+      "ref_rejected_logps": -0.32002630829811096
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.2519609034061432,
+      "ref_rejected_logps": -1.5019608736038208
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:3:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.3343849182128906,
+      "ref_rejected_logps": -2.0843849182128906
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.3345708847045898,
+      "ref_rejected_logps": -2.08457088470459
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8345709443092346,
+      "ref_rejected_logps": -2.08457088470459
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.20572279393672943,
+      "ref_rejected_logps": -1.7057228088378906
+    },
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.16024573147296906,
+      "ref_rejected_logps": -1.9102457761764526
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.4746527075767517,
+      "ref_rejected_logps": -0.9746527075767517
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:2:1:original": {
+      "ref_chosen_logps": -1.3132951259613037,
+      "ref_rejected_logps": -0.3132951259613037
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.4048449397087097,
+      "ref_rejected_logps": -3.1548449993133545
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.3132951259613037,
+      "ref_rejected_logps": -0.3132951259613037
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:2:complete-second_hop-1": {
+      "ref_chosen_logps": -1.3132766485214233,
+      "ref_rejected_logps": -0.31327664852142334
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.3132766485214233,
+      "ref_rejected_logps": -0.31327664852142334
+    },
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:2:complete-second_hop-1": {
+      "ref_chosen_logps": -1.3132766485214233,
+      "ref_rejected_logps": -0.31327664852142334
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:1:original": {
+      "ref_chosen_logps": -1.1368889808654785,
+      "ref_rejected_logps": -0.38688892126083374
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:3:complete-second_hop-2": {
+      "ref_chosen_logps": -1.0177130699157715,
+      "ref_rejected_logps": -1.2677130699157715
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.576008141040802,
+      "ref_rejected_logps": -0.826008141040802
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:1:original": {
+      "ref_chosen_logps": -1.2677130699157715,
+      "ref_rejected_logps": -1.0177130699157715
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.826008141040802,
+      "ref_rejected_logps": -0.576008141040802
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.693225622177124,
+      "ref_rejected_logps": -0.693225622177124
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.693225622177124,
+      "ref_rejected_logps": -0.693225622177124
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.1368939876556396,
+      "ref_rejected_logps": -0.3868939280509949
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.693225622177124,
+      "ref_rejected_logps": -0.693225622177124
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.16991101205348969,
+      "ref_rejected_logps": -1.9199110269546509
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.3921327590942383,
+      "ref_rejected_logps": -1.8921327590942383
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.1421327590942383,
+      "ref_rejected_logps": -1.8921327590942383
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.1421327590942383,
+      "ref_rejected_logps": -1.8921327590942383
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.501937747001648,
+      "ref_rejected_logps": -0.25193774700164795
+    },
+    "hotpot-5ade58b45542992fa25da75f:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.501937747001648,
+      "ref_rejected_logps": -0.25193774700164795
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -2.8221259117126465,
+      "ref_rejected_logps": -0.07212595641613007
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.4090275764465332,
+      "ref_rejected_logps": -1.1590275764465332
+    },
+    "hotpot-5a83736a554299123d8c2130:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -2.8221259117126465,
+      "ref_rejected_logps": -0.07212595641613007
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:1:original": {
+      "ref_chosen_logps": -0.9740773439407349,
+      "ref_rejected_logps": -0.47407734394073486
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:2:original": {
+      "ref_chosen_logps": -0.2572391629219055,
+      "ref_rejected_logps": -1.5072391033172607
+    },
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:3:original": {
+      "ref_chosen_logps": -0.2572391629219055,
+      "ref_rejected_logps": -1.5072391033172607
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:2:complete-finish-2": {
+      "ref_chosen_logps": -2.7281973361968994,
+      "ref_rejected_logps": -0.2281973510980606
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-finish-2": {
+      "ref_chosen_logps": -2.7281973361968994,
+      "ref_rejected_logps": -0.2281973510980606
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -1.0004608631134033,
+      "ref_rejected_logps": -0.5004608631134033
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -2.7281973361968994,
+      "ref_rejected_logps": -0.2281973510980606
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:2:original": {
+      "ref_chosen_logps": -1.5622203350067139,
+      "ref_rejected_logps": -0.31222036480903625
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:3:original": {
+      "ref_chosen_logps": -1.5622203350067139,
+      "ref_rejected_logps": -0.31222036480903625
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:2:complete-finish-1": {
+      "ref_chosen_logps": -2.7281973361968994,
+      "ref_rejected_logps": -0.2281973510980606
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:0:original": {
+      "ref_chosen_logps": -0.2281973510980606,
+      "ref_rejected_logps": -2.2281973361968994
+    },
+    "hotpot-5a8d0215554299441c6b9fb2:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -1.137006163597107,
+      "ref_rejected_logps": -0.38700613379478455
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5928028225898743,
+      "ref_rejected_logps": -0.8428028225898743
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.06197063997387886,
+      "ref_rejected_logps": -2.8119707107543945
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.5928028225898743,
+      "ref_rejected_logps": -0.8428028225898743
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8260301947593689,
+      "ref_rejected_logps": -0.5760301947593689
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.06197063997387886,
+      "ref_rejected_logps": -2.8119707107543945
+    },
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-1": {
+      "ref_chosen_logps": -0.06197063997387886,
+      "ref_rejected_logps": -2.8119707107543945
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:finish:0:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8848180174827576,
+      "ref_rejected_logps": -0.6348180174827576
+    },
+    "hotpot-5a8b30c45542995d1e6f1305:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8848180174827576,
+      "ref_rejected_logps": -0.6348180174827576
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-2": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-1": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:2:3:complete-finish-2": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:2:complete-finish-1": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-1": {
+      "ref_chosen_logps": -0.26095765829086304,
+      "ref_rejected_logps": -1.5109577178955078
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:original": {
+      "ref_chosen_logps": -0.4741038680076599,
+      "ref_rejected_logps": -0.9741038680076599
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.4740919768810272,
+      "ref_rejected_logps": -0.9740920066833496
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:original": {
+      "ref_chosen_logps": -1.7014248371124268,
+      "ref_rejected_logps": -0.20142483711242676
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -1.5034666061401367,
+      "ref_rejected_logps": -0.2534666061401367
+    },
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.4740919768810272,
+      "ref_rejected_logps": -0.9740920066833496
+    },
+    "hotpot-5a8b75035542995d1e6f139c:finish:0:2:complete-finish-1": {
+      "ref_chosen_logps": -0.1746167093515396,
+      "ref_rejected_logps": -2.424616813659668
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8730604648590088,
+      "ref_rejected_logps": -0.6230604648590088
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.8730604648590088,
+      "ref_rejected_logps": -0.6230604648590088
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.3869272768497467,
+      "ref_rejected_logps": -1.1369272470474243
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.1369272470474243,
+      "ref_rejected_logps": -0.3869272768497467
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.1369272470474243,
+      "ref_rejected_logps": -0.3869272768497467
+    },
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.1369272470474243,
+      "ref_rejected_logps": -0.3869272768497467
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.31328099966049194,
+      "ref_rejected_logps": -1.3132810592651367
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.31328099966049194,
+      "ref_rejected_logps": -1.3132810592651367
+    },
+    "hotpot-5abc09215542993f40c73c5b:second_hop:3:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.12697215378284454,
+      "ref_rejected_logps": -2.126972198486328
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:1:2:original": {
+      "ref_chosen_logps": -1.9674017429351807,
+      "ref_rejected_logps": -3.7174017429351807
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:0:2:original": {
+      "ref_chosen_logps": -0.8782797455787659,
+      "ref_rejected_logps": -3.503279685974121
+    },
+    "hotpot-5a8f297255429918e830d1af:finish:3:2:original": {
+      "ref_chosen_logps": -1.878279685974121,
+      "ref_rejected_logps": -3.503279685974121
+    },
+    "hotpot-5adf01425542995ec70e8f53:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.538026750087738,
+      "ref_rejected_logps": -2.788026809692383
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.15266211330890656,
+      "ref_rejected_logps": -2.6526620388031006
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:original": {
+      "ref_chosen_logps": -0.733778715133667,
+      "ref_rejected_logps": -0.733778715133667
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.4296039938926697,
+      "ref_rejected_logps": -1.1796040534973145
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1704941987991333,
+      "ref_rejected_logps": -0.4204941987991333
+    },
+    "hotpot-5abc09215542993f40c73c5b:finish:0:2:complete-finish-2": {
+      "ref_chosen_logps": -3.233778715133667,
+      "ref_rejected_logps": -0.733778715133667
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:1:0:complete-second_hop-1": {
+      "ref_chosen_logps": -1.9102275371551514,
+      "ref_rejected_logps": -0.16022755205631256
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:3:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.4740792214870453,
+      "ref_rejected_logps": -0.9740792512893677
+    },
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:2:0:complete-second_hop-1": {
+      "ref_chosen_logps": -0.4740792214870453,
+      "ref_rejected_logps": -0.9740792512893677
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:1:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.06908073276281357,
+      "ref_rejected_logps": -3.8190808296203613
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4740843176841736,
+      "ref_rejected_logps": -0.9740843176841736
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4740843176841736,
+      "ref_rejected_logps": -0.9740843176841736
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -3.0486698150634766,
+      "ref_rejected_logps": -0.04866976663470268
+    },
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:3:complete-second_hop-2": {
+      "ref_chosen_logps": -3.0486698150634766,
+      "ref_rejected_logps": -0.04866976663470268
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:3:0:original": {
+      "ref_chosen_logps": -0.3868919014930725,
+      "ref_rejected_logps": -1.1368918418884277
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:2:0:original": {
+      "ref_chosen_logps": -0.3868919014930725,
+      "ref_rejected_logps": -1.1368918418884277
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.8080507516860962,
+      "ref_rejected_logps": -1.0580507516860962
+    },
+    "hotpot-5ab454745542991779162c75:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.8080507516860962,
+      "ref_rejected_logps": -1.0580507516860962
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.729462742805481,
+      "ref_rejected_logps": -0.979462742805481
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:2:original": {
+      "ref_chosen_logps": -2.813526153564453,
+      "ref_rejected_logps": -0.0635261982679367
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:2:3:complete-second_hop-1": {
+      "ref_chosen_logps": -2.301313638687134,
+      "ref_rejected_logps": -0.801313579082489
+    },
+    "hotpot-5a85e8845542994775f606a0:second_hop:0:3:complete-second_hop-1": {
+      "ref_chosen_logps": -0.5759477019309998,
+      "ref_rejected_logps": -0.8259477019309998
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.1368712186813354,
+      "ref_rejected_logps": -0.38687118887901306
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1368712186813354,
+      "ref_rejected_logps": -0.38687118887901306
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.5312506556510925,
+      "ref_rejected_logps": -1.0312507152557373
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.3132621049880981,
+      "ref_rejected_logps": -0.31326207518577576
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.6210527420043945,
+      "ref_rejected_logps": -0.8710527420043945
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8710527420043945,
+      "ref_rejected_logps": -0.6210527420043945
+    },
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8710527420043945,
+      "ref_rejected_logps": -0.6210527420043945
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -0.8942179083824158,
+      "ref_rejected_logps": -0.6442179083824158
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.9929646849632263,
+      "ref_rejected_logps": -0.7429646849632263
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -0.8748103380203247,
+      "ref_rejected_logps": -0.8748103380203247
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.8943303823471069,
+      "ref_rejected_logps": -0.6443303823471069
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.2965795993804932,
+      "ref_rejected_logps": -1.5465795993804932
+    },
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:original": {
+      "ref_chosen_logps": -0.7075061798095703,
+      "ref_rejected_logps": -1.2075061798095703
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:second_hop:2:3:original": {
+      "ref_chosen_logps": -0.5760042667388916,
+      "ref_rejected_logps": -0.8260042667388916
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:2:complete-finish-2": {
+      "ref_chosen_logps": -1.206068992614746,
+      "ref_rejected_logps": -0.4560689628124237
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:0:complete-finish-2": {
+      "ref_chosen_logps": -0.30942410230636597,
+      "ref_rejected_logps": -2.5594241619110107
+    },
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -0.7252968549728394,
+      "ref_rejected_logps": -0.9752968549728394
+    },
+    "hotpot-5ab454745542991779162c75:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.5851484537124634,
+      "ref_rejected_logps": -0.8351484537124634
+    },
+    "hotpot-5ab454745542991779162c75:finish:0:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.3351484537124634,
+      "ref_rejected_logps": -0.8351484537124634
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.5600482225418091,
+      "ref_rejected_logps": -1.060048222541809
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -0.49521109461784363,
+      "ref_rejected_logps": -0.995211124420166
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:0:2:original": {
+      "ref_chosen_logps": -1.060048222541809,
+      "ref_rejected_logps": -0.5600482225418091
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -0.40472662448883057,
+      "ref_rejected_logps": -1.1547266244888306
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:2:original": {
+      "ref_chosen_logps": -1.060048222541809,
+      "ref_rejected_logps": -0.5600482225418091
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.6538770198822021,
+      "ref_rejected_logps": -0.9038770198822021
+    },
+    "hotpot-5a85e8845542994775f606a0:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -1.3680404424667358,
+      "ref_rejected_logps": -0.8680404424667358
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.5710653066635132,
+      "ref_rejected_logps": -1.3210653066635132
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:1:3:complete-finish-1": {
+      "ref_chosen_logps": -0.5787405967712402,
+      "ref_rejected_logps": -0.8287405967712402
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:0:3:complete-finish-1": {
+      "ref_chosen_logps": -0.3270808756351471,
+      "ref_rejected_logps": -3.3270809650421143
+    },
+    "hotpot-5adc95a45542994d58a2f670:finish:3:1:complete-finish-2": {
+      "ref_chosen_logps": -1.8210653066635132,
+      "ref_rejected_logps": -1.3210653066635132
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:1:0:original": {
+      "ref_chosen_logps": -0.1654871255159378,
+      "ref_rejected_logps": -1.9154871702194214
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:0:2:complete-second_hop-1": {
+      "ref_chosen_logps": -0.6932355165481567,
+      "ref_rejected_logps": -0.6932355165481567
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:2:0:complete-second_hop-2": {
+      "ref_chosen_logps": -1.7014623880386353,
+      "ref_rejected_logps": -0.20146235823631287
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.7014623880386353,
+      "ref_rejected_logps": -0.20146235823631287
+    },
+    "hotpot-5add00d65542990d50227d95:second_hop:3:1:complete-second_hop-1": {
+      "ref_chosen_logps": -2.3502066135406494,
+      "ref_rejected_logps": -0.10020658373832703
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:original": {
+      "ref_chosen_logps": -0.12367155402898788,
+      "ref_rejected_logps": -2.873671531677246
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:complete-post-query-2": {
+      "ref_chosen_logps": -0.3139517903327942,
+      "ref_rejected_logps": -1.3139517307281494
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.31424638628959656,
+      "ref_rejected_logps": -1.564246416091919
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.1579749584197998,
+      "ref_rejected_logps": -0.40797489881515503
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.501950979232788,
+      "ref_rejected_logps": -0.2519510090351105
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-finish-2": {
+      "ref_chosen_logps": -0.10871563106775284,
+      "ref_rejected_logps": -2.358715534210205
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:original": {
+      "ref_chosen_logps": -0.10871563106775284,
+      "ref_rejected_logps": -2.358715534210205
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-post-new-query-2": {
+      "ref_chosen_logps": -0.8434939384460449,
+      "ref_rejected_logps": -0.5934939384460449
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-finish-2": {
+      "ref_chosen_logps": -0.10871563106775284,
+      "ref_rejected_logps": -2.358715534210205
+    },
+    "hotpot-5a82a05f55429954d2e2eb85:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.649311363697052,
+      "ref_rejected_logps": -0.899311363697052
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:0:3:original": {
+      "ref_chosen_logps": -0.3133069574832916,
+      "ref_rejected_logps": -1.3133069276809692
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.3133069574832916,
+      "ref_rejected_logps": -1.3133069276809692
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.1617645025253296,
+      "ref_rejected_logps": -1.9117645025253296
+    },
+    "hotpot-5a86613a5542991e77181626:second_hop:0:2:original": {
+      "ref_chosen_logps": -0.16213274002075195,
+      "ref_rejected_logps": -1.912132740020752
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:2:original": {
+      "ref_chosen_logps": -0.8273338079452515,
+      "ref_rejected_logps": -0.5773338079452515
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.9829874038696289,
+      "ref_rejected_logps": -0.4829874038696289
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.623108983039856,
+      "ref_rejected_logps": -1.123108983039856
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:2:original": {
+      "ref_chosen_logps": -0.9962611198425293,
+      "ref_rejected_logps": -0.7462611198425293
+    },
+    "hotpot-5add00d65542990d50227d95:finish:0:3:original": {
+      "ref_chosen_logps": -0.7462611198425293,
+      "ref_rejected_logps": -0.9962611198425293
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:2:original": {
+      "ref_chosen_logps": -0.1269688904285431,
+      "ref_rejected_logps": -2.1269688606262207
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:3:original": {
+      "ref_chosen_logps": -1.7558233737945557,
+      "ref_rejected_logps": -3.0058233737945557
+    },
+    "hotpot-5add00d65542990d50227d95:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.7215314507484436,
+      "ref_rejected_logps": -0.9715314507484436
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:3:original": {
+      "ref_chosen_logps": -0.16025517880916595,
+      "ref_rejected_logps": -1.9102551937103271
+    },
+    "hotpot-5a7a37f05542994f819ef161:second_hop:1:3:complete-second_hop-2": {
+      "ref_chosen_logps": -0.16025517880916595,
+      "ref_rejected_logps": -1.9102551937103271
+    },
+    "hotpot-5a86613a5542991e77181626:finish:0:1:original": {
+      "ref_chosen_logps": -0.16028209030628204,
+      "ref_rejected_logps": -1.9102821350097656
+    },
+    "hotpot-5a86613a5542991e77181626:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -2.127079725265503,
+      "ref_rejected_logps": -0.12707975506782532
+    },
+    "hotpot-5a86613a5542991e77181626:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.38728392124176025,
+      "ref_rejected_logps": -1.1372839212417603
+    },
+    "hotpot-5a86613a5542991e77181626:finish:1:3:complete-finish-1": {
+      "ref_chosen_logps": -0.38728392124176025,
+      "ref_rejected_logps": -1.1372839212417603
+    },
+    "hotpot-5a86613a5542991e77181626:finish:2:1:original": {
+      "ref_chosen_logps": -1.1372839212417603,
+      "ref_rejected_logps": -0.38728392124176025
+    },
+    "hotpot-5a86613a5542991e77181626:finish:3:1:original": {
+      "ref_chosen_logps": -1.5022971630096436,
+      "ref_rejected_logps": -0.25229722261428833
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -0.1622738242149353,
+      "ref_rejected_logps": -1.91227388381958
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.974287748336792,
+      "ref_rejected_logps": -0.4742877781391144
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-query-2": {
+      "ref_chosen_logps": -1.1368902921676636,
+      "ref_rejected_logps": -0.3868902921676636
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.9649099111557007,
+      "ref_rejected_logps": -0.9649099111557007
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:2:1:complete-post-query-4": {
+      "ref_chosen_logps": -1.313262701034546,
+      "ref_rejected_logps": -0.3132627010345459
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -2.353081703186035,
+      "ref_rejected_logps": -0.10308174043893814
+    },
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.3246023654937744,
+      "ref_rejected_logps": -0.3246023654937744
+    },
+    "hotpot-5a77593b55429972597f1506:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.6959241032600403,
+      "ref_rejected_logps": -0.6959241032600403
+    },
+    "hotpot-5a77593b55429972597f1506:finish:1:0:original": {
+      "ref_chosen_logps": -0.6959241032600403,
+      "ref_rejected_logps": -0.6959241032600403
+    },
+    "hotpot-5a77593b55429972597f1506:finish:3:0:original": {
+      "ref_chosen_logps": -0.8615376353263855,
+      "ref_rejected_logps": -0.6115376353263855
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:1:3:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.4748069643974304,
+      "ref_rejected_logps": -0.9748069643974304
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:0:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.7642455697059631,
+      "ref_rejected_logps": -1.2642455101013184
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:3:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.7642455697059631,
+      "ref_rejected_logps": -1.2642455101013184
+    },
+    "hotpot-5a71390e5542994082a3e697:finish:2:1:complete-post-query-2": {
+      "ref_chosen_logps": -0.05911431834101677,
+      "ref_rejected_logps": -3.0591142177581787
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:original": {
+      "ref_chosen_logps": -0.3410717844963074,
+      "ref_rejected_logps": -3.841071844100952
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -0.8262779116630554,
+      "ref_rejected_logps": -0.5762779116630554
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:complete-finish-1": {
+      "ref_chosen_logps": -0.38687101006507874,
+      "ref_rejected_logps": -1.1368709802627563
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.8262779116630554,
+      "ref_rejected_logps": -0.5762779116630554
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:original": {
+      "ref_chosen_logps": -0.4208901822566986,
+      "ref_rejected_logps": -3.6708900928497314
+    },
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:original": {
+      "ref_chosen_logps": -1.170890212059021,
+      "ref_rejected_logps": -3.6708900928497314
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-1": {
+      "ref_chosen_logps": -2.1286306381225586,
+      "ref_rejected_logps": -0.12863074243068695
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:2:3:complete-finish-2": {
+      "ref_chosen_logps": -0.8350136876106262,
+      "ref_rejected_logps": -0.5850136876106262
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:3:2:complete-finish-1": {
+      "ref_chosen_logps": -1.0460128784179688,
+      "ref_rejected_logps": -0.7960128784179688
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:3:complete-finish-2": {
+      "ref_chosen_logps": -0.8338890075683594,
+      "ref_rejected_logps": -0.5838890075683594
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:2:complete-finish-1": {
+      "ref_chosen_logps": -2.3517677783966064,
+      "ref_rejected_logps": -0.10176778584718704
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:3:0:complete-finish-1": {
+      "ref_chosen_logps": -0.5838890075683594,
+      "ref_rejected_logps": -0.8338890075683594
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-2": {
+      "ref_chosen_logps": -0.10176778584718704,
+      "ref_rejected_logps": -2.3517677783966064
+    },
+    "hotpot-5ac252325542992f1f2b3854:finish:2:0:complete-finish-2": {
+      "ref_chosen_logps": -0.10176778584718704,
+      "ref_rejected_logps": -2.3517677783966064
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:0:complete-post-query-1": {
+      "ref_chosen_logps": -2.3502142429351807,
+      "ref_rejected_logps": -0.10021424293518066
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:0:complete-post-query-1": {
+      "ref_chosen_logps": -1.6948306560516357,
+      "ref_rejected_logps": -0.44483065605163574
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:2:complete-post-query-1": {
+      "ref_chosen_logps": -2.3502142429351807,
+      "ref_rejected_logps": -0.10021424293518066
+    },
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:2:complete-post-query-1": {
+      "ref_chosen_logps": -1.9033660888671875,
+      "ref_rejected_logps": -0.4033660888671875
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.7055625915527344,
+      "ref_rejected_logps": -0.7055625915527344
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:1:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.8341507911682129,
+      "ref_rejected_logps": -0.5841507911682129
+    },
+    "hotpot-5a70f6a05542994082a3e451:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.7055625915527344,
+      "ref_rejected_logps": -0.7055625915527344
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:1:2:complete-second_hop-1": {
+      "ref_chosen_logps": -1.5802202224731445,
+      "ref_rejected_logps": -1.0802202224731445
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:complete-second_hop-2": {
+      "ref_chosen_logps": -1.5802202224731445,
+      "ref_rejected_logps": -1.0802202224731445
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.6931766271591187,
+      "ref_rejected_logps": -0.6931766271591187
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:original": {
+      "ref_chosen_logps": -0.6931766271591187,
+      "ref_rejected_logps": -0.6931766271591187
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:original": {
+      "ref_chosen_logps": -0.6931900978088379,
+      "ref_rejected_logps": -0.6931900978088379
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:complete-second_hop-2": {
+      "ref_chosen_logps": -0.6931900978088379,
+      "ref_rejected_logps": -0.6931900978088379
+    },
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:original": {
+      "ref_chosen_logps": -0.6931900978088379,
+      "ref_rejected_logps": -0.6931900978088379
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-query-2": {
+      "ref_chosen_logps": -0.679242730140686,
+      "ref_rejected_logps": -0.929242730140686
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.32186630368232727,
+      "ref_rejected_logps": -1.3218662738800049
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:original": {
+      "ref_chosen_logps": -0.1603991836309433,
+      "ref_rejected_logps": -1.9103991985321045
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-1": {
+      "ref_chosen_logps": -1.7014133930206299,
+      "ref_rejected_logps": -0.2014133334159851
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.16347049176692963,
+      "ref_rejected_logps": -1.9134705066680908
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-2": {
+      "ref_chosen_logps": -0.48064398765563965,
+      "ref_rejected_logps": -0.9806439876556396
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-query-2": {
+      "ref_chosen_logps": -1.7015811204910278,
+      "ref_rejected_logps": -0.20158115029335022
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-1": {
+      "ref_chosen_logps": -1.1475245952606201,
+      "ref_rejected_logps": -0.39752453565597534
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:2:3:complete-post-query-1": {
+      "ref_chosen_logps": -2.5803678035736084,
+      "ref_rejected_logps": -0.08036774396896362
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-new-query-1": {
+      "ref_chosen_logps": -1.9119038581848145,
+      "ref_rejected_logps": -0.16190382838249207
+    },
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:original": {
+      "ref_chosen_logps": -0.25193291902542114,
+      "ref_rejected_logps": -1.5019328594207764
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:1:0:complete-post-query-3": {
+      "ref_chosen_logps": -1.70302152633667,
+      "ref_rejected_logps": -0.20302154123783112
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.48637154698371887,
+      "ref_rejected_logps": -0.9863715171813965
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:3:complete-post-query-3": {
+      "ref_chosen_logps": -0.4991568922996521,
+      "ref_rejected_logps": -0.9991568922996521
+    },
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-3": {
+      "ref_chosen_logps": -0.2915422022342682,
+      "ref_rejected_logps": -1.4165421724319458
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:2:original": {
+      "ref_chosen_logps": -0.7240796089172363,
+      "ref_rejected_logps": -1.2240796089172363
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:0:complete-second_hop-2": {
+      "ref_chosen_logps": -0.4805569648742676,
+      "ref_rejected_logps": -1.2305569648742676
+    },
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:3:original": {
+      "ref_chosen_logps": -0.6959130764007568,
+      "ref_rejected_logps": -0.6959130764007568
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:original": {
+      "ref_chosen_logps": -0.4740769863128662,
+      "ref_rejected_logps": -0.9740769863128662
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:complete-post-query-2": {
+      "ref_chosen_logps": -1.5019290447235107,
+      "ref_rejected_logps": -0.25192904472351074
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.6941397190093994,
+      "ref_rejected_logps": -0.6941397190093994
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-new-query-1": {
+      "ref_chosen_logps": -0.8270546197891235,
+      "ref_rejected_logps": -0.5770546197891235
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-query-1": {
+      "ref_chosen_logps": -1.241441249847412,
+      "ref_rejected_logps": -0.49144119024276733
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-query-1": {
+      "ref_chosen_logps": -0.2693980038166046,
+      "ref_rejected_logps": -2.2693979740142822
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:original": {
+      "ref_chosen_logps": -0.38687101006507874,
+      "ref_rejected_logps": -1.1368709802627563
+    },
+    "hotpot-5ae34b235542994393b9e66e:finish:3:0:original": {
+      "ref_chosen_logps": -1.9374372959136963,
+      "ref_rejected_logps": -0.1874372661113739
+    }
+  },
+  "top_token_ids": {
+    "hotpot-5a7df0245542995f4f402330:finish:3:0:original": 785,
+    "hotpot-5a7df0245542995f4f402330:finish:1:0:complete-finish-2": 785,
+    "hotpot-5a7df0245542995f4f402330:finish:1:3:complete-finish-2": 785,
+    "hotpot-5a7df0245542995f4f402330:finish:1:2:complete-finish-2": 785,
+    "hotpot-5a7df0245542995f4f402330:finish:3:1:original": 785,
+    "hotpot-5a7df0245542995f4f402330:finish:3:2:original": 785,
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:complete-finish-1": 785,
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:3:original": 438,
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:original": 11,
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:0:original": 11,
+    "hotpot-5a7cbd26554299452d57b9e1:finish:2:1:complete-finish-1": 785,
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:1:original": 3239,
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:3:original": 4913,
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:3:complete-second_hop-2": 20892,
+    "hotpot-5a8097285542996402f6a57e:second_hop:1:0:complete-second_hop-2": 35511,
+    "hotpot-5a8097285542996402f6a57e:second_hop:2:0:original": 4913,
+    "hotpot-5a790b8f554299148911f9d1:finish:0:1:complete-finish-2": 53083,
+    "hotpot-5a790b8f554299148911f9d1:finish:2:1:complete-finish-2": 7775,
+    "hotpot-5a790b8f554299148911f9d1:finish:3:1:complete-finish-2": 3897,
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:0:2:complete-second_hop-2": 1265,
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:1:2:complete-second_hop-2": 4913,
+    "hotpot-5a85cc765542991dd0999e9d:second_hop:3:2:complete-second_hop-2": 3405,
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:original": 55,
+    "hotpot-5a8097285542996402f6a57e:finish:3:1:complete-finish-2": 55,
+    "hotpot-5a8097285542996402f6a57e:finish:3:2:complete-finish-2": 55,
+    "hotpot-5a8097285542996402f6a57e:finish:0:1:complete-finish-2": 83390,
+    "hotpot-5a8097285542996402f6a57e:finish:0:2:original": 83390,
+    "hotpot-5a8097285542996402f6a57e:finish:1:2:original": 525,
+    "hotpot-5abea3e75542997ec76fd341:finish:0:2:complete-post-query-1": 323,
+    "hotpot-5abea3e75542997ec76fd341:finish:0:1:complete-post-query-1": 47891,
+    "hotpot-5abea3e75542997ec76fd341:finish:0:3:complete-post-query-1": 47891,
+    "hotpot-5a85cc765542991dd0999e9d:finish:1:0:original": 785,
+    "hotpot-5ac31743554299741d48a1c8:second_hop:1:3:original": 4913,
+    "hotpot-5ac31743554299741d48a1c8:second_hop:0:3:original": 1265,
+    "hotpot-5ac31743554299741d48a1c8:second_hop:2:3:original": 4913,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:original": 45741,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:2:original": 2813,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:2:1:complete-second_hop-1": 3405,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:1:original": 4913,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:3:2:original": 4913,
+    "hotpot-5a78bd04554299029c4b5e70:second_hop:0:1:complete-second_hop-1": 3405,
+    "hotpot-5ac31743554299741d48a1c8:finish:0:2:complete-post-new-query-1": 16390,
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:2:1:complete-second_hop-1": 576,
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:0:1:complete-second_hop-1": 7937,
+    "hotpot-5a8ac5d25542992d82986f7a:second_hop:3:1:complete-second_hop-1": 4913,
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:2:complete-post-query-3": 2082,
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:1:complete-post-new-query-2": 5302,
+    "hotpot-5a78bd04554299029c4b5e70:finish:3:0:complete-post-query-1": 5302,
+    "hotpot-5a78bd04554299029c4b5e70:finish:1:0:complete-post-query-2": 785,
+    "hotpot-5a78bd04554299029c4b5e70:finish:0:2:complete-post-query-3": 5302,
+    "hotpot-5a8ac5d25542992d82986f7a:finish:1:0:complete-post-query-2": 7937,
+    "hotpot-5a8ec5c35542995a26add50e:finish:3:0:complete-finish-1": 36,
+    "hotpot-5a8ac5d25542992d82986f7a:finish:2:3:complete-post-new-query-1": 572,
+    "hotpot-5a8ec5c35542995a26add50e:finish:1:0:complete-finish-1": 36,
+    "hotpot-5a8ec5c35542995a26add50e:finish:2:0:complete-finish-1": 36,
+    "hotpot-5a8ac5d25542992d82986f7a:finish:3:0:complete-post-query-2": 7937,
+    "hotpot-5a8ac5d25542992d82986f7a:finish:0:3:complete-post-new-query-1": 572,
+    "hotpot-5ae12a0e5542990adbacf724:finish:1:2:complete-post-query-1": 2311,
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:1:complete-post-query-2": 879,
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:2:complete-post-query-1": 2311,
+    "hotpot-5ae12a0e5542990adbacf724:finish:0:2:complete-post-query-1": 2311,
+    "hotpot-5ae12a0e5542990adbacf724:finish:3:1:complete-post-query-2": 11,
+    "hotpot-5ae12a0e5542990adbacf724:finish:2:1:complete-post-query-2": 21882,
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:2:original": 785,
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:3:original": 785,
+    "hotpot-5ac41c5d5542995c82c4acc7:second_hop:1:0:original": 4913,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:original": 647,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:2:0:complete-post-new-query-1": 374,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:0:original": 647,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:2:original": 647,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:3:2:original": 647,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:0:complete-finish-2": 647,
+    "hotpot-5ac41c5d5542995c82c4acc7:finish:1:3:complete-finish-2": 785,
+    "hotpot-5ab764665542993667793fcb:finish:0:1:complete-post-query-1": 1467,
+    "hotpot-5ab764665542993667793fcb:finish:2:1:complete-post-query-1": 11387,
+    "hotpot-5ab680425542995eadef000e:finish:0:2:complete-post-query-1": 525,
+    "hotpot-5ab680425542995eadef000e:finish:1:2:complete-post-query-1": 525,
+    "hotpot-5ab680425542995eadef000e:finish:3:2:complete-post-query-1": 525,
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:original": 4913,
+    "hotpot-5a83736a554299123d8c2130:second_hop:3:0:complete-second_hop-2": 35511,
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:0:complete-second_hop-2": 35511,
+    "hotpot-5a83736a554299123d8c2130:second_hop:2:0:complete-second_hop-2": 35511,
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:3:original": 3239,
+    "hotpot-5a83736a554299123d8c2130:second_hop:1:2:original": 4913,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:0:1:original": 3405,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:2:1:original": 4913,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:1:original": 35511,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:0:complete-second_hop-1": 4913,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:3:2:complete-second_hop-1": 4913,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:0:complete-second_hop-1": 4913,
+    "hotpot-5a83b0a55542996488c2e48a:second_hop:1:2:complete-second_hop-1": 4913,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:1:original": 515,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:3:complete-second_hop-2": 3880,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:0:complete-second_hop-1": 3239,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:0:1:original": 3880,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:1:3:complete-second_hop-2": 3239,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:3:complete-second_hop-2": 3239,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:3:0:complete-second_hop-1": 3239,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:0:complete-second_hop-1": 515,
+    "hotpot-5a8b30c45542995d1e6f1305:second_hop:2:1:original": 3239,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:0:complete-second_hop-1": 1372,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:0:complete-second_hop-1": 1265,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:2:1:complete-second_hop-2": 1265,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:0:1:complete-second_hop-2": 1265,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:3:1:complete-second_hop-2": 4913,
+    "hotpot-5ade58b45542992fa25da75f:second_hop:1:0:complete-second_hop-1": 4913,
+    "hotpot-5a83736a554299123d8c2130:finish:2:0:complete-post-query-1": 3668,
+    "hotpot-5a83736a554299123d8c2130:finish:2:3:complete-post-query-1": 4892,
+    "hotpot-5a83736a554299123d8c2130:finish:2:1:complete-post-query-1": 3668,
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:1:original": 794,
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:2:original": 29643,
+    "hotpot-5a83b0a55542996488c2e48a:finish:0:3:original": 29643,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:2:complete-finish-2": 20629,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-finish-2": 20629,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:0:3:complete-post-query-3": 714,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:0:complete-finish-1": 20629,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:2:original": 11,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:3:original": 11,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:3:2:complete-finish-1": 20629,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:1:0:original": 20629,
+    "hotpot-5a8d0215554299441c6b9fb2:finish:2:3:complete-post-query-3": 13897,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-2": 3239,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-1": 4913,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:3:1:complete-second_hop-2": 3239,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-2": 54500,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:2:1:complete-second_hop-1": 4913,
+    "hotpot-5a8b75035542995d1e6f139c:second_hop:0:1:complete-second_hop-1": 4913,
+    "hotpot-5a8b30c45542995d1e6f1305:finish:0:3:complete-post-new-query-1": 323,
+    "hotpot-5a8b30c45542995d1e6f1305:finish:1:3:complete-post-new-query-1": 323,
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-2": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-2": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:0:1:complete-finish-1": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:2:1:complete-finish-2": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:2:3:complete-finish-2": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:0:2:complete-finish-1": 2164,
+    "hotpot-5abd08c65542996e802b4693:finish:0:3:complete-finish-1": 2164,
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:original": 93329,
+    "hotpot-5ade58b45542992fa25da75f:finish:3:0:complete-post-query-1": 1030,
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:original": 393,
+    "hotpot-5ade58b45542992fa25da75f:finish:1:0:complete-finish-1": 220,
+    "hotpot-5ade58b45542992fa25da75f:finish:2:0:complete-post-query-1": 1030,
+    "hotpot-5a8b75035542995d1e6f139c:finish:0:2:complete-finish-1": 374,
+    "hotpot-5ae4593155429970de88d935:second_hop:2:3:complete-second_hop-2": 3405,
+    "hotpot-5ae4593155429970de88d935:second_hop:2:1:complete-second_hop-2": 3405,
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-2": 4913,
+    "hotpot-5ae4593155429970de88d935:second_hop:1:0:complete-second_hop-1": 4913,
+    "hotpot-5ae4593155429970de88d935:second_hop:3:0:complete-second_hop-1": 4913,
+    "hotpot-5ae4593155429970de88d935:second_hop:2:0:complete-second_hop-1": 4913,
+    "hotpot-5abc09215542993f40c73c5b:second_hop:1:0:complete-second_hop-2": 4913,
+    "hotpot-5abc09215542993f40c73c5b:second_hop:2:0:complete-second_hop-2": 4913,
+    "hotpot-5abc09215542993f40c73c5b:second_hop:3:0:complete-second_hop-2": 3405,
+    "hotpot-5a8f297255429918e830d1af:finish:1:2:original": 1030,
+    "hotpot-5a8f297255429918e830d1af:finish:0:2:original": 1030,
+    "hotpot-5a8f297255429918e830d1af:finish:3:2:original": 1030,
+    "hotpot-5adf01425542995ec70e8f53:finish:3:1:complete-post-query-2": 594,
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-new-query-2": 374,
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:original": 374,
+    "hotpot-5abc09215542993f40c73c5b:finish:0:1:complete-post-query-1": 374,
+    "hotpot-5abc09215542993f40c73c5b:finish:2:0:complete-post-new-query-1": 572,
+    "hotpot-5abc09215542993f40c73c5b:finish:0:2:complete-finish-2": 374,
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:1:0:complete-second_hop-1": 3405,
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:3:0:complete-second_hop-1": 4913,
+    "hotpot-5ae269eb5542992decbdccf4:second_hop:2:0:complete-second_hop-1": 4913,
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:1:3:complete-second_hop-1": 35511,
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:1:complete-second_hop-2": 4913,
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:2:3:complete-second_hop-2": 4913,
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:1:complete-second_hop-2": 785,
+    "hotpot-5ae4996b5542995ad6573db9:second_hop:0:3:complete-second_hop-2": 785,
+    "hotpot-5ab454745542991779162c75:second_hop:3:0:original": 4913,
+    "hotpot-5ab454745542991779162c75:second_hop:2:0:original": 4913,
+    "hotpot-5ab454745542991779162c75:second_hop:3:1:original": 35511,
+    "hotpot-5ab454745542991779162c75:second_hop:2:1:original": 35511,
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:3:complete-second_hop-1": 9429,
+    "hotpot-5a85e8845542994775f606a0:second_hop:1:2:original": 785,
+    "hotpot-5a85e8845542994775f606a0:second_hop:2:3:complete-second_hop-1": 21538,
+    "hotpot-5a85e8845542994775f606a0:second_hop:0:3:complete-second_hop-1": 4913,
+    "hotpot-5ae269eb5542992decbdccf4:finish:3:0:complete-post-query-1": 304,
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-new-query-1": 304,
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:3:complete-post-new-query-1": 63577,
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-query-1": 15187,
+    "hotpot-5ae269eb5542992decbdccf4:finish:1:0:complete-post-query-1": 323,
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:0:complete-post-new-query-1": 94911,
+    "hotpot-5ae269eb5542992decbdccf4:finish:2:3:complete-post-new-query-1": 94911,
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:1:complete-post-query-1": 1809,
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:0:complete-post-new-query-1": 6398,
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:3:complete-post-query-1": 264,
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:complete-post-query-1": 1809,
+    "hotpot-5ae4996b5542995ad6573db9:finish:3:2:complete-post-new-query-1": 69922,
+    "hotpot-5ae4996b5542995ad6573db9:finish:2:0:original": 69922,
+    "hotpot-5a82a05f55429954d2e2eb85:second_hop:2:3:original": 4913,
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:2:complete-finish-2": 47891,
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:0:complete-finish-2": 83390,
+    "hotpot-5a7b27c9554299042af8f71a:finish:3:1:complete-finish-2": 429,
+    "hotpot-5ab454745542991779162c75:finish:2:1:complete-post-query-1": 1514,
+    "hotpot-5ab454745542991779162c75:finish:0:1:complete-post-query-1": 1514,
+    "hotpot-5a85e8845542994775f606a0:finish:2:0:complete-finish-1": 13,
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-post-query-2": 11,
+    "hotpot-5a85e8845542994775f606a0:finish:0:2:original": 13,
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-2": 52550,
+    "hotpot-5a85e8845542994775f606a0:finish:1:2:original": 13,
+    "hotpot-5a85e8845542994775f606a0:finish:1:0:complete-finish-1": 13,
+    "hotpot-5a85e8845542994775f606a0:finish:3:0:complete-finish-1": 304,
+    "hotpot-5adc95a45542994d58a2f670:finish:0:1:complete-finish-2": 16171,
+    "hotpot-5adc95a45542994d58a2f670:finish:1:3:complete-finish-1": 862,
+    "hotpot-5adc95a45542994d58a2f670:finish:0:3:complete-finish-1": 949,
+    "hotpot-5adc95a45542994d58a2f670:finish:3:1:complete-finish-2": 16171,
+    "hotpot-5add00d65542990d50227d95:second_hop:1:0:original": 14164,
+    "hotpot-5add00d65542990d50227d95:second_hop:0:2:complete-second_hop-1": 3239,
+    "hotpot-5add00d65542990d50227d95:second_hop:2:0:complete-second_hop-2": 4913,
+    "hotpot-5add00d65542990d50227d95:second_hop:2:1:complete-second_hop-2": 4913,
+    "hotpot-5add00d65542990d50227d95:second_hop:3:1:complete-second_hop-1": 829,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:original": 1473,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:complete-post-query-2": 364,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-post-new-query-2": 7937,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:0:complete-post-new-query-1": 1473,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:1:2:complete-post-query-1": 11,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-finish-2": 364,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:2:original": 364,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:0:1:complete-post-new-query-2": 1473,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:2:1:complete-finish-2": 364,
+    "hotpot-5a82a05f55429954d2e2eb85:finish:3:0:complete-post-new-query-1": 13,
+    "hotpot-5a86613a5542991e77181626:second_hop:0:3:original": 785,
+    "hotpot-5a86613a5542991e77181626:second_hop:1:3:original": 785,
+    "hotpot-5a86613a5542991e77181626:second_hop:1:2:original": 3239,
+    "hotpot-5a86613a5542991e77181626:second_hop:0:2:original": 3239,
+    "hotpot-5add00d65542990d50227d95:finish:0:2:original": 806,
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:1:original": 3239,
+    "hotpot-5add00d65542990d50227d95:finish:0:2:complete-post-query-1": 1467,
+    "hotpot-5add00d65542990d50227d95:finish:1:2:original": 1467,
+    "hotpot-5add00d65542990d50227d95:finish:0:3:original": 1467,
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:2:original": 4913,
+    "hotpot-5add00d65542990d50227d95:finish:1:3:original": 438,
+    "hotpot-5add00d65542990d50227d95:finish:1:2:complete-post-query-1": 1467,
+    "hotpot-5a7a37f05542994f819ef161:second_hop:0:3:original": 4913,
+    "hotpot-5a7a37f05542994f819ef161:second_hop:1:3:complete-second_hop-2": 4913,
+    "hotpot-5a86613a5542991e77181626:finish:0:1:original": 2410,
+    "hotpot-5a86613a5542991e77181626:finish:2:0:complete-post-query-1": 879,
+    "hotpot-5a86613a5542991e77181626:finish:1:0:complete-finish-1": 879,
+    "hotpot-5a86613a5542991e77181626:finish:1:3:complete-finish-1": 879,
+    "hotpot-5a86613a5542991e77181626:finish:2:1:original": 879,
+    "hotpot-5a86613a5542991e77181626:finish:3:1:original": 879,
+    "hotpot-5a7a37f05542994f819ef161:finish:1:2:complete-post-query-1": 47241,
+    "hotpot-5a7a37f05542994f819ef161:finish:2:0:complete-post-new-query-1": 5880,
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-query-2": 2115,
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-query-1": 448,
+    "hotpot-5a7a37f05542994f819ef161:finish:2:1:complete-post-query-4": 572,
+    "hotpot-5a7a37f05542994f819ef161:finish:1:0:complete-post-new-query-1": 3539,
+    "hotpot-5a7a37f05542994f819ef161:finish:3:0:complete-post-new-query-1": 892,
+    "hotpot-5a77593b55429972597f1506:finish:1:3:complete-finish-2": 5302,
+    "hotpot-5a77593b55429972597f1506:finish:1:0:original": 5302,
+    "hotpot-5a77593b55429972597f1506:finish:3:0:original": 11,
+    "hotpot-5a71390e5542994082a3e697:finish:1:3:complete-post-new-query-1": 13,
+    "hotpot-5a71390e5542994082a3e697:finish:0:1:complete-post-query-2": 374,
+    "hotpot-5a71390e5542994082a3e697:finish:3:1:complete-post-query-2": 374,
+    "hotpot-5a71390e5542994082a3e697:finish:2:1:complete-post-query-2": 11,
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:original": 50,
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:complete-finish-1": 12713,
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:complete-finish-1": 320,
+    "hotpot-5a7ba0db554299294a54aa37:finish:3:0:complete-finish-1": 12713,
+    "hotpot-5a7ba0db554299294a54aa37:finish:2:0:original": 50,
+    "hotpot-5a7ba0db554299294a54aa37:finish:1:0:original": 50,
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-1": 785,
+    "hotpot-5ac252325542992f1f2b3854:finish:2:3:complete-finish-2": 33845,
+    "hotpot-5ac252325542992f1f2b3854:finish:3:2:complete-finish-1": 576,
+    "hotpot-5ac252325542992f1f2b3854:finish:1:3:complete-finish-2": 33845,
+    "hotpot-5ac252325542992f1f2b3854:finish:1:2:complete-finish-1": 785,
+    "hotpot-5ac252325542992f1f2b3854:finish:3:0:complete-finish-1": 33845,
+    "hotpot-5ac252325542992f1f2b3854:finish:1:0:complete-finish-2": 785,
+    "hotpot-5ac252325542992f1f2b3854:finish:2:0:complete-finish-2": 785,
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:0:complete-post-query-1": 13,
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:0:complete-post-query-1": 17827,
+    "hotpot-5a81294e55429926c1cdacf9:finish:1:2:complete-post-query-1": 13,
+    "hotpot-5a81294e55429926c1cdacf9:finish:3:2:complete-post-query-1": 17827,
+    "hotpot-5a70f6a05542994082a3e451:finish:0:3:complete-post-query-3": 220,
+    "hotpot-5a70f6a05542994082a3e451:finish:1:3:complete-post-query-3": 738,
+    "hotpot-5a70f6a05542994082a3e451:finish:2:3:complete-post-query-3": 220,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:1:2:complete-second_hop-1": 11,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:complete-second_hop-2": 11,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:complete-second_hop-2": 785,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:2:1:original": 785,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:original": 785,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:3:1:complete-second_hop-2": 785,
+    "hotpot-5ac43f185542997ea680ca45:second_hop:0:1:original": 785,
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-query-2": 2937,
+    "hotpot-5ac383af5542990b17b1550c:finish:1:2:complete-post-new-query-1": 279,
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:original": 572,
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-1": 7247,
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-3": 84599,
+    "hotpot-5ac383af5542990b17b1550c:finish:1:3:complete-post-query-2": 279,
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-query-2": 572,
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:complete-post-query-1": 279,
+    "hotpot-5ac383af5542990b17b1550c:finish:2:3:complete-post-query-1": 84599,
+    "hotpot-5ac383af5542990b17b1550c:finish:0:2:complete-post-new-query-1": 84599,
+    "hotpot-5ac383af5542990b17b1550c:finish:0:3:original": 518,
+    "hotpot-5ac43f185542997ea680ca45:finish:1:0:complete-post-query-3": 50,
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-1": 3465,
+    "hotpot-5ac43f185542997ea680ca45:finish:2:3:complete-post-query-3": 264,
+    "hotpot-5ac43f185542997ea680ca45:finish:2:0:complete-post-query-3": 11044,
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:2:original": 6210,
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:0:complete-second_hop-2": 323,
+    "hotpot-5ae34b235542994393b9e66e:second_hop:1:3:original": 576,
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:original": 20042,
+    "hotpot-5ae34b235542994393b9e66e:finish:1:0:complete-post-query-2": 14101,
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-new-query-1": 429,
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-new-query-1": 6210,
+    "hotpot-5ae34b235542994393b9e66e:finish:2:1:complete-post-query-1": 11,
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:complete-post-query-1": 11,
+    "hotpot-5ae34b235542994393b9e66e:finish:2:0:original": 20042,
+    "hotpot-5ae34b235542994393b9e66e:finish:3:0:original": 33845
+  }
+}

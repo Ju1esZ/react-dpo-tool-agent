@@ -1,0 +1,181 @@
+{
+  "excluded": {
+    "hotpot-5a77d1af5542997042120b49": {
+      "chosen": "The Voice",
+      "reason": "The rejected answer identifies the same show and adds a season.",
+      "rejected": "The Voice (U.S. season 5)",
+      "rejected_normalized": "voice us season 5"
+    },
+    "hotpot-5a79179655429974737f7980": {
+      "chosen": "310 mi",
+      "reason": "Miles were already specified in the question.",
+      "rejected": "310",
+      "rejected_normalized": "310"
+    },
+    "hotpot-5a7f568c5542992097ad2f23": {
+      "chosen": "President Franklin D. Roosevelt",
+      "reason": "The presence of a title does not change the named president.",
+      "rejected": "Franklin D. Roosevelt",
+      "rejected_normalized": "franklin d roosevelt"
+    },
+    "hotpot-5a8274aa55429954d2e2eb4d": {
+      "chosen": "Blackpool Football Club",
+      "reason": "F.C. expands to Football Club.",
+      "rejected": "Blackpool F.C.",
+      "rejected_normalized": "blackpool fc"
+    },
+    "hotpot-5a83c99f5542996488c2e4cd": {
+      "chosen": "19th-century",
+      "reason": "Both answers identify the same century.",
+      "rejected": "19th",
+      "rejected_normalized": "19th"
+    },
+    "hotpot-5a89d50d5542995153361331": {
+      "chosen": "Verizon Communications",
+      "reason": "Both answers identify Verizon as the owner, with the rejected answer also naming an intermediary.",
+      "rejected": "Verizon Communications through Oath Inc.",
+      "rejected_normalized": "verizon communications through oath inc"
+    },
+    "hotpot-5a8a539e5542996c9b8d5eb7": {
+      "chosen": "31st",
+      "reason": "Both answers give the same season number.",
+      "rejected": "31st season",
+      "rejected_normalized": "31st season"
+    },
+    "hotpot-5a8afab455429971feec45bc": {
+      "chosen": "31 teams",
+      "reason": "The question already asks for a count of teams.",
+      "rejected": "31",
+      "rejected_normalized": "31"
+    },
+    "hotpot-5a8ba79955429971feec474d": {
+      "chosen": "Lionel Leo Hampton",
+      "reason": "The middle name does not distinguish the artist.",
+      "rejected": "Lionel Hampton",
+      "rejected_normalized": "lionel hampton"
+    },
+    "hotpot-5a8eab3f5542995085b37470": {
+      "chosen": "Giddarbaha",
+      "reason": "The same named village is given with a qualifier.",
+      "rejected": "Giddarbaha village of Punjab",
+      "rejected_normalized": "giddarbaha village of punjab"
+    },
+    "hotpot-5a902f1655429933b8a2048f": {
+      "chosen": "in Macau and southern China",
+      "reason": "The same two places are named.",
+      "rejected": "Macau and southern China",
+      "rejected_normalized": "macau and southern china"
+    },
+    "hotpot-5ab3f23b55429976abd1bd00": {
+      "chosen": "BorgWarner",
+      "reason": "BorgWarner Inc. is the same company.",
+      "rejected": "BorgWarner Inc.",
+      "rejected_normalized": "borgwarner inc"
+    },
+    "hotpot-5ab46d525542990594ba9c22": {
+      "chosen": "520 m",
+      "reason": "The answer supplies the same elevation with its reference datum.",
+      "rejected": "520 m above mean sea level",
+      "rejected_normalized": "520 m above mean sea level"
+    },
+    "hotpot-5ab620b055429953192ad261": {
+      "chosen": "ten countries",
+      "reason": "The question already asks for a count of countries.",
+      "rejected": "ten",
+      "rejected_normalized": "ten"
+    },
+    "hotpot-5ab960e9554299131ca42315": {
+      "chosen": "Lord Byron",
+      "reason": "The rejected answer repeats the same named individual.",
+      "rejected": "Lord Byron, commonly known simply as Lord Byron",
+      "rejected_normalized": "lord byron commonly known simply as lord byron"
+    },
+    "hotpot-5ab9677a554299131ca4232d": {
+      "chosen": "bi-monthly",
+      "reason": "The rejected sentence states the same bi-monthly frequency.",
+      "rejected": "Both are distributed bi-monthly.",
+      "rejected_normalized": "both are distributed bimonthly"
+    },
+    "hotpot-5abebc855542993fe9a41d3b": {
+      "chosen": "Mike Starr",
+      "reason": "The rejected list contains the benchmark person, and the question does not distinguish among the people who played for the band.",
+      "rejected": "Mike Starr, James Bergstrom, and William DuVall",
+      "rejected_normalized": "mike starr james bergstrom and william duvall"
+    },
+    "hotpot-5ac0a8c65542992a796ded55": {
+      "chosen": "1984 to 1989",
+      "reason": "Both answers give the same years.",
+      "rejected": "from 1984 to 1989",
+      "rejected_normalized": "from 1984 to 1989"
+    },
+    "hotpot-5adbcf5c5542994650320bef": {
+      "chosen": "annual music festival",
+      "reason": "The question already supplies every year. Music festival states the same event type.",
+      "rejected": "a music festival",
+      "rejected_normalized": "music festival"
+    },
+    "hotpot-5adcd22b5542990d50227d3c": {
+      "chosen": "Achaemenid Persians",
+      "reason": "The question asks for the culture. Persian points to the same culture without naming the dynasty.",
+      "rejected": "Persian",
+      "rejected_normalized": "persian"
+    },
+    "hotpot-5add85f95542995b365fab3a": {
+      "chosen": "Franck Rib\u00e9ry",
+      "reason": "The longer name refers to the same footballer.",
+      "rejected": "Franck Henry Pierre Rib\u00e9ry",
+      "rejected_normalized": "franck henry pierre rib\u00e9ry"
+    },
+    "hotpot-5ade683255429939a52fe8a8": {
+      "chosen": "magazine",
+      "reason": "Singular and plural identify the same medium.",
+      "rejected": "magazines",
+      "rejected_normalized": "magazines"
+    },
+    "hotpot-5adfc84c5542992d7e9f93cf": {
+      "chosen": "Waldo County, Maine",
+      "reason": "The question specifies Maine. The county is identical.",
+      "rejected": "Waldo County",
+      "rejected_normalized": "waldo county"
+    },
+    "hotpot-5ae0562855429945ae959313": {
+      "chosen": "no",
+      "reason": "The wording makes the continental classification ambiguous for the named breeds.",
+      "rejected": "yes",
+      "rejected_normalized": "yes"
+    },
+    "hotpot-5ae1e411554299422ee996bd": {
+      "chosen": "State Road 540",
+      "reason": "Florida State Road 540 refers to the same road in the question.",
+      "rejected": "Florida State Road 540",
+      "rejected_normalized": "florida state road 540"
+    },
+    "hotpot-5ae4ebd455429960a22e0207": {
+      "chosen": "Seattle-based",
+      "reason": "Seattle and Seattle-based express the same location.",
+      "rejected": "Seattle",
+      "rejected_normalized": "seattle"
+    },
+    "hotpot-5ae6147a5542996de7b71b30": {
+      "chosen": "January 1993",
+      "reason": "The question asks which month, so January is sufficient.",
+      "rejected": "January",
+      "rejected_normalized": "january"
+    },
+    "hotpot-5ae717615542995703ce8bce": {
+      "chosen": "Menangle",
+      "reason": "The city with its state qualifier names the same place.",
+      "rejected": "Menangle, New South Wales",
+      "rejected_normalized": "menangle new south wales"
+    },
+    "hotpot-5ae7e8ef5542994a481bbe05": {
+      "chosen": "Robert Anthony 'Robbie' Rist",
+      "reason": "Robbie Rist is the same actor identified by the longer name.",
+      "rejected": "Robbie Rist",
+      "rejected_normalized": "robbie rist"
+    }
+  },
+  "remaining_substantive_questions": 24,
+  "reviewed_questions": 53,
+  "scope": "Manual review of all initially selected reference-error questions, before refitting"
+}

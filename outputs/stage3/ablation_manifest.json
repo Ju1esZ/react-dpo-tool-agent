@@ -1,0 +1,95 @@
+{
+  "passed": true,
+  "shared_config": {
+    "preferences": "outputs/stage2/preferences.jsonl",
+    "model": "data/model",
+    "seed": 42,
+    "learning_rate": 3e-05,
+    "epochs": 2,
+    "gradient_accumulation": 4,
+    "turn_batch_size": 4,
+    "max_context": 8192,
+    "preferences_sha256": "3f383c8dce1518f4626951d9e94c720e048748960ac1e7f12e8ed02fd5835356",
+    "base_revision": "b968826d9c46dd6066d109eabc6255188de91218",
+    "trainer": "TRL DPOTrainer (sigmoid, action-only likelihood)",
+    "bf16": true,
+    "gradient_checkpointing": true,
+    "lora": {
+      "r": 8,
+      "alpha": 16,
+      "target_modules": [
+        "q_proj",
+        "v_proj",
+        "o_proj"
+      ]
+    }
+  },
+  "betas": {
+    "0.05": {
+      "passed": true,
+      "beta": 0.05,
+      "pairs": 75,
+      "optimizer_steps": 38,
+      "epochs": 2.0,
+      "adapter_sha256": "c5ee6875e0fb3e4c297a3d8b1e56074e4cd466f69306aaab7997eaefe47ab601",
+      "log_sha256": "8135022512a6684b9b202cde4bcafbcdbf7c622faf17cfbab9102c15c9afcff6",
+      "loss_first": 0.6931,
+      "loss_last": 0.6385,
+      "metrics": {
+        "train_runtime": 293.705,
+        "train_samples_per_second": 0.511,
+        "train_steps_per_second": 0.129,
+        "train_loss": 0.5634890449674506,
+        "epoch": 2.0
+      },
+      "gpu": "NVIDIA RTX 6000D",
+      "adapter": "outputs/stage3/beta-0.05/adapter/adapter_model.safetensors",
+      "training_curve": "outputs/stage3/beta-0.05/training_curve.png",
+      "training_log": "outputs/stage3/beta-0.05/training_log.jsonl"
+    },
+    "0.1": {
+      "passed": true,
+      "beta": 0.1,
+      "pairs": 75,
+      "optimizer_steps": 38,
+      "epochs": 2.0,
+      "adapter_sha256": "356c055a641dca1d28cf46447c3ceabf8a3cfb096696e45f2c6461c9b9e9ebcd",
+      "log_sha256": "aabbe0b7f29ee6787dc73b27451f855ab246acb4a4e5c5726fd7258c35968dc7",
+      "loss_first": 0.6931,
+      "loss_last": 0.5913,
+      "metrics": {
+        "train_runtime": 294.0013,
+        "train_samples_per_second": 0.51,
+        "train_steps_per_second": 0.129,
+        "train_loss": 0.4903880195005944,
+        "epoch": 2.0
+      },
+      "gpu": "NVIDIA RTX 6000D",
+      "adapter": "outputs/stage3/beta-0.1/adapter/adapter_model.safetensors",
+      "training_curve": "outputs/stage3/beta-0.1/training_curve.png",
+      "training_log": "outputs/stage3/beta-0.1/training_log.jsonl"
+    },
+    "0.3": {
+      "passed": true,
+      "beta": 0.3,
+      "pairs": 75,
+      "optimizer_steps": 38,
+      "epochs": 2.0,
+      "adapter_sha256": "7acc8b196623b2297c4ef869ffdc310217c4fde144536f25d7a8e00186da2837",
+      "log_sha256": "a2e02b18f39bd6ea5fc5fa487d1bd43e8555edda5caf2b88b8da7d20aa9f7b1d",
+      "loss_first": 0.6931,
+      "loss_last": 0.4249,
+      "metrics": {
+        "train_runtime": 294.2977,
+        "train_samples_per_second": 0.51,
+        "train_steps_per_second": 0.129,
+        "train_loss": 0.39620141666627634,
+        "epoch": 2.0
+      },
+      "gpu": "NVIDIA RTX 6000D",
+      "adapter": "outputs/stage3/beta-0.3/adapter/adapter_model.safetensors",
+      "training_curve": "outputs/stage3/beta-0.3/training_curve.png",
+      "training_log": "outputs/stage3/beta-0.3/training_log.jsonl"
+    }
+  }
+}

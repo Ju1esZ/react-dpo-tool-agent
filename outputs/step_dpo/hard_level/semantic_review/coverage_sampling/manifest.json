@@ -1,0 +1,24 @@
+{
+  "added_base_answer_matches": 4,
+  "added_pair_ids": [
+    "hotpot-5a84f9655542997175ce1f3c:finish:2:0:coverage-supervised",
+    "hotpot-5adfc38755429942ec259b3f:finish:0:1:coverage-supervised-intensive",
+    "hotpot-5a8885b4554299206df2b2e4:finish:0:1:coverage-supervised-intensive",
+    "hotpot-5adcfee455429947343537f8:finish:2:0:coverage-supervised-intensive"
+  ],
+  "added_pairs": 4,
+  "added_questions": 4,
+  "by_decision": {
+    "finish": 207,
+    "second_hop": 106
+  },
+  "complete_action_sampled_pairs": 313,
+  "pairs": 313,
+  "preferences_sha256": "846ed8f6a98f2274ac6155e9746a73a2d7e1c788bb8158176f018737ac695428",
+  "protocol_pairs": 0,
+  "replayed_added_actions": 8,
+  "review_protocol_sha256": "aa637364ee32bdf5e2fa6cac3a3b77f81de87e979afb0276c1a9204fb0fef73f",
+  "review_sha256": "f1f8b409a7179bac10709fc474d62583c80f2aa4b877d74492f534ab7e29750d",
+  "source_preferences_sha256": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+  "unique_questions": 48
+}

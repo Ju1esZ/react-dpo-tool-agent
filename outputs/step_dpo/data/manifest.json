@@ -1,0 +1,30 @@
+{
+  "seed": 62031,
+  "n": 500,
+  "source": {
+    "name": "hotpot-train.parquet",
+    "url": "https://huggingface.co/datasets/hotpotqa/hotpot_qa/resolve/14f0ace3c3fac7bd86149c616b5b05d8282e5c6a/distractor/train/0000.parquet",
+    "sha256": "76d3bb3048a7cc73c1958107c0c5872a00d7e7d00c105b81e92f6769e7822e68",
+    "byte_range": null
+  },
+  "train_sha256": "d664260191438940e73d7c5941b50f32496f8ad3ae5c7139a09577a7dfa0478d",
+  "excluded": {
+    "data/processed/smoke.jsonl": "c242517313e40007f79939162d72eac9da22c04588260e43ba26f3d1bb1f0c7f",
+    "data/processed/train.jsonl": "7b4bc1107051219515c40c63d091692353578489b871e632e4005ed65e9e742a",
+    "data/processed/test.jsonl": "329ae88b8e5fb18dcb16e1527dc559236f32e95614e7611e541ab814a7e1b33c",
+    "outputs/followup/data/dev.jsonl": "724aca3c4b18f448cd0e6cb7da7d84f8d23a895a01f43145496109dc4032ea33",
+    "outputs/followup/data/holdout.jsonl": "07f3a5bf8d7fbd7a85f584bfc19157aca30314d7d85fd87f46d59a35d33ed647",
+    "outputs/followup/data/train_extension.jsonl": "0574493a0756b24f2235db5a4ba2637d878f8920a6663c68d8aa583647c8d227",
+    "outputs/grounded/data/dev.jsonl": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "outputs/grounded/data/holdout.jsonl": "ba9217fe235b5f864d0549d3b6e79369e20127bf5e07f32538fa074fbf82a85d",
+    "outputs/grounded/data/confirmation.jsonl": "883a53bf7ad912a8bee9032d3e96213840cb945371eb2519c4714c45d9039c59"
+  },
+  "disjoint_by": [
+    "id",
+    "normalized_question"
+  ],
+  "by_hotpot_type": {
+    "bridge": 413,
+    "comparison": 87
+  }
+}

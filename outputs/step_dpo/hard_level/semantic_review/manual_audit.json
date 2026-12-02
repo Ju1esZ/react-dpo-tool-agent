@@ -1,0 +1,802 @@
+{
+  "description": "Conservative manual verification of hard-question proposals against the frozen observation. Near spellings, shortenings, aliases and unclear references are excluded when the evidence does not establish a distinct factual error.",
+  "exclusions": [
+    {
+      "id": "hotpot-5a7163b55542994082a3e80b",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Jackack Number Two"
+    },
+    {
+      "id": "hotpot-5a7221d255429971e9dc92b8",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Ferdinando Gorge"
+    },
+    {
+      "id": "hotpot-5a74a9b455429929fddd849a",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Shannen Doherties"
+    },
+    {
+      "id": "hotpot-5a75fa3055429976ec32bcd8",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Neurotheastern Ontario, Canada"
+    },
+    {
+      "id": "hotpot-5a7703f155429972597f1413",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Tom Petit"
+    },
+    {
+      "id": "hotpot-5a776cb45542993569682da2",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Adam S Chandler"
+    },
+    {
+      "id": "hotpot-5a776cb45542993569682da2",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Adam Sanger"
+    },
+    {
+      "id": "hotpot-5a79d1275542994bb94570d8",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Henry Webster Midgett"
+    },
+    {
+      "id": "hotpot-5a79d1275542994bb94570d8",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Henry Webster Muggestt"
+    },
+    {
+      "id": "hotpot-5a7cf5e355429907fabef067",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Rob Cavaliers"
+    },
+    {
+      "id": "hotpot-5a7f59f55542992097ad2f31",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Annie Prough"
+    },
+    {
+      "id": "hotpot-5a80ab86554299485f59869d",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Evanson Blue"
+    },
+    {
+      "id": "hotpot-5a8728635542991e771816fa",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "One More Type"
+    },
+    {
+      "id": "hotpot-5a8ac5d25542992d82986f7a",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Oxygen United"
+    },
+    {
+      "id": "hotpot-5a8b53eb55429950cd6afcac",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Robert Aldricks"
+    },
+    {
+      "id": "hotpot-5a8e3fab5542995a26add491",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Cricket Palace"
+    },
+    {
+      "id": "hotpot-5a8e3fab5542995a26add491",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Crystal Plate"
+    },
+    {
+      "id": "hotpot-5a8f315c5542995b44241f9e",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "World Wrestling Enterprise"
+    },
+    {
+      "id": "hotpot-5a8f88465542997ba9cb32a3",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Undertestow"
+    },
+    {
+      "id": "hotpot-5a8f88465542997ba9cb32a3",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Unterow"
+    },
+    {
+      "id": "hotpot-5ab1d55b5542997061209587",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Ed Harrises"
+    },
+    {
+      "id": "hotpot-5ab2a35f5542992953946783",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Stephan Morris"
+    },
+    {
+      "id": "hotpot-5ab32024554299233954ff16",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Monitors, Inc."
+    },
+    {
+      "id": "hotpot-5ab3b777554299233954ff91",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Super Bowler ring"
+    },
+    {
+      "id": "hotpot-5ab86b0e55429916710eb046",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Allegation: A New American Musical"
+    },
+    {
+      "id": "hotpot-5ab8769655429916710eb064",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Kintyne"
+    },
+    {
+      "id": "hotpot-5aba476855429901930fa797",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Alexander, Virginia"
+    },
+    {
+      "id": "hotpot-5abecf465542997719eab5de",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "McCarn International Airport"
+    },
+    {
+      "id": "hotpot-5abeed7c5542993fe9a41d9f",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "bucking"
+    },
+    {
+      "id": "hotpot-5ac3d470554299076e296c97",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Nanette Bursteel"
+    },
+    {
+      "id": "hotpot-5adbc808554299438c868cab",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Cymbogon"
+    },
+    {
+      "id": "hotpot-5adcc95b554299473435379e",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Dragon's Lara"
+    },
+    {
+      "id": "hotpot-5ade68aa55429939a52fe8ac",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Louise X"
+    },
+    {
+      "id": "hotpot-5adf292d5542993a75d263f8",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Arsene"
+    },
+    {
+      "id": "hotpot-5adf9ba45542993344016d1e",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Rockvine, Maryland"
+    },
+    {
+      "id": "hotpot-5adf9ba45542993344016d1e",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Rockwell, Maryland"
+    },
+    {
+      "id": "hotpot-5ae27d315542996483e649bc",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Great San key"
+    },
+    {
+      "id": "hotpot-5ae3185c5542990afbd1e0ac",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Donald Franklin Stuart"
+    },
+    {
+      "id": "hotpot-5ae398f45542991a06ce99f2",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Gangsung province"
+    },
+    {
+      "id": "hotpot-5ae547345542992663a4f1b6",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Claudson Cockburn"
+    },
+    {
+      "id": "hotpot-5ae5f8ef5542996de7b71a94",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Pitch Perfection 3"
+    },
+    {
+      "id": "hotpot-5ae7c77f5542997ec27276e3",
+      "reason": "Near spelling, shortening, paraphrase, or name confusion without a clearly separable factual negative.",
+      "answer": "Jim McGreeven"
+    }
+  ],
+  "confirmations": [
+    {
+      "id": "hotpot-5a75d88a5542992db94736ee",
+      "reason": "Body of War is the later documentary.",
+      "answer": "Body of War",
+      "evidence": [
+        {
+          "title": "Air Force, Incorporated",
+          "text": "a 2006 Argentine documentary film"
+        },
+        {
+          "title": "Body of War",
+          "text": "a 2007 documentary"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a37f05542994f819ef161",
+      "reason": "The requested album was completed in 2001.",
+      "answer": "1996",
+      "evidence": [
+        {
+          "title": "Ken Coomer",
+          "text": "the drummer for Chicago-based band Wilco until \"Yankee Hotel Foxtrot\""
+        },
+        {
+          "title": "Yankee Hotel Foxtrot",
+          "text": "The album was completed in 2001"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a37f05542994f819ef161",
+      "reason": "The requested album was completed in 2001.",
+      "answer": "2016",
+      "evidence": [
+        {
+          "title": "Ken Coomer",
+          "text": "the drummer for Chicago-based band Wilco until \"Yankee Hotel Foxtrot\""
+        },
+        {
+          "title": "Yankee Hotel Foxtrot",
+          "text": "The album was completed in 2001"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7ba0db554299294a54aa37",
+      "reason": "The proposed person was born in 1886 and the other in 1915.",
+      "answer": "Siegfried Loraine Sassoon",
+      "evidence": [
+        {
+          "title": "Saul Bellow",
+          "text": "10 June 1915"
+        },
+        {
+          "title": "Siegfried Sassoon",
+          "text": "8 September 1886"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7cbd26554299452d57b9e1",
+      "reason": "The candidate uses the younger director's birth date.",
+      "answer": "March 29, 1958",
+      "evidence": [
+        {
+          "title": "Jacques Tourneur",
+          "text": "November 12, 1904"
+        },
+        {
+          "title": "Victor Salva",
+          "text": "born March 29, 1958"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7db9545542990b8f503a43",
+      "reason": "The documents identify Derek Yee as the former actor.",
+      "answer": "André Berthomieu",
+      "evidence": [
+        {
+          "title": "Derek Yee",
+          "text": "is a former Shaw Brothers actor from Hong Kong, currently a film director and screenwriter"
+        },
+        {
+          "title": "André Berthomieu",
+          "text": "was a French screenwriter and film director"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7df0245542995f4f402330",
+      "reason": "The March 1984 birth predates the October 1984 birth.",
+      "answer": "Marion Bartoli",
+      "evidence": [
+        {
+          "title": "Marion Bartoli",
+          "text": "born 2 October 1984"
+        },
+        {
+          "title": "Philipp Petzschner",
+          "text": "born 24 March 1984"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8097285542996402f6a57e",
+      "reason": "Ventura, California is west of Ithaca, New York.",
+      "answer": "X Ambassadors",
+      "evidence": [
+        {
+          "title": "8stops7",
+          "text": "a rock band from Ventura, California"
+        },
+        {
+          "title": "X Ambassadors",
+          "text": "an American rock band from Ithaca, New York"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a83736a554299123d8c2130",
+      "reason": "The character co-created by Rob Liefeld was also created by Fabian Nicieza.",
+      "answer": "Chris Claremont",
+      "evidence": [
+        {
+          "title": "Deadpool",
+          "text": "Created by artist/writer Rob Liefeld and writer Fabian Nicieza"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8938d4554299669944a510",
+      "reason": "The journal identifies Whitefield, whose profession is given as an Anglican cleric.",
+      "answer": "journalist",
+      "evidence": [
+        {
+          "title": "Log College",
+          "text": "very plain according to George Whitefield's journal"
+        },
+        {
+          "title": "George Whitefield",
+          "text": "was an English Anglican cleric"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab507125542990594ba9cd9",
+      "reason": "The two references describe both writers as American.",
+      "answer": "no",
+      "evidence": [
+        {
+          "title": "James Norman Hall",
+          "text": "was an American author"
+        },
+        {
+          "title": "Amiri Baraka",
+          "text": "an African-American writer"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ab50ecb5542996a3a96a009",
+      "reason": "The candidate names the person who loves someone, instead of the person whom he loves.",
+      "answer": "Severus Snape",
+      "evidence": [
+        {
+          "title": "Severus Snape",
+          "text": "Snape's love for Muggle-born Lily Evans"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5adc4c2c55429947ff17391a",
+      "reason": "The election identifies Bob Dole and his full name establishes Joseph.",
+      "answer": "John",
+      "evidence": [
+        {
+          "title": "United States presidential election, 1976",
+          "text": "Gerald Ford from Michigan and his running mate, Bob Dole"
+        },
+        {
+          "title": "Bob Dole",
+          "text": "Robert Joseph Dole"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae269eb5542992decbdccf4",
+      "reason": "Buckinghamia is a Proteaceae tree genus and Brassocattleya is an orchid hybrid.",
+      "answer": "yes",
+      "evidence": [
+        {
+          "title": "Brassocattleya",
+          "text": "is an intergeneric orchid hybrid"
+        },
+        {
+          "title": "Buckinghamia",
+          "text": "species of trees, belonging to the plant family Proteaceae"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae34b235542994393b9e66e",
+      "reason": "The answer is the defender who prepared for the invasion, whereas the candidate is the invader.",
+      "answer": "Haakon IV of Norway",
+      "evidence": [
+        {
+          "title": "Findlater Castle",
+          "text": "King Alexander III of Scotland repaired this castle in the 1260s in preparation for an invasion by King Haakon IV of Norway"
+        },
+        {
+          "title": "Haakon IV of Norway",
+          "text": "his later rival Earl Skule Bårdsson served as regent"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae4996b5542995ad6573db9",
+      "reason": "Oklahoma's coach Barry Switzer coached the Dallas Cowboys in the NFL.",
+      "answer": "none",
+      "evidence": [
+        {
+          "title": "Barry Switzer",
+          "text": "four years as head coach for the Dallas Cowboys of the National Football League (NFL)"
+        },
+        {
+          "title": "The Kick (college football)",
+          "text": "the only last-second Oklahoma win in Barry Switzer's coaching career"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae71d90554299572ea546fb",
+      "reason": "The candidate names the victim. Meyer Lansky was one of his employers.",
+      "answer": "Harry Schachter or Harry \"Big Greenie\" Greenberg",
+      "evidence": [
+        {
+          "title": "Harry Greenberg",
+          "text": "an employee of both Charlie \"Lucky\" Luciano and Meyer Lansky. On November 22, 1939, Greenberg was murdered by Bugsy Siegel"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae7ef34554299540e5a56b8",
+      "reason": "The question asks the start of the current tenure, explicitly given as 2010.",
+      "answer": "2002",
+      "evidence": [
+        {
+          "title": "Viktor Orbán",
+          "text": "the current Prime Minister of Hungary, a position he has held since 2010"
+        },
+        {
+          "title": "Together (Hungary)",
+          "text": "to contrast Viktor Orbán's government"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a78bd04554299029c4b5e70",
+      "answer": "Budweiser",
+      "reason": "The candidate states the beer brand. The required company is Anheuser-Busch.",
+      "evidence": [
+        {
+          "title": "Scott Martin Brooks",
+          "text": "Budweiser brand of beer"
+        },
+        {
+          "title": "Whassup?",
+          "text": "a commercial campaign for Anheuser-Busch Budweiser beer"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7a37f05542994f819ef161",
+      "answer": "2002",
+      "reason": "The candidate confuses the release date with completion.",
+      "evidence": [
+        {
+          "title": "Yankee Hotel Foxtrot",
+          "text": "the album was officially released on April 23, 2002"
+        },
+        {
+          "title": "Yankee Hotel Foxtrot",
+          "text": "The album was completed in 2001"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7cbd26554299452d57b9e1",
+      "answer": "The birthday of the older of Jacques Tourneur and Victor Salva is not provided.",
+      "reason": "The two birth dates are stated. The older director was born on November 12, 1904.",
+      "evidence": [
+        {
+          "title": "Jacques Tourneur",
+          "text": "November 12, 1904"
+        },
+        {
+          "title": "Victor Salva",
+          "text": "born March 29, 1958"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a7cbd26554299452d57b9e1",
+      "answer": "The birthday of the older of Jacques Tourneur and Victor Salva is not provided in the given excerpts.",
+      "reason": "The two birth dates are stated. The older director was born on November 12, 1904.",
+      "evidence": [
+        {
+          "title": "Jacques Tourneur",
+          "text": "November 12, 1904"
+        },
+        {
+          "title": "Victor Salva",
+          "text": "born March 29, 1958"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a82a05f55429954d2e2eb85",
+      "answer": "Michael Jacobs and April Kelly",
+      "reason": "The source names two co-creators but specifically attributes the additional role to Jacobs.",
+      "evidence": [
+        {
+          "title": "Girl Meets World",
+          "text": "created by Michael Jacobs and April Kelly"
+        },
+        {
+          "title": "Girl Meets World",
+          "text": "Jacobs also served as the executive producer"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a83b0a55542996488c2e48a",
+      "answer": "Sturmgewehr 52",
+      "reason": "The question asks which item was the design precursor. The candidate names the later Swiss model.",
+      "evidence": [
+        {
+          "title": "Sturmgewehr 52",
+          "text": "The Sturmgewehr 52 was heavily patterned after the German FG 42"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a85cc765542991dd0999e9d",
+      "answer": "set design",
+      "reason": "The source explicitly identifies Craig's contribution as the words for the narration.",
+      "evidence": [
+        {
+          "title": "Punch and the Judy",
+          "text": "Edward Gordon Craig provided text for the narrated portions."
+        },
+        {
+          "title": "Edward Gordon Craig",
+          "text": "Craig was the son of actress Dame Ellen Terry"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a8d0215554299441c6b9fb2",
+      "answer": "no",
+      "reason": "The two sources classify both entities as genera.",
+      "evidence": [
+        {
+          "title": "Caryota",
+          "text": "Caryota is a genus of palm trees"
+        },
+        {
+          "title": "Typha",
+          "text": "Typha is a genus of about 30 species"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abc09215542993f40c73c5b",
+      "answer": "Walt Disney Television Animation",
+      "reason": "The response confuses the producer of the based-on television series with the producer of the source film.",
+      "evidence": [
+        {
+          "title": "The Little Mermaid (TV series)",
+          "text": "produced by Walt Disney Television Animation"
+        },
+        {
+          "title": "The Little Mermaid (1989 film)",
+          "text": "produced by Walt Disney Feature Animation"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac31743554299741d48a1c8",
+      "answer": "Disney–ABC Domestic Television",
+      "reason": "The candidate names the producer. The question asks for its parent company.",
+      "evidence": [
+        {
+          "title": "On the Red Carpet",
+          "text": "for KABC-TV and Disney–ABC Domestic Television"
+        },
+        {
+          "title": "Disney–ABC Domestic Television",
+          "text": "a division of The Walt Disney Company"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac383af5542990b17b1550c",
+      "answer": "No direct replacement is mentioned for Kelvin Sampson's position at Montana Tech.",
+      "reason": "The question uses Montana Tech to identify Sampson but asks about his successor at Indiana, where Dakich is listed as interim coach.",
+      "evidence": [
+        {
+          "title": "Kelvin Sampson",
+          "text": "head coach at Montana Tech from 1981 to 1985"
+        },
+        {
+          "title": "2007–08 Indiana Hoosiers men's basketball team",
+          "text": "The interim head coach at the end of the season was Dan Dakich"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5add00d65542990d50227d95",
+      "answer": "John Thomson",
+      "reason": "John Thomson is the actor, whereas the question asks for the character Pete.",
+      "evidence": [
+        {
+          "title": "Series 4, Episode 8 (Cold Feet)",
+          "text": "for Pete and Jo's (John Thomson and Kimberley Joseph) impromptu wedding"
+        },
+        {
+          "title": "John Thomson (comedian)",
+          "text": "best known for his roles in \"The Fast Show\""
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae34b235542994393b9e66e",
+      "answer": "King Haakon IV of Norway",
+      "reason": "The candidate names the invader. The reference names the king who prepared.",
+      "evidence": [
+        {
+          "title": "Findlater Castle",
+          "text": "King Alexander III of Scotland repaired this castle in the 1260s in preparation for an invasion by King Haakon IV of Norway"
+        },
+        {
+          "title": "Haakon IV of Norway",
+          "text": "his later rival Earl Skule Bårdsson served as regent"
+        }
+      ]
+    }
+  ],
+  "excluded_questions": [
+    {
+      "id": "hotpot-5a71133e5542994082a3e55f",
+      "reason": "The date 1869 belongs to the physicist's father. The premise contradicts the supplied evidence for the reference answer.",
+      "evidence": [
+        {
+          "title": "Wolfgang Pauli",
+          "text": "Wolfgang Joseph Pauli (\"né\" Wolf Pascheles, 1869–1955)"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a85a07c5542992a431d1b7a",
+      "reason": "The prompt calls two genera species and gives no shared definition of large. Some members may meet the description.",
+      "evidence": [
+        {
+          "title": "Lysiloma",
+          "text": "Lysiloma is a genus"
+        },
+        {
+          "title": "Peltophorum",
+          "text": "The species are medium-sized to large trees"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5aded1445542993344016ba1",
+      "reason": "The question ends by printing the reference No, which provides the answer before the evidence is read.",
+      "evidence": [
+        {
+          "title": "Toby Tyler",
+          "text": "Toby Tyler is a film"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5adf66555542993344016c6c",
+      "reason": "The prompt names the actress rather than her character, so the cousin relationship has an incorrect premise.",
+      "evidence": [
+        {
+          "title": "Edith Bunker",
+          "text": "Her cousin was Maude Findlay (Beatrice Arthur)"
+        },
+        {
+          "title": "Jean Stapleton",
+          "text": "Jean Stapleton (born Jeanne Murray"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae0ebd85542993d6555ec9b",
+      "reason": "The evidence identifies two prime ministers under whom Peter Kirk served. The question does not distinguish them.",
+      "evidence": [
+        {
+          "title": "Peter Kirk (English politician)",
+          "text": "a junior minister in the governments of Alec Douglas-Home and Edward Heath"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ac4110d5542995c82c4acb0",
+      "reason": "The source enumerates four named expansion packs but also describes an additional standalone title that can be treated as an expansion. The question gives no counting convention.",
+      "evidence": [
+        {
+          "title": "Gloom (card game)",
+          "text": "Cthulhu Gloom, which serves as either a standalone game or a fourth expansion pack"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5a87820e5542993e715abf92",
+      "reason": "The question asks for a subjective popularity comparison without a measure. The retrieved profiles identify independent careers.",
+      "evidence": [
+        {
+          "title": "Mohsen Makhmalbaf",
+          "text": "Mohsen Makhmalbaf (Persian:"
+        },
+        {
+          "title": "James Kerwin",
+          "text": "James Kerwin (born October 13, 1973"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5abe7e475542991f6610619a",
+      "reason": "The club explicitly provides facilities for the other sport in the proposal as well as playing cricket.",
+      "evidence": [
+        {
+          "title": "Kjøbenhavns Boldklub",
+          "text": "Football and cricket has been played in KB since 1879"
+        },
+        {
+          "title": "Kjøbenhavns Boldklub",
+          "text": "the club also has facilities for badminton"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae43aff55429970de88d925",
+      "reason": "Both retrieved films have the specified director and feature the same actor.",
+      "evidence": [
+        {
+          "title": "My Girlfriend Is an Agent",
+          "text": "directed by Shin Tae-ra and starring Kim Ha-neul and Kang Ji-hwan"
+        },
+        {
+          "title": "Runway Cop",
+          "text": "starring Kang Ji-hwan and Sung Yu-ri and directed by Shin Tae-ra"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae770985542997b22f6a763",
+      "reason": "The lake spans Argentina and Chile. The Aysén reference describes a specific location on the Chilean shore. Patagonia is directly stated as the general region.",
+      "evidence": [
+        {
+          "title": "General Carrera Lake",
+          "text": "is a lake located in Patagonia and shared by Argentina and Chile"
+        },
+        {
+          "title": "Meseta Cosmelli Airport",
+          "text": "on the southwestern shore of General Carrera Lake in the Aysén Region of Chile"
+        }
+      ]
+    },
+    {
+      "id": "hotpot-5ae7aae35542993210983ee6",
+      "reason": "The matching cartoon has at least two named ducks. The prompt supplies no clue distinguishing the male and female characters.",
+      "evidence": [
+        {
+          "title": "Don Donald",
+          "text": "The cartoon follows Donald Duck attempting to woo a female Mexican duck named Donna."
+        }
+      ]
+    }
+  ]
+}

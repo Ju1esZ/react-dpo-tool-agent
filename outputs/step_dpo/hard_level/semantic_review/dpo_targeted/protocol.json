@@ -1,0 +1,91 @@
+{
+  "answer_retention_cache_sha256": "1af427674a0ef5cc76a51fa2e4f1eb198a5a5184a5f125d9d4de488fe0d5a4ce",
+  "answer_retention_margin_cap": 2.0,
+  "answer_retention_tasks": 16,
+  "answer_retention_weight": 0.5,
+  "betas": [
+    0.1,
+    0.3
+  ],
+  "chosen_floor": 0.15,
+  "chosen_nll": 0.1,
+  "complete_only": true,
+  "controls": {
+    "base": null,
+    "full-action-s42": "outputs/step_dpo/hard_level/semantic_review/dpo/models/b0.1-s42/adapter",
+    "full-action-s43": "outputs/step_dpo/hard_level/semantic_review/dpo/models/b0.1-s43/adapter",
+    "trajectory": "outputs/stage3/beta-0.3/adapter"
+  },
+  "diagnostic_workflow": "two-hop, original 400, dev-selected beta, both seeds",
+  "epochs": 2,
+  "first_divergence": true,
+  "fork_nll_targets_sha256": "df298937fd47ae28524a4a3c2f800960a6583d889ee65bdb3bf57415c5d83a23",
+  "fork_nll_weight": 1.0,
+  "fresh_by_kind": {
+    "numeric": 300,
+    "qa": 700
+  },
+  "fresh_sha256": "076aa65e933ad7e2979c02f4d7e2a091c17f3d2443965bb35777c9694eda9674",
+  "greedy_actions_sha256": "7b912c43d12df1178fab8ec71e751ac9a762889c9cc999946ab745b6af180a22",
+  "learning_rate": 1e-05,
+  "original_400": "opened in earlier turns",
+  "pair_audit": {
+    "actual_greedy_error_weight_fraction": 0.16917848962226759,
+    "counts": {
+      "actual_error_finish": {
+        "chosen": 10,
+        "different_prefix": 1,
+        "other_token": 2,
+        "rejected": 36
+      },
+      "finish": {
+        "chosen": 74,
+        "different_prefix": 39,
+        "other_token": 16,
+        "rejected": 74
+      },
+      "second_hop": {
+        "chosen": 44,
+        "different_prefix": 14,
+        "other_token": 3,
+        "rejected": 45
+      }
+    }
+  },
+  "positive_evidence": "paired 95% lower bound above zero for both dev-selected seeds",
+  "preferences_sha256": "5b88ed43f509b57178c9ea7d39c595259e6f5a42a4556bc53ddc186a03cb5a82",
+  "release_sha256": "1f6ad774d9cdb8c80913a0368c05b077f4fb64cccb9c2220215efa30f258368d",
+  "reserved_sha256": {
+    "data/processed/smoke.jsonl": "c242517313e40007f79939162d72eac9da22c04588260e43ba26f3d1bb1f0c7f",
+    "data/processed/test.jsonl": "329ae88b8e5fb18dcb16e1527dc559236f32e95614e7611e541ab814a7e1b33c",
+    "data/processed/train.jsonl": "7b4bc1107051219515c40c63d091692353578489b871e632e4005ed65e9e742a",
+    "outputs/followup/data/dev.jsonl": "724aca3c4b18f448cd0e6cb7da7d84f8d23a895a01f43145496109dc4032ea33",
+    "outputs/followup/data/holdout.jsonl": "07f3a5bf8d7fbd7a85f584bfc19157aca30314d7d85fd87f46d59a35d33ed647",
+    "outputs/followup/data/train_extension.jsonl": "0574493a0756b24f2235db5a4ba2637d878f8920a6663c68d8aa583647c8d227",
+    "outputs/grounded/data/confirmation.jsonl": "883a53bf7ad912a8bee9032d3e96213840cb945371eb2519c4714c45d9039c59",
+    "outputs/grounded/data/dev.jsonl": "5fb26e77233e5125f3b96207bd9691fc5c659915810f78b38bcc7901cfda5af4",
+    "outputs/grounded/data/holdout.jsonl": "ba9217fe235b5f864d0549d3b6e79369e20127bf5e07f32538fa074fbf82a85d",
+    "outputs/step_dpo/anchored/fresh.jsonl": "b87e0afe4048255294bd51406bdcddf3858638a76fe501cbb67e869fe39d792e",
+    "outputs/step_dpo/answer_retention/fresh.jsonl": "c5e21750739135ee81fbdbc0815782f03c399d0130e5ad0e3ec1c7ffa2b72872",
+    "outputs/step_dpo/data/train.jsonl": "d664260191438940e73d7c5941b50f32496f8ad3ae5c7139a09577a7dfa0478d",
+    "outputs/step_dpo/first_divergence/fresh.jsonl": "a1ef71ace759bc8e057409398648557b80a435bb1b7250bc570b75652a100a98",
+    "outputs/step_dpo/hard_level/data/train.jsonl": "7f57a36fbf109339a7d1ed2926a0efdad04acbd6ad5efb1f26fec3fa773789d1",
+    "outputs/step_dpo/hard_level/semantic_review/dpo/fresh.jsonl": "c945116362efee31d7dee98a8f5b6e05b4a8bfda8639a5770ca689ef1cf0a56c",
+    "outputs/step_dpo/reference_errors/fresh.jsonl": "d99de433df1cd0ab8c43a22023f92470051924436bb9bb961b6c691df2da4c0a",
+    "outputs/step_dpo/semantic_preferences/dpo/fresh.jsonl": "5f269a7118e677d201fbe035432163d76a0b0c3c000ffbe6cc567c8959f70693",
+    "outputs/step_dpo/sensitivity/independent/tasks.jsonl": "b774b950d2e3b679f36fd601b97a0cf111544d9527a95f11613ee624fbba0992",
+    "outputs/step_dpo/supervised_bridge/fresh.jsonl": "d95e807bc4ffa98ad345f5472d39d46dbbbc01e33b76d6551e29158206753fe8",
+    "outputs/step_dpo/targeted_nll/fresh.jsonl": "f6bd9a83e1c99e1281fb389bb5ff34d725923bc8e7264fc9cf85f34c7ddd32ec"
+  },
+  "review_expanded": false,
+  "seed": 62081,
+  "seeds": [
+    42,
+    43
+  ],
+  "selection": "mean dev success, mean dev F1, lower beta",
+  "targeted": true,
+  "training_difficulty": "hard",
+  "weights_sha256": "346b4be29541d45b9a9275b21ced81227a69531905c52359ad1d83d18faf46e9",
+  "workflow": "full-document top-10 BM25 plus answer projection and precision-preserving calculator"
+}

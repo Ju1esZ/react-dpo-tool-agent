@@ -1,0 +1,17 @@
+{
+  "n": 20,
+  "by_kind": {
+    "qa": 10,
+    "numeric": 10
+  },
+  "pipeline_success_by_kind": {
+    "qa": 5,
+    "numeric": 9
+  },
+  "successful_tools": [
+    "calculator",
+    "retriever"
+  ],
+  "records_with_finish": 20,
+  "passed": true
+}
