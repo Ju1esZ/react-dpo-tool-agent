@@ -98,66 +98,66 @@ def answer_review(fresh, names):
 def report(result):
     local = result["local_policy"]
     choices = [local["seeds"][seed]["chosen"] for seed in SEEDS]
-    heading = (" | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | "
-               "修正 / 丢失 | 净变化与 95% 区间（百分点） |")
+    heading = (" | Success | EM | F1 | HotpotQA EM | Average Steps | Average Tool Calls | Hallucination / loop / argument error | "
+               "Correction / Loss | Net Change and 95% Interval (Percentage Points) |")
     columns = "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
-    lines = [START, "", "### 对实际错误分岔增加正确 token 的交叉熵", "",
-             f"在修订后的 {result['pairs']} 对偏好上训练，覆盖 {result['unique_questions']} 道训练题。"
-             "首次分岔 DPO、整条正确动作的辅助监督和参考概率下限继续保留。"
-             f"对 {result['target_count']} 对与基座实际错误前缀和负例 token 完全一致的偏好，"
-             f"额外增加系数 {COEFFICIENT:g} 的正确 token 交叉熵。每组训练两轮，保留两个种子。", "",
-             f"开发集选出 β={result['selected_beta']:g}。新 1,000 道确认题在训练前冻结，包含 700 道 HotpotQA 和 300 道算术。"
-             "对照包括在新题上重跑的上一轮首次分岔模型，其训练数据也与本轮不同。"
-             "原 400 道题此前已开盲，本轮作为探索性复测。"
-             + ("两个选中种子均通过相对基座的配对确认。" if result["confirmed"] else
-                "选中配置未通过相对基座的两种子配对确认。"), "",
-             f"给定实际错误的训练前缀，两个选中模型把正确 token 提到首位的分别是 {choices[0]} 和 {choices[1]} 对。"
-             "这是给定前缀的训练诊断。", "", "| 新 1,000 题" + heading, columns]
+    lines = [START, "", "### Cross-entropy of adding the correct token to the actual error divergence", "",
+             f"Trained on the revised {result['pairs']} preferences, covering {result['unique_questions']} training questions. "
+             "First divergence DPO, auxiliary supervision of the entire correct action, and reference probability lower bound continue to be retained. "
+             f"For {result['target_count']} preference with the actual error prefix and negative example token exactly consistent with the base model's errors, "
+             f"Additional correct token cross-entropy with coefficient {COEFFICIENT:g}. Each group is trained for two rounds, keeping two seeds.", "",
+             f"The development set selects β={result['selected_beta']:g}. A new 1,000 question set is confirmed to be frozen before training, containing 700 HotpotQA and 300 arithmetic questions. "
+             "Compared to the previous round's first divergence model rerun on the new question, its training data is also different from this round. "
+             "The 400 question was previously opened blind, and this round serves as an exploratory retest."
+             + ("Both selected seeds passed the pairwise confirmation relative to the base." if result["confirmed"] else
+                "The selected configuration did not pass confirmation through two sub-pairs relative to the base."), "",
+             f"Given the actual incorrect training prefix, the two selected models that move the correct token to the first position are {choices[0]} and {choices[1]} respectively. "
+             "This is the training diagnosis given the prefix.", "", "| New 1,000 Question" + heading, columns]
     shared = result["common_forks"]
     by_seed = [shared["chosen_top_tokens"][seed] for seed in SEEDS]
     gaps = result["median_chosen_rejected_logprob_gap"]
-    lines[-2:-2] = [f"同一批训练分岔上，正确与错误 token 的对数概率差中位数，从基座的 {gaps['base']:+.2f} "
-                    f"变为两种子的 {gaps[str(SEEDS[0])]:+.2f} 和 {gaps[str(SEEDS[1])]:+.2f}。", ""]
-    lines[-2:-2] = [f"与上一轮共同的 {shared['n']} 对训练前缀上，本轮首位正确 token 数为 {by_seed[0]} 和 {by_seed[1]}。", ""]
+    lines[-2:-2] = [f"Median of the log probability differences between correct and incorrect tokens on the same training split, from the base {gaps['base']:+.2f} "
+                    f"Split into two children {gaps[str(SEEDS[0])]:+.2f} and {gaps[str(SEEDS[1])]:+.2f}.", ""]
+    lines[-2:-2] = [f"On the shared {shared['n']} for training prefixes, the number of first correct tokens in this round is {by_seed[0]} and {by_seed[1]}.", ""]
     rollout = result["training_rollouts"]
     if rollout:
         correct = [rollout["selected"][seed]["correct"] for seed in SEEDS]
-        paragraph = (f"从原题面重跑这 {rollout['n']} 道训练错题。基座正确 {rollout['base']} 道，两模型正确 {correct[0]} 和 "
-                     f"{correct[1]} 道。")
+        paragraph = (f"Run the {rollout['n']} training error questions again from the original problem. The base model got {rollout['base']} correct, and the two models got {correct[0]} and "
+                     f"{correct[1]} Way.")
         if "prior_first_divergence" in rollout:
             previous = [rollout["prior_first_divergence"][seed] for seed in SEEDS]
-            paragraph += f"上一轮首次分岔模型在相同题面上正确 {previous[0]} 和 {previous[1]} 道。"
+            paragraph += f"The first divergence model answered {previous[0]} and {previous[1]} questions correctly on the same question stem."
         lines[-2:-2] = [paragraph, ""]
     review = result["paired_answer_review"]
     if review:
         improved, regressed = (review["counts"][direction] for direction in ("improved", "regressed"))
-        lines[-2:-2] = [f"两个种子的精确分发生变化的题按并集复核。{sum(improved.values())} 道修正中，"
-                        f"有 {improved['content_change']} 道确认为内容修正。{sum(regressed.values())} 道丢失中，"
-                        f"有 {regressed['content_change']} 道确认为内容错误，{regressed['equivalent']} 道答案等价，"
-                        f"{regressed['reference_ambiguity']} 道参考或题意有歧义。配对统计沿用冻结的原评分。 "
-                        "[逐题误差复核](../outputs/step_dpo/targeted_nll/paired_answer_review.json)", ""]
+        lines[-2:-2] = [f"Questions where the exact answer changes between two seeds are reviewed in union. {sum(improved.values())} correction process, "
+                        f"There are {improved['content_change']} confirmed content corrections. {sum(regressed.values())} are missing. "
+                        f"There are {regressed['content_change']} questions confirmed as content errors, {regressed['equivalent']} questions with equivalent answers, "
+                        f"{regressed['reference_ambiguity']} The reference or question has ambiguous meaning. Pair statistics use the frozen original scores. "
+                        "[Error Recheck per Question](../outputs/step_dpo/targeted_nll/paired_answer_review.json)", ""]
     table(lines, result["fresh"], "ci95")
-    lines.extend(["", "| 原 400 题探索性复测" + heading, columns])
+    lines.extend(["", "| Original 400 Exploratory Re-test" + heading, columns])
     table(lines, result["original_exploratory"], "gain_uncertainty_95")
-    lines.extend(["", "| 新确认集相对同种子首次分岔模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |",
+    lines.extend(["", "| New confirmation set relative to the first divergence model with the same seed | Correction / Loss | Net change with 95% interval (percentage points) |",
                   "|---|---:|---:|"])
     for name, record in result["fresh"].items():
         if "vs_first_divergence" in record:
             change = record["vs_first_divergence"]
             lines.append(f"| {name} | {format_pair(change['paired'], change['ci95'], record['n'])} |")
     if review:
-        lines.extend(["", "#### 两条纠错轨迹", "",
-                      "- `hotpot-5a85ee635542994775f606b4` 比较两座湖哪一座更靠南。基座读到了两个湖的位置，终答为 Waterton Lake。"
-                      "两个选中种子都改答 Dal Lake，但生成的说明仍把两个地区的南北关系写反。",
-                      "- `hotpot-5ab58ee6554299488d4d99d6` 问《Not Another B Movie》中一名演员兼导演和制片人的出生日期。"
-                      "基座和种子 42 选了 James Vallo，终答称材料没有他的出生日期。种子 43 用 Joe Estevez 的职业和传记作匹配，答出 1946 年 2 月 13 日。",
-                      "", "[基座轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-base.jsonl) · "
-                      "[种子 42 轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s42.jsonl) · "
-                      "[种子 43 轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s43.jsonl)"])
+        lines.extend(["", "#### Two Error Correction Trajectories", "",
+                      "- `hotpot-5a85ee635542994775f606b4` Compare which of the two lakes is further south. The base read the positions of the two lakes, and the final answer is Waterton Lake. "
+                      "Both selected seeds were changed to Dal Lake, but the generated explanation still wrote the north-south relationship between the two regions in reverse.",
+                      "- `hotpot-5ab58ee6554299488d4d99d6` What is the birth date of an actor, director, and producer in the movie \"Not Another B Movie.\""
+                      "Baseline and seed 42 selected James Vallo, final answer states the material does not have his birth date. Seed 43 used Joe Estevez's occupation and biography for matching, answered 1946 year 2 month 13 day.",
+                      "", "[Base Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-base.jsonl) · "
+                      "[Seed 42 Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s42.jsonl) · "
+                      "[Seed 43 Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s43.jsonl)"])
     lines.extend(["", "```bash", "python3 -m scripts.compare_step_dpo_targeted_nll --metadata-only", "```", "",
-                  "[冻结协议](../outputs/step_dpo/targeted_nll/protocol.json) · "
-                  "[逐题配对结果](../outputs/step_dpo/targeted_nll/comparison.json) · "
-                  "[偏好数据](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)", "", END])
+                  "[Frozen Agreement](../outputs/step_dpo/targeted_nll/protocol.json) · "
+                  "[Question Pairing Results](../outputs/step_dpo/targeted_nll/comparison.json) · "
+                  "[Preference Data](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)", "", END])
     write_report_section(START, END, lines)
 
 

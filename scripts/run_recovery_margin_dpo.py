@@ -131,37 +131,37 @@ def verify_and_report(grouped, *, metadata_only=False):
     result = {"original_400": rows, "vs_previous_targeted": incremental, "local_recovery_prefixes": local,
               "selected": selection, "confirm_independently": passed}
     freeze_json(OUT / "comparison.json", result)
-    lines = ["### 在训练回放确认的分歧处增加排名损失", "",
-             f"沿用正式发布的 309 对偏好。在已有首次分歧 DPO、正例 NLL 与答对样本保留约束上，"
-             f"对 {plan['targets']} 对回放可纠错样本增加损失，使同一前缀下任一个经过回放验证的 token "
-             "至少领先其余词表 token 0.5 个 logit。额外损失系数为 4，β 固定为此前开发集选中的 0.3。", "",
-             "| 模型 | 原 400 题成功 | EM | F1 | 平均步数 / 调用 | 修正 / 丢失 | 净变化与配对 95% 区间（百分点） | 纠错 token 首位 |",
+    lines = ["### Ranking loss at replay-verified divergences", "",
+             f"The experiment uses the published 309 preference pairs and retains first-divergence DPO, chosen NLL, and the constraint for retaining correct answers. "
+             f"The added loss covers {plan['targets']} replay-correctable pairs and pushes the highest-logit verified corrective token under each prefix "
+             "at least 0.5 logit above the highest-logit remaining token. The added loss has coefficient 4 and uses the previously selected β=0.3.", "",
+             "| Model | Original 400 Question Success | EM | F1 | Average Steps / Calls | Correction / Loss | Net Change With Pair 95% Interval (Percentage Points) | First Correction Token |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for name, row in rows.items():
         pair = row["paired"]
         low, high = row["gain_uncertainty_95"]
         local_count = f"{local[name]}/{len(grouped)}" if name in local else "—"
-        display = {"base": "改进版 ReAct", "trajectory": "轨迹 DPO"}.get(name, name)
+        display = {"base": "Improved ReAct", "trajectory": "Trajectory DPO"}.get(name, name)
         lines.append(f"| {display} | {row['pipeline_success_count']}/400 | {row['overall_em']:.2%} | "
                      f"{row['overall_f1']:.2%} | {row['avg_steps']:.2f} / {row['avg_tool_calls']:.2f} | "
                      f"{pair['improved']} / {pair['regressed']} | "
                      f"{pair['net']/4:+.2f} [{low*100:+.2f}, {high*100:+.2f}] | {local_count} |")
-    before = " 和 ".join(f"{previous_local[label(BETA, seed)]}/{len(grouped)}" for seed in SEEDS)
+    before = " and ".join(f"{previous_local[label(BETA, seed)]}/{len(grouped)}" for seed in SEEDS)
     dev_before = sum(previous_selection["dev"][label(BETA, seed)]["pipeline_success_count"] for seed in SEEDS)
     dev_after = sum(selection["dev"][label(BETA, seed)]["pipeline_success_count"] for seed in SEEDS)
-    lines += ["", f"上一版定向训练的两个种子在同一批前缀上分别为 {before}。"
-              f"两种子在开发集的答对数合计从 {dev_before}/200 变为 {dev_after}/200。", "",
-              ("两种子都达到独立确认的预设门槛。" if passed else "原 400 题复测未达到独立确认的预设门槛。"),
-              "", "[协议](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/protocol.json) · "
-              "[完整统计与同种子对照](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/comparison.json)"]
+    lines += ["", f"The two seeds from the previous version of directed training were respectively {before} on the same prefix batch. "
+              f"The total number of correct answers for the two models on the development set changes from {dev_before}/200 to {dev_after}/200.", "",
+              ("Both seeds reached the preset independent confirmation threshold." if passed else "The 400 question retest did not reach the pre-set threshold for independent confirmation."),
+              "", "[Protocol](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/protocol.json) · "
+              "[Complete Statistics and Seed Control](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/comparison.json)"]
     diagnostic = OUT / "training_diagnostic.json"
     if diagnostic.is_file():
         local_accuracy = json.loads(diagnostic.read_text())
-        counts = " 和 ".join(f"{row['pipeline_success_count']}/{row['n']}"
+        counts = " and ".join(f"{row['pipeline_success_count']}/{row['n']}"
                              for row in (local_accuracy[label(BETA, seed)] for seed in SEEDS))
-        lines += ["", f"用原始提示重新贪心作答时，两个种子在这些训练错题上分别答对 {counts}。"
-                  "该统计检查模型是否自然走到可修复的路径。"
-                  "[训练题直接回放](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/training_diagnostic.json)"]
+        lines += ["", f"When greedily answering with the original prompt, the two seeds answered correctly on these training errors respectively {counts}. "
+                  "This statistic checks whether the model naturally proceeds to a fixable path. "
+                  "[Training Question Direct Replay](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/training_diagnostic.json)"]
     start, end = "<!-- recovery-margin-dpo-start -->", "<!-- recovery-margin-dpo-end -->"
     write_report_section(start, end, [start, "", *lines, "", end])
     print(f"Independent confirmation gate: {passed}", flush=True)

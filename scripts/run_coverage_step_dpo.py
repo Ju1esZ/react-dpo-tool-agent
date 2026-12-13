@@ -134,10 +134,10 @@ def verify_and_report(*, metadata_only=False):
     freeze_json(OUT / "comparison.json", {"original_400": rows, "vs_309_pairs": incremental,
                 "dev": dev, "added_training_questions": added, "adapters": direct, "confirm_independently": gate})
     start, end = "<!-- coverage-step-dpo-start -->", "<!-- coverage-step-dpo-end -->"
-    lines = [start, "", "#### 新增内容纠错偏好后的原题复测", "",
-             "固定此前在开发集选出的 β=0.1。两种子均沿用完整动作 DPO、正例 NLL 0.1、"
-             "学习率 1e-5、两轮和按题平衡的训练权重。", "",
-             "| 模型 | 成功 | EM | F1 | 平均步数 / 调用 | 修正 / 丢失 | 净变化与配对 95% 区间（百分点） |",
+    lines = [start, "", "#### Retest of the Original Question After Adding Content Correction Preferences", "",
+             "Fix the β selected previously on the development set as 0.1. Both subtasks continue to use full action DPO, positive example NLL 0.1, "
+             "Learning rate 1e-5, two-round training and per-question balanced weight.", "",
+             "| Model | Success | EM | F1 | Average Steps / Calls | Corrections / Losses | Net Change With Pair 95% Interval (Percentage Points) |",
              "|---|---:|---:|---:|---:|---:|---:|"]
     for name, row in rows.items():
         comparisons = row["paired"]
@@ -146,11 +146,11 @@ def verify_and_report(*, metadata_only=False):
                      f"{row['overall_f1']:.2%} | {row['avg_steps']:.2f} / {row['avg_tool_calls']:.2f} | "
                      f"{comparisons['improved']} / {comparisons['regressed']} | "
                      f"{comparisons['net']/4:+.2f} [{low*100:+.2f}, {high*100:+.2f}] |")
-    scores = " 和 ".join(f"{item['pipeline_success_count']}/{item['n']}" for item in added.values())
-    lines += ["", f"用原提示直接复答 4 道新增基座错题，两个模型分别答对 {scores}。",
-              ("两种子达到独立确认门槛。" if gate else "两种子未共同达到独立确认门槛。"),
-              "[完整结果](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · "
-              "[训练协议](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/protocol.json)",
+    scores = " and ".join(f"{item['pipeline_success_count']}/{item['n']}" for item in added.values())
+    lines += ["", f"Answer 4 new base error questions, with both models answering correctly {scores}.",
+              ("Two subtasks reach the independent confirmation threshold." if gate else "The two subs have not jointly reached the independent confirmation threshold."),
+              "[Complete Results](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · "
+              "[Training Protocol](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/protocol.json)",
               "", end]
     write_report_section(start, end, lines)
     print("Independent confirmation gate:", gate, flush=True)

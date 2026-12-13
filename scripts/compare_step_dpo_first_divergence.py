@@ -228,57 +228,57 @@ def report(result):
     audit = result["pair_audit"]
     finish = audit["counts"]["finish"]
     matched = audit["counts"]["actual_error_finish"]
-    heading = (" | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | "
-               "修正 / 丢失 | 净变化与 95% 区间（百分点） |")
+    heading = (" | Success | EM | F1 | HotpotQA EM | Average Steps | Average Tool Calls | Hallucination / loop / argument error | "
+               "Correction / Loss | Net Change and 95% Interval (Percentage Points) |")
     columns = "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
-    lines = [START, "", "### 对同前缀首次分岔的单步 DPO", "",
-             "从每对已审核的真实动作找出第一个不同 token。在同一个上下文上对比这两个 token 的概率，"
-             "DPO 的参考模型也只评分该位置。监督锚定继续使用整条正确动作的逐 token 损失。"
-             "376 对数据、样本权重和其他超参数沿用前一轮完整动作训练。", "",
-             f"在 {sum(finish.values())} 对终答偏好中，基座实际在首次分岔处走了正例分支的有 {finish['chosen']} 对。"
-             f"在标为复现基座错答的 {sum(matched.values())} 对终答偏好中，{matched['rejected']} 对与基座实际产生"
-             f"的前缀和负例 token 完全一致，占总训练权重的 {audit['actual_greedy_error_weight_fraction']:.1%}。", "",
-             f"按开发集选出 β={result['selected_beta']:g}。原 400 题用于探索性复测。"
-             "独立确认集含 700 道问答与 300 道算术，完整动作对照使用前一轮开发集选出的 β。"
-             + ("相对基座的两个种子均通过配对确认。" if result["confirmed"] else "相对基座的可复现增益未获确认。"), "",
-             "| 新 1,000 题" + heading, columns]
+    lines = [START, "", "### Step-level DPO on First Divergence with the Same Prefix", "",
+             "Find the first differing token from each pair of validated true actions. Compare the probabilities of these two tokens on the same context. "
+             "The reference model of DPO also only scores this position. Supervised anchoring continues to use per-token loss over the entire correct action. "
+             "376 Carry over the data, sample weights, and other hyperparameters from the previous full action training round.", "",
+             f"In {sum(finish.values())} final answer preferences, the base model actually took the positive example branch at the first divergence for {finish['chosen']} pairs. "
+             f"In the {sum(matched.values())} preference for the final answer labeled as reproducing the base model's wrong answer, {matched['rejected']} pairs with the actual base model's response "
+             f"The prefix and negative example tokens are completely identical, accounting for {audit['actual_greedy_error_weight_fraction']:.1%} of the total training weight.", "",
+             f"Select β={result['selected_beta']:g} based on the development set. The original 400 question is used for exploratory retesting. "
+             "The holdout set contains 700 question-answer pairs and 300 arithmetic problems, with complete action mappings using β selected from the previous development set."
+             + ("Both seeds relative to the base have been confirmed through pairing." if result["confirmed"] else "The reproducible gain relative to the base model has not been confirmed."), "",
+             "| New 1,000 Question" + heading, columns]
     coverage = result["coverage_diagnosis"]
     if coverage:
         counts = coverage["counts"]
-        lines[-2:-2] = [f"沿着上轮的训练错题继续语义复核。在此前未构成配对的 {coverage['reviewed']} 道题中，"
-                        f"{counts['equivalent']} 道已有可接受答案，{counts['scope_difference']} 道存在答案范围差异，"
-                        f"{counts['reference_ambiguity']} 道参考或题意有歧义。确认的 {counts['content_error']} 道内容错误"
-                        f"在此前 {len(coverage['earlier_profiles'])} 种采样方式中均未产生合格正例。", ""]
+        lines[-2:-2] = [f"Continuing semantic review of the previous training errors. Among the {coverage['reviewed']} questions that did not form pairs before, "
+                        f"{counts['equivalent']} There is an acceptable answer already, {counts['scope_difference']} There is a difference in the answer range, "
+                        f"{counts['reference_ambiguity']} The reference or question has ambiguity. Confirmed {counts['content_error']} questions have content errors "
+                        f"In none of the previous {len(coverage['earlier_profiles'])} sampling methods were valid positive examples generated.", ""]
         probe = coverage.get("supplemental_pilot")
         if probe:
-            lines[-2:-2] = [f"另在这 {probe['tasks']} 道训练题上用标注支持文档或支持句提出思考前缀，"
-                            f"再以相同 BM25 全文采样。复现基座错误分岔且通过正负轨迹检查的题有 {probe['pairs']} 道。"
-                            "这次试采独立于表中的 376 对训练。", ""]
+            lines[-2:-2] = [f"Also, on this {probe['tasks']} training question, use annotated supporting documents or supporting sentences to propose thinking prefixes before reasoning. "
+                            f"Re-sample the full BM25 text with the same settings. The number of questions that reproduce the base model's error divergence and pass the positive and negative trajectory check is {probe['pairs']}. "
+                            "This trial is independent of the 376 pairs in the table.", ""]
         if "new_dataset" in coverage:
             data, pilot = coverage["new_dataset"], coverage["supervised_pilot"]
-            lines[-2:-2] = [f"另在监督模型已修正的 {pilot['tasks']} 道明确内容错题上试采，产生 {pilot['pairs']} 对。"
-                            f"据全部复核结果构造的下一版数据集新增 {len(data['new_actual_error_ids'])} 道实际纠错题，"
-                            f"移除 {len(data['removed_pair_ids'])} 对参考有歧义的旧样本，现有 {data['pairs']} 对、"
-                            f"覆盖 {data['unique_questions']} 道独立训练题。表中模型仍使用原 376 对。 "
-                            "[改版清单](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)", ""]
+            lines[-2:-2] = [f"Another trial was conducted on the {pilot['tasks']} clearly defined content error questions that have been corrected by the supervised model, generating {pilot['pairs']} pairs. "
+                            f"The next version of the dataset constructed based on all the rechecking results adds {len(data['new_actual_error_ids'])} new real error correction questions. "
+                            f"Remove {len(data['removed_pair_ids'])} ambiguous old samples, with {data['pairs']} pairs remaining. "
+                            f"Cover {data['unique_questions']} sets of independent training questions. The model in the table still uses the original 376 pair. "
+                            "[Revised List](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)", ""]
     local = result["local_policy_diagnosis"]
     if local:
         choices = [row["chosen"] for row in local["seeds"].values()]
-        lines[-2:-2] = [f"给定 {local['actual_greedy_errors']} 对实际错误的共同前缀，"
-                        f"两个选中模型把正确 token 排到第一的分别有 {choices[0]} 和 {choices[1]} 对。"
-                        "这个计数取自训练前缀上的下一 token，整题准确率单独计算。", ""]
+        lines[-2:-2] = [f"Given {local['actual_greedy_errors']} common prefix of actual errors, "
+                        f"Two selected models have {choices[0]} and {choices[1]} pairs respectively where the correct token is ranked first. "
+                        "This count is taken from the next token on the training prefix, and the overall accuracy is calculated separately.", ""]
     table(lines, result["fresh"], "ci95")
-    lines.extend(["", "| 原 400 题探索性复测" + heading, columns])
+    lines.extend(["", "| Original 400 Exploratory Re-test" + heading, columns])
     table(lines, result["original_exploratory"], "gain_uncertainty_95")
-    lines.extend(["", "| 新确认集相对同种子完整动作模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |",
+    lines.extend(["", "| New confirmation set relative to the same seed complete action model | Correction / Loss | Net change with 95% interval (percentage points) |",
                   "|---|---:|---:|"])
     for name, record in result["fresh"].items():
         if "vs_full_action" in record:
             change = record["vs_full_action"]
             lines.append(f"| {name} | {format_pair(change['paired'], change['ci95'], record['n'])} |")
     lines.extend(["", "```bash", "python3 -m scripts.compare_step_dpo_first_divergence --metadata-only", "```", "",
-                  "[冻结协议与分岔审计](../outputs/step_dpo/first_divergence/protocol.json) · "
-                  "[配对结果](../outputs/step_dpo/first_divergence/comparison.json)", "", END])
+                  "[Frozen Protocol and Fork Audit](../outputs/step_dpo/first_divergence/protocol.json) · "
+                  "[Pairing Results](../outputs/step_dpo/first_divergence/comparison.json)", "", END])
     write_report_section(START, END, lines)
 
 

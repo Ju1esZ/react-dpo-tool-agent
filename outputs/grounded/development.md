@@ -1,16 +1,16 @@
-# 补充评测
+# Follow-up evaluation
 
-100 道题，达到 88% 需要至少 88 题链路成功。
-链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。
+100 questions. The 88% target requires at least 88 successful chains.
+Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.
 
-| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |
+| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |
 |---|---:|---:|---:|---:|---:|---:|
-| 原 ReAct + DPO | 67/100 (67.0%) | 40/70 | 27/30 | 79.35% | — | — |
-| 完整文档与证据跨度 | 75/100 (75.0%) | 45/70 | 30/30 | 86.34% | 11 / 3 | +1.0 至 +15.0 个百分点 |
-| 两路判读与证据跨度 | 75/100 (75.0%) | 45/70 | 30/30 | 87.33% | 12 / 4 | +1.0 至 +16.0 个百分点 |
-| 先选证据与证据跨度 | 74/100 (74.0%) | 44/70 | 30/30 | 85.05% | 11 / 4 | +0.0 至 +15.0 个百分点 |
-| 训练示例与证据跨度 | 77/100 (77.0%) | 47/70 | 30/30 | 86.78% | 13 / 3 | +3.0 至 +18.0 个百分点 |
-| 证据答案 DPO | 75/100 (75.0%) | 45/70 | 30/30 | 86.50% | 11 / 3 | +1.0 至 +15.0 个百分点 |
-| 证据答案 DPO + chosen NLL | 71/100 (71.0%) | 41/70 | 30/30 | 83.24% | 8 / 4 | -2.0 至 +11.0 个百分点 |
+| Original ReAct + DPO | 67/100 (67.0%) | 40/70 | 27/30 | 79.35% | — | — |
+| Full documents and evidence spans | 75/100 (75.0%) | 45/70 | 30/30 | 86.34% | 11 / 3 | +1.0 to +15.0 percentage points |
+| Two-pass adjudication and evidence spans | 75/100 (75.0%) | 45/70 | 30/30 | 87.33% | 12 / 4 | +1.0 to +16.0 percentage points |
+| Evidence selection and evidence spans | 74/100 (74.0%) | 44/70 | 30/30 | 85.05% | 11 / 4 | +0.0 to +15.0 percentage points |
+| Training examples and evidence spans | 77/100 (77.0%) | 47/70 | 30/30 | 86.78% | 13 / 3 | +3.0 to +18.0 percentage points |
+| Evidence-answer DPO | 75/100 (75.0%) | 45/70 | 30/30 | 86.50% | 11 / 3 | +1.0 to +15.0 percentage points |
+| Evidence-answer DPO + chosen NLL | 71/100 (71.0%) | 41/70 | 30/30 | 83.24% | 8 / 4 | -2.0 to +11.0 percentage points |
 
-各配置的提示词及检索参数变动见配套 JSON。
+See the companion JSON for prompt and retrieval settings by configuration.

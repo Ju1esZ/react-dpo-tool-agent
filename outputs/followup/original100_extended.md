@@ -1,14 +1,14 @@
-# 补充评测
+# Follow-up evaluation
 
-100 道题，达到 88% 需要至少 88 题链路成功。
-链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。
+100 questions. The 88% target requires at least 88 successful chains.
+Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.
 
-| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |
+| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |
 |---|---:|---:|---:|---:|---:|---:|
 | Baseline | 73/100 (73.0%) | 45/70 | 28/30 | 78.46% | — | — |
-| 原 DPO β=0.05 | 76/100 (76.0%) | 48/70 | 28/30 | 82.64% | 4 / 1 | -1.0 至 +8.0 个百分点 |
-| 原 DPO β=0.1 | 76/100 (76.0%) | 48/70 | 28/30 | 81.87% | 3 / 0 | +0.0 至 +7.0 个百分点 |
-| 原 DPO β=0.3，种子 42 | 79/100 (79.0%) | 51/70 | 28/30 | 83.27% | 6 / 0 | +2.0 至 +11.0 个百分点 |
-| 原 DPO β=0.3，种子 43 | 74/100 (74.0%) | 46/70 | 28/30 | 79.49% | 2 / 1 | -2.0 至 +5.0 个百分点 |
-| 原 DPO β=0.3，种子 44 | 76/100 (76.0%) | 48/70 | 28/30 | 81.49% | 3 / 0 | +0.0 至 +7.0 个百分点 |
-| 开发集选出的定向 DPO | 74/100 (74.0%) | 46/70 | 28/30 | 80.12% | 5 / 4 | -5.0 至 +7.0 个百分点 |
+| Original DPO β=0.05 | 76/100 (76.0%) | 48/70 | 28/30 | 82.64% | 4 / 1 | -1.0 to +8.0 percentage points |
+| Original DPO β=0.1 | 76/100 (76.0%) | 48/70 | 28/30 | 81.87% | 3 / 0 | +0.0 to +7.0 percentage points |
+| Original DPO β=0.3, seed 42 | 79/100 (79.0%) | 51/70 | 28/30 | 83.27% | 6 / 0 | +2.0 to +11.0 percentage points |
+| Original DPO β=0.3, seed 43 | 74/100 (74.0%) | 46/70 | 28/30 | 79.49% | 2 / 1 | -2.0 to +5.0 percentage points |
+| Original DPO β=0.3, seed 44 | 76/100 (76.0%) | 48/70 | 28/30 | 81.49% | 3 / 0 | +0.0 to +7.0 percentage points |
+| Dev-selected targeted DPO | 74/100 (74.0%) | 46/70 | 28/30 | 80.12% | 5 / 4 | -5.0 to +7.0 percentage points |

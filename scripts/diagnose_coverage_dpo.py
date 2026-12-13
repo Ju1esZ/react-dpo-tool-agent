@@ -179,13 +179,13 @@ def compare():
         }
     freeze_json(OUTPUT / "comparison.json", {"models": result, "outputs_sha256": outputs})
     start, end = "<!-- coverage-decision-start -->", "<!-- coverage-decision-end -->"
-    lines = [start, "", "#### 新增四道题的完整动作概率与实际贪心分歧", "",
-             "在相同的全文 BM25 提示下，对采样正动作、采样负动作、基座原贪心动作做逐 token 评分。"
-             "从正动作与基座原贪心动作首次不同的位置读取正 token 的排名，"
-             "并回放干预后剩余的动作。只保留首次分歧时，强制给出正例到该 token 为止。"
-             "保留思考时，强制给出正例到终答字段开头，终答由各模型自行生成。", "",
-             "| 模型 | 对照 | 正动作对数概率变化中位数 | 正动作对采样负动作的对数概率差变化 | "
-             "正动作对原贪心动作的对数概率差变化 | 正 token 首位 | 自由 / 首次分歧 / 思考后答对 |",
+    lines = [start, "", "#### Complete Action Probabilities and Actual Greedy Divergences for Four New Questions", "",
+             "Under the same full BM25 prompt, score each token for sampled positive actions, sampled negative actions, and the base original greedy action. "
+             "Read the ranking of the positive token from the position where the positive action first diverges from the base greedy action. "
+             "Replay the remaining actions after intervention. Only retain the first divergence, forcing a positive example up to that token. "
+             "When retaining thinking, force the positive example to the beginning of the final answer field, and let each model generate the final answer on its own.", "",
+             "| Model | Baseline | Median Change in Log Probability of Correct Action Pairs | Change in Log Probability Difference Between Correct Action and Sampled Negative Action | "
+             "Log Probability Difference Between Correct Action and Greedy Action | First Token of Correct Action | Free / First Divergence / Answer Correct After Thinking |",
              "|---|---|---:|---:|---:|---:|---:|"]
     for name, row in result.items():
         scores = row["median_logp_changes"]
@@ -193,8 +193,8 @@ def compare():
         lines.append(f"| {name} | {row['relative_to']} | {scores['chosen']:+.2f} | "
                      f"{scores['sampled_gap']:+.2f} | {scores['base_greedy_gap']:+.2f} | "
                      f"{row['chosen_is_first_at_actual_fork']}/{row['questions']} | {continuations} |")
-    lines += ["", "对照使用相同种子的 309 对模型或冻结基座。"
-              "[逐题概率、首位 token 与续写结果](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/comparison.json)",
+    lines += ["", "Compare using the same seed 309 for the model or frozen base. "
+              "[Per-question probability, first token, and continuation result](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/comparison.json)",
               ""]
     sweep_path = OUTPUT / "prefix-sweep.json"
     if sweep_path.is_file():
@@ -211,10 +211,10 @@ def compare():
                 raise ValueError(f"Recorded prefix sweep is inconsistent for {row['task_id']}.")
             if positive:
                 distances.append(str(positive[0] - row["actual_fork_after_tokens"]))
-        lines += [f"从真实分歧位置逐 token 增加正例思考的前缀，冻结基座最早在额外预填 "
-                  f"{'、'.join(distances)} 个 token 后答对三道题。第四道题在终答字段开始前的各个长度上均答错。"
-                  "预填文本包含候选思考，结果衡量人工干预下的续写能力。"
-                  "[逐长度回放](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/prefix-sweep.json)",
+        lines += [f"Add positive examples as prefixes token by token from the position of the first divergence, freeze the base model earliest with additional pre-filling "
+                  f"Answered three questions correctly after {'、'.join(distances)} tokens. The fourth question was answered incorrectly at all lengths before the final answer field. "
+                  "The pre-filled text includes candidate thoughts, and the results measure the ability to continue writing under human intervention. "
+                  "[Rollback by Length](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/prefix-sweep.json)",
                   ""]
     write_report_section(start, end, [*lines, end])
     print(result, flush=True)

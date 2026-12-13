@@ -1,14 +1,14 @@
-# 补充评测
+# Follow-up evaluation
 
-200 道题，达到 88% 需要至少 176 题链路成功。
-链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。
+200 questions. The 88% target requires at least 176 successful chains.
+Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.
 
-| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |
+| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |
 |---|---:|---:|---:|---:|---:|---:|
-| 原 ReAct + DPO | 128/200 (64.0%) | 70/140 | 58/60 | 76.18% | — | — |
-| 原 ReAct 基座 | 130/200 (65.0%) | 72/140 | 58/60 | 76.98% | 7 / 5 | -2.5 至 +4.5 个百分点 |
-| 开发集所选流程基座 | 135/200 (67.5%) | 75/140 | 60/60 | 81.48% | 15 / 8 | -1.0 至 +8.0 个百分点 |
-| 完整文档与证据跨度 | 137/200 (68.5%) | 77/140 | 60/60 | 81.88% | 18 / 9 | -0.5 至 +9.5 个百分点 |
-| 开发集所选流程 + DPO | 135/200 (67.5%) | 75/140 | 60/60 | 81.81% | 16 / 9 | -1.5 至 +8.5 个百分点 |
+| Original ReAct + DPO | 128/200 (64.0%) | 70/140 | 58/60 | 76.18% | — | — |
+| Original ReAct base | 130/200 (65.0%) | 72/140 | 58/60 | 76.98% | 7 / 5 | -2.5 to +4.5 percentage points |
+| Dev-selected workflow base | 135/200 (67.5%) | 75/140 | 60/60 | 81.48% | 15 / 8 | -1.0 to +8.0 percentage points |
+| Full documents and evidence spans | 137/200 (68.5%) | 77/140 | 60/60 | 81.88% | 18 / 9 | -0.5 to +9.5 percentage points |
+| Dev-selected workflow + DPO | 135/200 (67.5%) | 75/140 | 60/60 | 81.81% | 16 / 9 | -1.5 to +8.5 percentage points |
 
-各配置的提示词及检索参数变动见配套 JSON。
+See the companion JSON for prompt and retrieval settings by configuration.

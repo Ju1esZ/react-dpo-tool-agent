@@ -1,13 +1,13 @@
-# 补充评测
+# Follow-up evaluation
 
-200 道题，达到 88% 需要至少 176 题链路成功。
-链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。
+200 questions. The 88% target requires at least 176 successful chains.
+Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.
 
-| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |
+| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |
 |---|---:|---:|---:|---:|---:|---:|
-| 原 ReAct + DPO | 126/200 (63.0%) | 66/140 | 60/60 | 72.02% | — | — |
-| 原 ReAct 基座 | 125/200 (62.5%) | 65/140 | 60/60 | 71.20% | 3 / 4 | -3.0 至 +2.0 个百分点 |
-| 证据流程基座 | 141/200 (70.5%) | 81/140 | 60/60 | 79.31% | 20 / 5 | +3.0 至 +12.0 个百分点 |
-| 证据流程 + 原 DPO | 141/200 (70.5%) | 81/140 | 60/60 | 79.48% | 20 / 5 | +3.0 至 +12.5 个百分点 |
+| Original ReAct + DPO | 126/200 (63.0%) | 66/140 | 60/60 | 72.02% | — | — |
+| Original ReAct base | 125/200 (62.5%) | 65/140 | 60/60 | 71.20% | 3 / 4 | -3.0 to +2.0 percentage points |
+| Grounded workflow base | 141/200 (70.5%) | 81/140 | 60/60 | 79.31% | 20 / 5 | +3.0 to +12.0 percentage points |
+| Grounded workflow + original DPO | 141/200 (70.5%) | 81/140 | 60/60 | 79.48% | 20 / 5 | +3.0 to +12.5 percentage points |
 
-各配置的提示词及检索参数变动见配套 JSON。
+See the companion JSON for prompt and retrieval settings by configuration.

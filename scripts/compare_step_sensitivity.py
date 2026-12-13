@@ -90,13 +90,13 @@ def main():
         repeats[label] = run_stats(rows, before)
     (RECHECK / "comparison.json").write_text(json.dumps({"scope": "exploratory", "records": repeats}, indent=2) + "\n")
     report = Path("docs/experiment_report.md")
-    lines = ["", START, "", "### 新确认集与原题探索性复测", "",
-             "新确认集含 280 道 HotpotQA 和 120 道算术题，ID 与规范化题文均与此前各划分互斥。"
-             "先按开发集门槛确定 2e-5 的两个配置，再读取新确认集的分数。"
-             "原 400 题在前一轮已经开盲，其 2e-5 结果列为探索性复测。", "",
-             "| 评测 | 模型 | 成功 | F1 | 新增 / 丢失 | 95% 增益区间（百分点） |",
+    lines = ["", START, "", "### New Confirmation Set and Exploratory Retesting of Original Questions", "",
+             "The new validation set contains 280 HotpotQA questions and 120 arithmetic problems, with IDs and normalized question texts that are mutually exclusive from those in previous splits. "
+             "First determine the two configurations for 2e-5 based on the development set threshold, then read the scores from the newly confirmed set. "
+             "The 400 question was already blinded in the previous round, with its 2e-5 results listed as exploratory retesting.", "",
+             "| Evaluation | Model | Success | F1 | Added / Lost | 95% Gain Range (Percentage Points) |",
              "|---|---|---:|---:|---:|---:|"]
-    for label, group in (("新确认集", independent["records"]), ("原 400 题探索性复测", repeats)):
+    for label, group in (("New Confirmation Set", independent["records"]), ("Exploratory Re-test 400", repeats)):
         for name, metrics in group.items():
             count = metrics["pipeline_success_count"]
             if name == "base":
@@ -107,11 +107,11 @@ def main():
                 paired = f"{changes['improved']} / {changes['regressed']}"
                 interval = f"[{100 * low:+.2f}, {100 * high:+.2f}]"
             lines.append(f"| {label} | {name} | {count}/400 | {metrics['overall_f1']:.2%} | {paired} | {interval} |")
-    lines.extend(["", "`step-s42` 和 `step-s43` 为 β=0.3、学习率 1e-5 的两组。",
-                  "`rate2e5` 为补充学习率对照。",
-                  "[新确认集清单](../outputs/step_dpo/sensitivity/independent/manifest.json) · "
-                  "[新确认集配对统计](../outputs/step_dpo/sensitivity/independent/comparison.json) · "
-                  "[原题探索性统计](../outputs/step_dpo/sensitivity/original_recheck/comparison.json)",
+    lines.extend(["", "`step-s42` and `step-s43` are two groups with β=0.3 and learning rate 1e-5.",
+                  "`rate2e5` To supplement the learning rate comparison.",
+                  "[New Confirmation Set List](../outputs/step_dpo/sensitivity/independent/manifest.json) · "
+                  "[New Holdout Pair Statistics](../outputs/step_dpo/sensitivity/independent/comparison.json) · "
+                  "[Exploratory Statistics](../outputs/step_dpo/sensitivity/original_recheck/comparison.json)",
                   "", END, ""])
     write_report_section(START, END, lines)
     print(report, flush=True)

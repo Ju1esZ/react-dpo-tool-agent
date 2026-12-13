@@ -98,20 +98,20 @@ def report():
                    "paired_em": paired_outcomes(closed, compare), "em_ci95": paired_interval(closed, compare, 42)}
         result[key] = outcome
     (OUT / "comparison.json").write_text(json.dumps(result, indent=2) + "\n")
-    lines = [START, "", "### 基座直答与两种 ReAct 流程", "",
-             "各组使用同一组 Qwen3-8B 权重、同一批原 400 题，以及贪心解码。两种无工具方式都只接收题面。"
-             "简短推理组先输出 thought，再取最终 answer。评分时统一读取数值型与字符串型答案。"
-             "答对率（EM）等于答对题数除以总题数。工具链路成功还要求至少一次工具执行成功。", "",
-             "| 运行方式 | 总体答对率（EM） | HotpotQA | 算术 | 工具链路成功 |", "|---|---:|---:|---:|---:|"]
-    for key, name in (("closed_book", "基座直答"), ("reasoned_closed_book", "基座简短推理，无工具"),
-                      ("original_react", "普通 ReAct"),
-                      ("improved_react", "改进 ReAct")):
+    lines = [START, "", "### Base Direct Answer and Two ReAct Processes", "",
+             "Each group uses the same set of Qwen3-8B weights, the same batch of original 400 questions, and greedy decoding. Both tool-free approaches only receive the question text. "
+             "Short reasoning groups first output thought, then take the final answer. Scores are uniformly read for numerical and string-type answers. "
+             "Accuracy (EM) equals the number of correct answers divided by the total number of questions. A successful tool chain also requires at least one successful tool execution.", "",
+             "| Running Method | Overall Accuracy (EM) | HotpotQA | Arithmetic | Chain Success |", "|---|---:|---:|---:|---:|"]
+    for key, name in (("closed_book", "Baseline Direct Answer"), ("reasoned_closed_book", "Baseline Short Reasoning, No Tools"),
+                      ("original_react", "Ordinary ReAct"),
+                      ("improved_react", "Improving ReAct")):
         r = result[key]
-        chain = "不适用" if r["pipeline_success"] is None else f"{r['pipeline_success']}/{r['n']}"
+        chain = "Not applicable" if r["pipeline_success"] is None else f"{r['pipeline_success']}/{r['n']}"
         em = f"{r['em_correct']}/{r['n']}（{r['em_correct'] / r['n']:.2%}）"
         lines.append(f"| {name} | {em} | {r['em_correct_by_kind']['qa']}/280 | "
                      f"{r['em_correct_by_kind']['numeric']}/120 | {chain} |")
-    lines.extend(["", "[逐题比较](../outputs/step_dpo/closed_book/comparison.json)", "", END])
+    lines.extend(["", "[Item-by-Item Comparison](../outputs/step_dpo/closed_book/comparison.json)", "", END])
     write_report_section(START, END, lines)
     print({key: {k: record[k] for k in ("n", "em_correct", "em_correct_by_kind", "pipeline_success")}
            for key, record in result.items()}, flush=True)

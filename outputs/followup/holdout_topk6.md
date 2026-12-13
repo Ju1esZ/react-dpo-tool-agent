@@ -1,9 +1,9 @@
-# 补充评测
+# Follow-up evaluation
 
-200 道题，达到 88% 需要至少 176 题链路成功。
-链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。
+200 questions. The 88% target requires at least 176 successful chains.
+Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.
 
-| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |
+| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |
 |---|---:|---:|---:|---:|---:|---:|
 | Baseline · Top‑6 | 139/200 (69.5%) | 82/140 | 57/60 | 75.64% | — | — |
-| DPO β=0.3 · Top‑6 | 140/200 (70.0%) | 84/140 | 56/60 | 76.64% | 6 / 5 | -2.5 至 +3.5 个百分点 |
+| DPO β=0.3 · Top‑6 | 140/200 (70.0%) | 84/140 | 56/60 | 76.64% | 6 / 5 | -2.5 to +3.5 percentage points |

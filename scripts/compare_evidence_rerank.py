@@ -63,19 +63,19 @@ def compare():
               "protocol_sha256": sha256_file(PLAN), "rollout_sha256": sha256_file(RERANKED)}
     path = OUT / "fresh_rerank_comparison.json"
     path.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
-    lines = [START, "", "### 保留全文的证据重排确认", "",
-             "在读取本批验证成绩前，用开发集冻结全文重排配置。两组使用同一 Qwen3-8B 参数和计算器流程。"
-             "重排器由 500 道训练题拟合，验证时仅使用问题和检索返回的文档。", "",
-             "| 评测 | 基座答对 | 重排答对 | 新增 / 丢失 | 95% 区间（百分点） |", "|---|---:|---:|---:|---:|"]
+    lines = [START, "", "### Evidence Reordering Confirmation Preserved Entirely", "",
+             "Before reading the current batch validation scores, freeze the full-text re-ranking configuration on the development set. Both groups use the same Qwen3-8B parameters and calculator process. "
+             "The re-ranker is trained on 500 training questions, and only the question and retrieved documents are used during validation.", "",
+             "| Evaluation | Base Correct | ReRank Correct | New / Lost | 95% Interval (Percentage Points) |", "|---|---:|---:|---:|---:|"]
     for label, reference, candidate, paired, ci in (
         ("HotpotQA", result["base"]["by_kind"]["qa"], result["reranked"]["by_kind"]["qa"],
          result["qa_paired"], result["qa_ci95"]),
-        ("全部题目", result["base"], result["reranked"], result["paired"], result["ci95"]),
+        ("All questions", result["base"], result["reranked"], result["paired"], result["ci95"]),
     ):
         lines.append(f"| {label} | {reference['correct_count']}/{reference['n']} | "
                      f"{candidate['correct_count']}/{candidate['n']} | {paired['improved']} / {paired['regressed']} | "
                      f"[{100 * ci[0]:+.2f}, {100 * ci[1]:+.2f}] |")
-    lines.extend(["", f"[逐题统计](../{path})", "", END])
+    lines.extend(["", f"[Question-wise Statistics](../{path})", "", END])
     write_report_section(START, END, lines)
     print(path, flush=True)
 

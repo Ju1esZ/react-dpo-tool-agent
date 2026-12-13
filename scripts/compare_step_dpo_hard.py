@@ -186,35 +186,35 @@ def main():
               "reweighting": reweighting}
     (OUT / "comparison.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
 
-    column_labels = (" | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 新增 / 丢失 | "
-                     "净变化及 95% 区间（百分点） |")
+    column_labels = (" | Success | EM | F1 | HotpotQA EM | Average Steps | Average Tool Calls | Added / Lost | "
+                     "Net Change and 95% Interval (Percentage Points) |")
     alignment = "|---|---:|---:|---:|---:|---:|---:|---:|---:|"
-    lines = [START, "", "### 复现基座实际错误的偏好对", "",
-             "在相同完整文档观察下，对基座原本答错的训练题采用多组四候选采样。"
-             "入选的新终答对要求负分支复现基座错误，正分支通过原 EM/F1 和协议检查，两条动作的 thought 不同。",
+    lines = [START, "", "### Preference Pairs for Reproducing the Baseline Actual Errors", "",
+             "Under the same full document observation, multiple groups of four-candidate sampling are used for training questions that the base model originally answered incorrectly. "
+             "The newly selected final answer requires the negative branch to reproduce the base model's error, while the positive branch passes through the original EM/F1 and protocol check, with different thoughts for the two actions.",
              "",
-             f"初稿中标签有 EM 差异的 {finish_review['reviewed_questions']} 道终答题逐题复核后，"
-             f"剔除了 {len(finish_review['excluded'])} 道同义或有歧义的题。"
-             f"第二跳复核另剔除 {len(query_review['excluded'])} 对。初稿训练在评测前中止，"
-             f"清理后的版本比同口径的旧样本新增 {len(mining['incremental_actual_error_ids'])} 道实际错误题。",
+             f"In the initial draft, the {finish_review['reviewed_questions']} questions with EM differences were reviewed question by question for the final answers. "
+             f"Removed {len(finish_review['excluded'])} questions that are synonymous or ambiguous. "
+             f"Second hop recheck and exclude {len(query_review['excluded'])} pairs. The initial training was interrupted before evaluation. "
+             f"After cleanup, the set covers {len(mining['incremental_actual_error_ids'])} additional base-model error questions under the same criteria.",
              "",
-             f"新配方含 {stats['pairs']} 对，覆盖 {stats['unique_questions']} 道独立题，"
-             f"其中 {stats['actual_error_questions']} 道题的偏好对复现了基座实际错误。"
-             f"复核后保留 {stats['retained_second_hop_pairs']} 对第二跳偏好。",
-             f"复现基座错误的 {reweighting['actual_error_pairs']} 对占总训练权重的 "
-             f"{reweighting['actual_error_weight_fraction']:.1%}，其中 {stronger_rejected} 对的负例在冻结参考模型下更可能。"
-             "这一轮同时改变采样与权重。",
-             f"开发集选出 β={choice:g}。固定的 800 道新确认题包括 560 道问答与 240 道算术。"
-             + ("两个种子的区间下界都大于零。" if confirmed else "两个种子的区间未同时满足下界大于零。"),
-             "", "| 新确认集" + column_labels, alignment]
+             f"The new configuration contains {stats['pairs']} pairs, covering {stats['unique_questions']} independent questions, "
+             f"Among {stats['actual_error_questions']} questions, the preference pairs reproduced the base model's actual errors. "
+             f"After review, retain {stats['retained_second_hop_pairs']} for the second hop preference.",
+             f"Reproduce the base error of {reweighting['actual_error_pairs']} accounting for the total training weight "
+             f"{reweighting['actual_error_weight_fraction']:.1%}, where {stronger_rejected} pairs have more likely negatives under the frozen reference model. "
+             "In this round, both sampling and weights are changed simultaneously.",
+             f"The development set selects β={choice:g}. Fixed 800 new confirmation questions include 560 QA and 240 arithmetic problems."
+             + ("The lower bounds of the two seeds are both greater than zero." if confirmed else "The intervals of the two seeds do not simultaneously satisfy the lower bound being greater than zero."),
+             "", "| New Confirmation Set|" + column_labels, alignment]
     table(lines, fresh, "ci95")
-    lines.extend(["", "| 原 400 题探索性复测" + column_labels, alignment])
+    lines.extend(["", "| Original 400 Exploratory Re-test" + column_labels, alignment])
     table(lines, original, "gain_uncertainty_95")
-    lines.extend(["", "[采样与回放统计](../outputs/step_dpo/reference_errors/mining.json) · "
-                  "[终答语义复核](../outputs/step_dpo/reference_errors/semantic_review.json) · "
-                  "[第二跳语义复核](../outputs/step_dpo/reference_errors/query_semantic_review.json) · "
-                  "[训练及评测协议](../outputs/step_dpo/reference_errors/protocol.json) · "
-                  "[逐题对比与错误统计](../outputs/step_dpo/reference_errors/comparison.json)", "", END])
+    lines.extend(["", "[Sampling and Replay Statistics](../outputs/step_dpo/reference_errors/mining.json) · "
+                  "[Final Answer Semantic Check](../outputs/step_dpo/reference_errors/semantic_review.json) · "
+                  "[Second-hop semantic verification](../outputs/step_dpo/reference_errors/query_semantic_review.json) · "
+                  "[Training and Evaluation Protocol](../outputs/step_dpo/reference_errors/protocol.json) · "
+                  "[Question-by-Question Comparison and Error Statistics](../outputs/step_dpo/reference_errors/comparison.json)", "", END])
     write_report_section(START, END, lines)
     print(OUT / "comparison.json", flush=True)
 

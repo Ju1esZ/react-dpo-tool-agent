@@ -1,34 +1,34 @@
-# 冻结测试集评测
+# Frozen Test Set Evaluation
 
-测试集共 100 题。四组使用相同的题目顺序、检索上下文、种子、最多五轮和贪心解码。
-链路成功要求答案正确且至少一次工具执行成功。EM/F1 使用整个测试集，算术题按绝对误差不超过 1e-4 判分。
-三个错误比例以各模型的全部生成轮次为分母。平均调用统计模型尝试调用两个注册工具的轮次，平均轮次包含 finish 和错误重试。
+The test set consists of 100 questions. Four groups use the same question order, retrieval context, seed, maximum of five rounds, and greedy decoding.
+Chain success requires the answer to be correct and at least one tool execution to be successful. EM and F1 cover the entire test set. Arithmetic answers are correct within an absolute error of 1e-4.
+The error rates use all generated turns for each model. Average tool calls count attempts to use either registered tool. Average turns include finish and error-retry turns.
 
-| 模型 | 链路成功 | 总体 EM | 总体 F1 | 幻觉 / 轮 | 循环 / 轮 | 参数错 / 轮 | 平均轮次 | 平均工具调用 |
+| Model | Chain Success | Overall EM | Overall F1 | Hallucination / Round | Loop / Round | Parameter Error / Round | Average Rounds | Average Tool Calls |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Baseline | 73/100 | 73.00% | 78.46% | 0.00% | 1.93% | 8.11% | 2.59 | 1.39 |
 | DPO β=0.05 | 76/100 | 76.00% | 82.64% | 0.00% | 0.42% | 0.00% | 2.39 | 1.38 |
 | DPO β=0.1 | 76/100 | 76.00% | 81.87% | 0.00% | 1.65% | 0.00% | 2.42 | 1.43 |
 | DPO β=0.3 | 79/100 | 79.00% | 83.27% | 0.00% | 1.26% | 0.00% | 2.38 | 1.37 |
 
-## 分题型结果
+## Results by Question Type
 
-| 模型 | HotpotQA EM | HotpotQA F1 | 算术准确率 | 相对基线新增成功 | 相对基线丢失成功 |
+| Model | HotpotQA EM | HotpotQA F1 | Arithmetic Accuracy | Gains over baseline | Losses from baseline |
 |---|---:|---:|---:|---:|---:|
 | Baseline | 64.29% | 72.08% | 93.33% | — | — |
 | DPO β=0.05 | 68.57% | 78.06% | 93.33% | 4 | 1 |
 | DPO β=0.1 | 68.57% | 76.95% | 93.33% | 3 | 0 |
 | DPO β=0.3 | 72.86% | 78.96% | 93.33% | 6 | 0 |
 
-## 失败与恢复计数
+## Failure and recovery counts
 
-| 模型 | 答错或未答 | 答错或未答且无协议错误 | 答对但未执行工具 | 有错误但成功恢复 |
+| Model | Wrong or Unanswered | Wrong or Unanswered and No Protocol Error | Correct but No Tool Execution | Error but Successfully Recovered |
 |---|---:|---:|---:|---:|
 | Baseline | 27 | 23 | 0 | 21 |
 | DPO β=0.05 | 24 | 23 | 0 | 0 |
 | DPO β=0.1 | 24 | 19 | 0 | 0 |
 | DPO β=0.3 | 21 | 17 | 0 | 0 |
 
-每组的完整轨迹包含原始输出、工具观察和逐步 PRM 分。
+Full trajectories for each configuration include raw outputs, tool observations, and step-level PRM scores.
 
-[Baseline](../stage2/baseline.jsonl) · [DPO β=0.05](beta-0.05.jsonl) · [DPO β=0.1](beta-0.1.jsonl) · [DPO β=0.3](beta-0.3.jsonl) · [指标和错误计数](comparison.json) · [失败与恢复案例](failure_cases.jsonl)
+[Baseline](../stage2/baseline.jsonl) · [DPO β=0.05](beta-0.05.jsonl) · [DPO β=0.1](beta-0.1.jsonl) · [DPO β=0.3](beta-0.3.jsonl) · [Metrics and Error Count](comparison.json) · [Failures and Recovery Cases](failure_cases.jsonl)

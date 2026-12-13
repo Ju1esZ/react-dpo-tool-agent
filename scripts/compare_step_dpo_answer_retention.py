@@ -70,8 +70,8 @@ def original_cases(selection, out=OUT, *, priority=CASE_PRIORITY):
 def model_table(title, records, interval_key, *, original=False):
     split_heading = " Holdout | Confirmation |" if original else ""
     split_divider = "---:|---:|" if original else ""
-    lines = [f"| {title} |{split_heading} 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | "
-             "修正 / 丢失 | 净变化与 95% 区间（百分点） |",
+    lines = [f"| {title} | {split_heading} Success | EM | F1 | QA EM | Arithmetic EM | Average Steps | Average Tool Calls | "
+             "Correction / Loss | Net Change and 95% Interval (Percentage Points) |",
              f"|---|{split_divider}---:|---:|---:|---:|---:|---:|---:|---:|---:|"]
     for name, row in records.items():
         counts = [f"{data['pipeline_success_count']}/{data['n']}" for data in
@@ -86,7 +86,7 @@ def model_table(title, records, interval_key, *, original=False):
 
 
 def error_table(title, records):
-    lines = [f"| {title} | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |",
+    lines = [f"| {title} | Wrong Answer or No Answer | Invalid JSON | Tool Hallucination | Parameter Error | Tool Execution Failed | Loop Call | Exceed Step Limit |",
              "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for name, row in records.items():
         fields = [name, f"{row['outcomes']['wrong_or_missing_answer'] / row['n']:.2%}",
@@ -96,7 +96,7 @@ def error_table(title, records):
 
 
 def question_pair_table(records, interval_key):
-    lines = ["| 新确认集 HotpotQA 配对 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |", "|---|---:|---:|"]
+    lines = ["| New Confirmation Set HotpotQA Pairs | Corrections / Losses | Net Change with 95% Interval (Percentage Points) |", "|---|---:|---:|"]
     for name, row in records.items():
         paired = row["paired_by_kind"]["qa"]
         lines.append(f"| {name} | {format_pair(paired['paired'], paired[interval_key], row['by_kind']['qa']['n'])} |")
@@ -109,14 +109,14 @@ def shared_seed_changes(records, names):
 
 
 def case_lines(cases):
-    lines = ["", "#### 原 400 题的纠错轨迹", ""] if cases else []
+    lines = ["", "#### Corrected Trajectory of the Original 400 Question", ""] if cases else []
     for case in cases:
         base = case["traces"]["base"]
         lines.extend([f"**{case['id']}（{case['split']}）** {base['question']}", "",
-                      f"参考答案为 **{base['gold_answer']}**。", ""])
+                      f"The reference answer is **{base['gold_answer']}**.", ""])
         for name, trace in case["traces"].items():
             steps = " → ".join(show_step(step) for step in trace["steps"])
-            lines.append(f"- **{name}** 终答「{trace['final_answer']}」，EM {trace['em']:.0f}。{steps}。")
+            lines.append(f"- **{name}** Final answer 「{trace['final_answer']}」, EM {trace['em']:.0f}. {steps}.")
         lines.append("")
     return lines
 
@@ -124,40 +124,40 @@ def case_lines(cases):
 def report(result):
     decisions = result["decisions"]
     shared = result["selected_shared"]["fresh"]
-    lines = [START, "", "### 对基座已答对的终答加入保留约束", "",
-             f"沿用 {result['pairs']} 对偏好、{result['unique_questions']} 道训练题。"
-             f"其中终答 {decisions['finish']} 对，第二跳查询 {decisions['second_hop']} 对。"
-             f"在 {result['retention']['base']['tasks']} 道基座已答对且正例与贪心动作完全一致的训练题上，"
-             "逐 token 比较正确答案与最强替代 token 的 logit 差。"
-             f"参考差值封顶为 {ANSWER_MARGIN_CAP:g}，低于参考的部分乘以 {COEFFICIENT:g} 纳入损失。"
-             "其余训练数据和损失沿用上一轮。", "",
-             f"开发集选出 β={result['selected_beta']:g}。新确认集有 700 道 HotpotQA 和 300 道算术。"
-             "原 400 题作为探索性复测。"
-             + ("两个选中种子均通过相对基座的配对确认。" if result["confirmed"] else
-                "选中配置未通过新确认集上相对基座的两种子配对确认。"), "",
-             f"相对基座，两个种子共同修正 {len(shared['improved'])} 道题，共同丢失 {len(shared['regressed'])} 道题。", "",
-             "链路成功同时要求答对和至少一次工具调用成功。错误率按题计算，配对区间使用 10,000 次分层 Bootstrap。", ""]
-    lines.extend(model_table("新 1,000 题", result["fresh"], "ci95"))
-    lines.extend(["", *error_table("新 1,000 题", result["fresh"]), ""])
+    lines = [START, "", "### Add Constraint to Final Answer for Already Correct Base Answers", "",
+             f"Continuing with {result['pairs']} for preferences, {result['unique_questions']} for training questions. "
+             f"Among which the final answer {decisions['finish']} is correct, and the second hop query {decisions['second_hop']} is correct. "
+             f"On {result['retention']['base']['tasks']} training questions where the base model has already answered correctly and the positive example is completely consistent with the greedy action, "
+             "Compare the logit difference between the correct answer and the strongest alternative token token by token. "
+             f"The reference difference cap is {ANSWER_MARGIN_CAP:g}, and the portion below the reference is multiplied by {COEFFICIENT:g} and incorporated into the loss. "
+             "The remaining training data and loss are carried over from the previous round.", "",
+             f"The development set selects β={result['selected_beta']:g}. The newly confirmed set has 700 HotpotQA and 300 arithmetic questions. "
+             "Original 400 question as an exploratory retest."
+             + ("Both selected seeds passed the pairwise confirmation relative to the base." if result["confirmed"] else
+                "The selected configuration did not pass confirmation on two sub-pairs relative to the base on the new confirmation set."), "",
+             f"Compared to the base, the two seeds jointly correct {len(shared['improved'])} questions and jointly lose {len(shared['regressed'])} questions.", "",
+             "Chain success requires both correct answering and at least one successful tool call. Error rate is calculated per question, and pairing intervals use 10,000 times stratified Bootstrap.", ""]
+    lines.extend(model_table("New 1,000 Question", result["fresh"], "ci95"))
+    lines.extend(["", *error_table("New 1,000 Question", result["fresh"]), ""])
     lines.extend([*question_pair_table(result["fresh"], "ci95"), ""])
-    lines.extend(model_table("原 400 题探索性复测", result["original_exploratory"], "gain_uncertainty_95", original=True))
-    lines.extend(["", *error_table("原 400 题", result["original_exploratory"]), "",
-                  "上一轮对照训练使用 β=0.3。β 相同的两次实验用于比较是否加入答案保留约束。", "",
-                  "| 新确认集相对上一轮同种子模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |", "|---|---:|---:|"])
+    lines.extend(model_table("Exploratory Re-test 400", result["original_exploratory"], "gain_uncertainty_95", original=True))
+    lines.extend(["", *error_table("Original 400 Question", result["original_exploratory"]), "",
+                  "The previous round of training used β=0.3. Two experiments with the same β were used to compare whether adding answer retention constraints made a difference.", "",
+                  "| New confirmation set relative to the previous round with the same seed model | Correction / Loss | Net change and 95% interval (percentage points) |", "|---|---:|---:|"])
     for name, record in result["fresh"].items():
         if "vs_targeted" in record:
             change = record["vs_targeted"]
             lines.append(f"| {name} | {format_pair(change['paired'], change['ci95'], record['n'])} |")
-    lines.extend(["", "下表在已知正确的训练前缀上逐 token 评分。所有答案 token 排首位是一项局部训练指标。", "",
-                  "| 模型 | 所有答案 token 排首位 | 低于基座上限的 token |", "|---|---:|---:|"])
+    lines.extend(["", "The table below scores token by token on the known correct prefix. Having all answer tokens ranked first is a local training metric.", "",
+                  "| Model | All answer tokens first | Tokens below the base upper limit |", "|---|---:|---:|"])
     for name, row in result["retention"].items():
         lines.append(f"| {name} | {row['all_answer_tokens_top1']}/{row['tasks']} | "
                      f"{row['tokens_below_capped_base']}/{row['tokens']} |")
     lines.extend(case_lines(json.loads((OUT / "improved_cases.json").read_text())))
     lines.extend(["", "```bash", "python3 -m scripts.compare_step_dpo_answer_retention --metadata-only", "```", "",
-                  "[冻结协议](../outputs/step_dpo/answer_retention/protocol.json) · "
-                  "[逐题配对结果](../outputs/step_dpo/answer_retention/comparison.json) · "
-                  "[案例完整轨迹](../outputs/step_dpo/answer_retention/improved_cases.json)", "", END])
+                  "[Frozen Agreement](../outputs/step_dpo/answer_retention/protocol.json) · "
+                  "[Question Pairing Results](../outputs/step_dpo/answer_retention/comparison.json) · "
+                  "[Case Full Trajectory](../outputs/step_dpo/answer_retention/improved_cases.json)", "", END])
     write_report_section(START, END, lines)
 
 

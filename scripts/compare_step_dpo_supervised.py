@@ -27,8 +27,8 @@ from src.eval.metrics import summarize
 START = "<!-- step-dpo-supervised-bridge-start -->"
 END = "<!-- step-dpo-supervised-bridge-end -->"
 CASES = {
-    "hotpot-5a7653d25542992db9473765": "《Decomposer》是 The Matches 的专辑。材料把协助制作的 Nick Hexum 明确归到乐队 311。",
-    "hotpot-5a778cae55429949eeb29eeb": "Chris Gould 生于 1985 年，Robbie Gould 生于 1981 年。题目问谁更年轻。",
+    "hotpot-5a7653d25542992db9473765": "\"Decomposer\" is an album by The Matches. The material clearly attributes Nick Hexum's assistance in production to the band 311.",
+    "hotpot-5a778cae55429949eeb29eeb": "Chris Gould was born in 1985, Robbie Gould was born in 1981. The question asks who is younger.",
 }
 
 
@@ -262,64 +262,64 @@ def report(result):
     analysis = result["supervision"]
     divergence = result["starting_pair_divergence"]
     examples = divergence["matched_actual_finish"]
-    heading = (" | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | "
-               "修正 / 丢失 | 净变化与 95% 区间（百分点） |")
+    heading = (" | Success | EM | F1 | HotpotQA EM | Average Steps | Average Tool Calls | Hallucination / loop / argument error | "
+               "Correction / Loss | Net Change and 95% Interval (Percentage Points) |")
     columns = "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|"
-    lines = [START, "", "### 先监督证据推理，再做单步 DPO", "",
-             f"此前偏好数据里有 {divergence['finish']['within_target_field']} 对常规终答动作首次在答案字段内分歧。"
-             f"复现基座真实错答的 {sum(examples.values())} 对中，有 {examples['before_target_field']} 对在答案字段前就已分歧。", "",
-             f"在冻结的 500 道训练题上构造 {analysis['count']} 条正例示范，"
-             f"覆盖 {analysis['counts']['base_greedy_errors_covered']} 道基座贪心答错的题。"
-             "教师用标注支持句和参考答案构造正例。学生的提示继续使用原题和 BM25 全文。"
-             "训练原始数据中有一条支持句索引超出对应文档，教师在该位置读取整篇支持文档。"
-             "正例示范用于一轮监督训练。随后复用已复核的 376 对同前缀偏好数据。"
-             "每个种子的监督权重同时作为 DPO 初始权重和固定参考政策。", "",
-             f"开发集预先选出 β={result['selected_beta']:g}。新确认题为 1,000 道互斥题。"
-             "两种子的 95% 区间下界均大于零时才确认增益。"
-             + ("相对基座的综合增益通过验证。" if result["combined_confirmed"] else "相对基座的综合增益未通过验证。")
-             + ("DPO 相对同种子监督模型的增益通过验证。" if result["dpo_increment_confirmed"]
-                else "DPO 相对同种子监督模型的增益未通过验证。"), "",
-             "| 新确认集" + heading, columns]
+    lines = [START, "", "### First Supervised Evidence Reasoning, Then Step-level DPO", "",
+             f"Previously, there were {divergence['finish']['within_target_field']} preference pairs where the conventional final answer action first diverged in the answer field. "
+             f"In the {sum(examples.values())} pairs of base model's real wrong answers, {examples['before_target_field']} pairs already diverge before the answer field.", "",
+             f"Construct {analysis['count']} positive examples on the frozen 500 training questions "
+             f"Cover {analysis['counts']['base_greedy_errors_covered']} questions where the base greedy model answers incorrectly. "
+             "The teacher uses annotated supporting sentences and reference answers to construct positive examples. The student's prompt continues to use the original question and BM25 full text. "
+             "In the training data, there is a supporting sentence index that exceeds the corresponding document, and the teacher reads the entire supporting document at that position. "
+             "Positive example used for one round of supervised training. Subsequently reuse the verified 376 for the same prefix preference data. "
+             "Each seed's supervision weight serves simultaneously as the DPO initial weight and fixed reference policy.", "",
+             f"The development set pre-selects β={result['selected_beta']:g}. New confirmed questions are 1,000 exclusive questions. "
+             "The gain is confirmed only when the lower bounds of the 95% intervals for both types are greater than zero."
+             + ("The comprehensive gain relative to the base is validated." if result["combined_confirmed"] else "The comprehensive gain relative to the base has not been validated.")
+             + ("DPO gain over the same seed supervised model is validated." if result["dpo_increment_confirmed"]
+                else "The gain of DPO relative to the same seed supervised model has not been validated."), "",
+             "| New Confirmation Set|" + heading, columns]
     fit = result["supervised_training_fit"]
     if fit:
         matches = [entry["correct"] for entry in fit["comparison"].values()]
-        line = f"在同一训练集重跑贪心解码，基座为 {fit['base']}/{fit['n']}，两份监督权重分别为 "
-        lines[-2:-2] = [line + f"{matches[0]}/{fit['n']} 和 {matches[1]}/{fit['n']}。", ""]
+        line = f"Running greedy decoding on the same training set with base model {fit['base']}/{fit['n']}, with two supervision weights respectively "
+        lines[-2:-2] = [line + f"{matches[0]}/{fit['n']} and {matches[1]}/{fit['n']}.", ""]
     pilot = result["intensity_pilot"]
     if pilot:
-        lines[-2:-2] = [f"单种子监督强度对照把错题权重提至 3 倍，训练两轮，学习率 3e-5。"
-                        f"训练集为 {pilot['train_correct']}/{pilot['train_n']}，开发集为 "
-                        f"{pilot['dev_correct']}/{pilot['dev_n']}。此对照只使用训练集和开发集。", ""]
+        lines[-2:-2] = [f"Single seed supervision intensity comparison, increasing the weight of wrong answers to 3 times, training for two rounds, learning rate 3e-5. "
+                        f"Training set is {pilot['train_correct']}/{pilot['train_n']}, development set is "
+                        f"{pilot['dev_correct']}/{pilot['dev_n']}. This comparison only uses the training set and development set.", ""]
     probe = result["residual_probe"]
     if probe:
         review = probe.get("review")
-        lines[-2:-2] = [f"基座与两个监督种子共有 {probe['persistent_errors']} 道未解决的训练错题。"
-                        f"从现有偏好集未覆盖的 {probe['n']} 道复采，{probe['positive']['count']} 道产生合格正例，"
-                        f"{probe['matched_negative']['count']} 道在同组四个候选中同时产生了正例和复现错答的负例。"
-                        + (f"逐题语义复核保留 {review['accepted']} 道。其余候选涉及同义答案、答案粒度或参考歧义。"
-                           if review else "这些候选尚待语义复核。"), ""]
+        lines[-2:-2] = [f"The base model and two supervised seeds share {probe['persistent_errors']} unresolved training errors. "
+                        f"From {probe['n']} re-sampling of the existing preference set, {probe['positive']['count']} examples are generated to produce valid positive examples, "
+                        f"{probe['matched_negative']['count']} The model generated both positive examples and negative examples that reproduced incorrect answers among the four candidates in the same group."
+                        + (f"Retain {review['accepted']} questions with semantic verification. The rest involve synonymous answers, answer granularity, or reference ambiguity."
+                           if review else "These candidates are yet to be semantically reviewed."), ""]
     table(lines, result["fresh"], "ci95")
-    lines.extend(["", "| 原 400 题探索性复测" + heading, columns])
+    lines.extend(["", "| Original 400 Exploratory Re-test" + heading, columns])
     table(lines, result["original_exploratory"], "gain_uncertainty_95")
-    lines.extend(["", "| 新确认集 DPO 相对同种子监督模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |",
+    lines.extend(["", "| New DPO Validation Set Relative to Same Seed Supervised Model | Correction / Loss | Net Change with 95% Interval (Percentage Points) |",
                   "|---|---:|---:|"])
     for name, row in result["fresh"].items():
         if "vs_sft" in row:
             pair = row["vs_sft"]
             lines.append(f"| {name} | {format_pair(pair['paired'], pair['ci95'], row['n'])} |")
     if result["cases"]:
-        lines.extend(["", "#### 两条逐题轨迹", "",
-                      "两题都用题面做第一跳检索，随后各模型基于同一批全文作答。", ""])
+        lines.extend(["", "#### Two Step-by-Step Trajectories", "",
+                      "Both questions use the question text as the first-stage retrieval, and then each model answers based on the same full text.", ""])
         for case in result["cases"]:
             lines.extend([f"**{case['question'].strip()}** · `{case['id']}`", "", case["evidence"], ""])
             for name, trace in case["traces"].items():
-                lines.append(f"- `{name}` 的轨迹记录了 `{trace['thought']}`，终答为 `{trace['answer']}`。")
+                lines.append(f"- `{name}` trajectory records `{trace['thought']}`, with the final answer being `{trace['answer']}`.")
             lines.append("")
-    lines.extend(["", "从分析包重算配对统计。", "", "```bash",
+    lines.extend(["", "Recalculate pair statistics from the analysis package.", "", "```bash",
                   "python3 -m scripts.compare_step_dpo_supervised --metadata-only", "```", "",
-                  "[示范规模和来源](../outputs/step_dpo/supervised_bridge/demonstration_stats.json) · "
-                  "[冻结协议](../outputs/step_dpo/supervised_bridge/protocol.json) · "
-                  "[逐题结果](../outputs/step_dpo/supervised_bridge/comparison.json)", "", END])
+                  "[Scale and Source of Demonstration](../outputs/step_dpo/supervised_bridge/demonstration_stats.json) · "
+                  "[Frozen Agreement](../outputs/step_dpo/supervised_bridge/protocol.json) · "
+                  "[Question Results](../outputs/step_dpo/supervised_bridge/comparison.json)", "", END])
     write_report_section(START, END, lines)
 
 

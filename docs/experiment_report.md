@@ -1,44 +1,44 @@
-# ReAct 工具调用智能体实验记录
+# ReAct tool-use experiments
 
-## 两次 Goal 的实验脉络
+## Experiment overview
 
-### 第一次 Goal · 实现并跑通 ReAct 和轨迹 DPO
+### First goal · ReAct and trajectory DPO
 
-1. 用 Qwen3-8B 实现五步预算的 ReAct 循环、严格 JSON 协议和错误重试。用 AST 白名单实现本地计算器，用 BM25 在 HotpotQA 给定的候选文档中检索。20 道冒烟题均生成了完整记录，其中 14 道链路成功，两种工具都成功执行过。
-2. 用 192 道训练题生成 768 条轨迹，每题采样四次，温度 0.7。对每步运行规则与冻结 Qwen 组成的 PRM。正例要求链路成功、全程无错误且平均 PRM 至少为 0.62，负例来自终答失败、工具或协议错误，或过程分符合筛选条件的较差轨迹。共得到 75 对轨迹偏好，覆盖 40 道题。
-3. 用 TRL 和 BF16 LoRA 训练 β=0.05、0.1、0.3，三组各训练两轮。在同一份 100 道测试题上用贪心解码比较。基座 ReAct 为 73/100，三组分别为 76/100、76/100、79/100。β=0.3 修正 6 题、丢失 0 题，平均轮次从 2.59 降到 2.38，参数错误从 21 次降到 0 次。四组算术同为 28/30，六题净增益都来自 HotpotQA。此结果来自一个种子和一份测试集。
-4. 端到端审计回放了 20 条冒烟轨迹、768 条训练轨迹和四组共 400 条评测轨迹。PRM 实际参与打分与筛选。GRPO 部分依据本项目案例做定性比较。[原 100 题对照](../outputs/stage4/comparison.md) · [PRM 轨迹](../outputs/stage2/prm_example.json) · [工程审计](../outputs/experiment_audit.json)
+1. Implement a five-step budget ReAct loop with Qwen3-8B, strict JSON protocol, and error retry. Use AST whitelist to implement a local calculator, and retrieve from the given candidate documents in HotpotQA using BM25. 20 smoke test questions generated complete records, among which 14 questions had successful chains, and both tools executed successfully.
+2. Use 192 training questions to generate 768 trajectories, sampling four times per question with temperature 0.7. For each step, run the rules along with the frozen Qwen to form a PRM. Positive examples require chain success, no errors throughout, and an average PRM of at least 0.62. Negative examples come from failed final answers, tool or protocol errors, or process steps that meet the filtering criteria for worse trajectories. A total of 75 trajectory preference pairs are obtained, covering 40 questions.
+3. Train β=0.05, 0.1, 0.3 with TRL and BF16 LoRA for two epochs each. Compare with greedy decoding on the same 100 question set. Base ReAct is 73/100, and the three groups are 76/100, 76/100, 79/100 respectively. β=0.3 corrects 6 questions and loses 0 questions, with average rounds dropping from 2.59 to 2.38, and parameter errors decreasing from 21 to 0. All four groups have the same arithmetic 28/30, and the net gain of six questions comes from HotpotQA. This result is from one seed and one test set.
+4. The end-to-end audit replayed 20 smoke-test trajectories, 768 training trajectories, and 400 evaluation trajectories across four configurations. The PRM scored and filtered trajectories. The GRPO discussion uses the project’s cases for a qualitative comparison. [Original 100-question comparison](../outputs/stage4/comparison.md) · [PRM trajectory](../outputs/stage2/prm_example.json) · [End-to-end audit](../outputs/experiment_audit.json)
 
-### 两次 Goal 之间 · 修正检索与终答流程
+### Retrieval and final-answer improvements
 
-同一 400 题上，Qwen3-8B 无工具直答为 60/400，未微调的普通 ReAct 答对 255 题，采用完整文档 BM25、证据范围补全和计算器原精度后答对 278 题，其中问答增加 21 题，算术增加 2 题。使用同一 β=0.3 轨迹 adapter 时，流程改动让 254/400 升到 278/400，配对增益为 +6.0 个百分点，95% 区间为 +2.5 至 +9.5。把流程固定为改进版以后，基座和轨迹 DPO 都是 278/400，轨迹 DPO 修正 3 道、丢失 3 道。[同题流程对照](../outputs/step_dpo/closed_book/comparison.json) · [轨迹模型流程审计](../outputs/grounded/audit.json)
+On the same 400 question, Qwen3-8B without tool answering directly is 60/400, the un-tuned general ReAct answers correctly 255 questions, and after using full document BM25, evidence scope completion, and calculator original precision, it answers correctly 278 questions, with 21 questions added in QA and 2 questions added in arithmetic. When using the same β=0.3 trajectory adapter, process changes raise 254/400 to 278/400, with a pairing gain of +6.0 percentage points, and 95% interval is +2.5 to +9.5. After fixing the process to the improved version, both base and trajectory DPO are 278/400, with trajectory DPO correcting 3 questions and losing 3 questions. [Same Question Process Comparison](../outputs/step_dpo/closed_book/comparison.json) · [Trajectory Model Process Audit](../outputs/grounded/audit.json)
 
-### 第二次 Goal · 单步偏好优化与准确率复验
+### Second goal · Step-level DPO and accuracy replication
 
-1. 冻结额外的 500 道 HotpotQA 多跳训练题。在相同消息前缀下对第二跳查询或终答动作按温度 0.8 采样四条。查询分支实际执行 BM25 并生成终答，终答分支直接按参考答案评分。动作层面的 DPO 只给这一步计算概率，后续轨迹用于确定标签。
-2. 初版按字段多样性采样得到 400 对，覆盖 291 道题。后续复查发现一些 EM 错答实际是同一实体的别名、范围差异或歧义。最终发布版改用 500 道互斥难题的完整动作采样。核查 183 个候选错答字符串，人工接受 63 个，排除 95 个可兼容或证据不足的候选，并按题排除其余 25 个。正式发布 309 对，覆盖 44 道题，含终答 203 对、第二跳 106 对。431 个选中分支全部回放，协议错误占 0%。
-3. 正式比较 β=0.1 和 0.3，各跑种子 42、43。共享 Qwen3-8B、LoRA r=16、alpha=32、BF16、学习率 1e-5、两轮训练，加入系数 0.1 的正例 NLL，按开发集选择配置。做过的额外对照包括证据排序、先做监督训练、只优化第一次分歧、提高实际错分支的正例概率和约束已答对的终答。提高覆盖率的证据排序和这几种训练对照都没有通过各自的独立确认。
-4. 完整动作发布版在原 400 题上，基座与轨迹 DPO 均为 278/400，选出的 β=0.1 两种子为 278/400 和 280/400。它们在第一批独立 1,000 题上得 728/1000 和 726/1000，基座为 722/1000，配对 95% 区间分别为 0.00 至 +1.20 和 −0.10 至 +1.00 个百分点。混合采样版一度在原 400 题达到 286/400 和 284/400，但在另一批独立 1,000 题为 735/1000 和 735/1000，基座为 732/1000，两个区间均为 −0.70 至 +1.30 个百分点。
-5. 原 400 题中，基座答对了 120 道算术中的全部 120 道，以及 280 道问答中的 158 道。122 道答错的问答在首次检索时都拿到了标注的支持文档。训练集的 182 道贪心错题中，完整动作采样只能在 50 道产生合格正例，发布集最后覆盖其中 15 道。当前证据指向证据串联、答案范围和真实纠错样本覆盖。88% 对应 352/400，若算术维持 120/120，问答需要从 158/280 增到 232/280。[正式偏好集](../outputs/step_dpo/preferences.jsonl) · [完整动作对照](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [混合采样对照](../outputs/step_dpo/semantic_preferences/dpo/comparison.json)
-6. 使用同一批 309 对训练定向分歧和字段评分模型。两方法各自的开发集最优 β 都为 0.3。四个选中模型均为 279/400；在共享的新 1,000 题上，两种方法各得 727 和 729 题，对照基座为 729 题。随后给回放证实可纠错的 token 增加排名损失，原 400 题两个种子分别为 280/400 和 277/400。第二次 Goal 的实现、数据与主评测已验收，可复现的准确率增益这一目标仍未达到。[同题配对复盘](#追加实验的同题配对复盘) · [排名损失复测](#在训练回放确认的分歧处增加排名损失)
-7. 针对未覆盖的 167 道训练错题补采，人工确认 4 道新题并做同种子对照。扩到 313 对后，两种子在原 400 题上为 278 和 281 题，四道新增题在自由生成时仍全部答错。强制提供正例思考后，三道题可以答对；只干预首次分歧 token 时，四道都仍答错。随后做训练正例的证据核查，得到 309 对、46 道题的后续候选集。该候选集尚无训练或评测结果。[覆盖率及动作诊断](#在原偏好集未覆盖的基座错题上补采) · [正例复核版本清单](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manifest.json)
+1. Freeze additional 500 HotpotQA multi-hop training questions. Sample four second-hop queries or final answer actions under the same message prefix with temperature 0.8. The query branch actually executes BM25 and generates the final answer, while the final answer branch directly scores against the reference answer. DPO at the action level only calculates probability for this step, and subsequent trajectories are used to determine the labels.
+2. The initial version sampled 400 pairs by field diversity, covering 291 questions. Subsequent review found some EM wrong answers were actually aliases of the same entity, range differences, or ambiguities. The final release version used full action sampling on 500 mutually exclusive difficult questions. Checked 183 candidate wrong answer strings, manually accepted 63, excluded 95 compatible or insufficient evidence candidates, and discarded the remaining 25 by question. Officially released 309 pairs, covering 44 questions, including final answers 203 pairs and second hops 106 pairs. All 431 selected branches were replayed, with protocol errors accounting for 0%.
+3. Formally compare β=0.1 and 0.3, each with seeds 42, 43. Share Qwen3-8B, LoRA r=16, alpha=32, BF16, learning rate 1e-5, two training epochs, add coefficient 0.1 of positive NLL, select configuration based on development set. Additional controls performed include evidence sorting, first doing supervised training, only optimizing the first divergence, increasing the positive probability of actual wrong branches and constraining the final answer of already correctly answered questions. Evidence sorting to increase coverage and these several training controls did not pass their respective independent validations.
+4. The complete action release version on the original 400 question, with both base and trajectory DPO being 278/400, the two selected β=0.1 seeds scored 278/400 and 280/400. They achieved 728/1000 and 726/1000 on the first batch of independent 1,000 questions, with the base being 722/1000, and the paired 95% intervals being 0.00 to +1.20 and −0.10 to +1.00 percentage points respectively. The mixed sampling version once reached 286/400 and 284/400 on the original 400 question, but on another batch of independent 1,000 questions it was 735/1000 and 735/1000, with the base being 732/1000, and both intervals being −0.70 to +1.30 percentage points.
+5. In the original 400 question, the base model answered all 120 arithmetic questions correctly out of 120, and 158 out of 280 QA questions. All 122 QA questions that were answered incorrectly initially retrieved the annotated supporting documents during the first retrieval. Among the 182 greedy wrong answers in the training set, complete action sampling could only generate qualified positive examples for 50 questions, and the released set finally covered 15 of them. Current evidence points to evidence chaining, answer range, and real correction sample coverage. 88% corresponds to 352/400, if arithmetic maintains 120/120, QA needs to increase from 158/280 to 232/280. [Formal Preference Set](../outputs/step_dpo/preferences.jsonl) · [Complete Action Alignment](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [Mixed Sampling Alignment](../outputs/step_dpo/semantic_preferences/dpo/comparison.json)
+6. The targeted-divergence and field-scoring models used the same 309 preference pairs. Both methods selected β=0.3 on development. All four selected models scored 279/400. On the shared new 1,000-question set, both methods scored 727 and 729 across seeds, with the base at 729. Adding a ranking loss on tokens that corrected errors in replay produced 280/400 and 277/400 on the original 400 questions. The implementation, data, and main evaluation for the second goal passed their checks. Reproducible accuracy gains remain unestablished. [Paired follow-up review](#paired-review-of-follow-up-experiments) · [Ranking-loss retest](#ranking-loss-at-replay-verified-divergences)
+7. Additional sampling on 167 uncovered training errors yielded 4 manually confirmed new questions for same-seed comparisons. With 313 pairs, the two seeds scored 278 and 281 on the original 400 questions. Both still answered all four new questions incorrectly under free generation. Forcing the chosen reasoning made three answers correct, while intervening at the first divergent token alone left all four incorrect. Reviewing the positive examples against the evidence produced a follow-up candidate set of 309 pairs over 46 questions. The set has no training or evaluation results yet. [Coverage and action diagnosis](#additional-sampling-on-uncovered-base-errors) · [Positive-example review manifest](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manifest.json)
 
-## Step-level DPO 方法与复现
+## Step-level DPO Method and Reproduction
 
-原始 ReAct 的 100 题对比从 73/100 提升到 79/100。后来采用完整文档 BM25、基于观察的答案跨度补全，以及计算器结果原精度保留。在这个改进流程和同一 400 题上，纯基座和旧轨迹 DPO 均为 278/400。旧 adapter 相对纯基座修正 3 题、丢失 3 题，配对 95% 区间为 −1.25 至 +1.25 个百分点。本轮固定评分和原 400 题，检查对检索查询或终答的单步偏好训练能否带来增益。[原始 100 题](../outputs/stage4/comparison.md) · [改进流程复测](../outputs/grounded/audit.json) · [确认集纯基座](../outputs/step_dpo/eval/direct-base-confirmation.jsonl)
+The original ReAct's 100 question contrast improved from 73/100 to 79/100. Later, full document BM25, answer span completion based on observation, and calculator results with original precision retention were adopted. In this improved process and the same 400 question, pure base and old trajectory DPO are both 278/400. The old adapter relatively corrected 3 questions compared to the pure base, lost 3 questions, with paired 95% interval ranging from −1.25 to +1.25 percentage points. This round fixed scoring and original 400 question, checking whether single-step preference training on retrieval queries or final answers can bring gains. [Original 100 Question](../outputs/stage4/comparison.md) · [Improved Process Re-evaluation](../outputs/grounded/audit.json) · [Confirmation Set Pure Base](../outputs/step_dpo/eval/direct-base-confirmation.jsonl)
 
-训练集从 HotpotQA distractor 的训练分区抽出 500 道需要两个以上支持文档的题。冻结时按题目 ID 和规范化题文排除已有训练、冒烟、开发、测试和确认样本。初始轨迹和分支都用完整文档 BM25。训练标签与支持文档标注只用于筛选和计分，不进入模型提示。既有的 400 题已用于此前项目的流程评测，本轮仅在训练和开发配置冻结后对新权重重评。[数据清单](../outputs/step_dpo/data/manifest.json)
+The training set is drawn from the HotpotQA distractor training partition, consisting of 500 questions requiring at least two supporting documents. During freezing, existing training, smoke, development, test, and confirmation samples are excluded by question ID and normalized question text. Initial trajectories and branches use full document BM25. Training labels and support document annotations are only used for filtering and scoring, not included in the model prompt. The existing 400 questions have been used in previous project process evaluations, and in this round, they are only re-evaluated with new weights after training and development configurations are frozen. [Data List](../outputs/step_dpo/data/manifest.json)
 
-- **分支采样**。常规温度 0.8、K=4 的试采覆盖 84 道训练题，只产生 11 对，很多候选只改写了思考。正式采样先从该题的贪心草稿识别 JSON 字段边界，再在同一消息前缀下改变字段内的 token 路径。一条分支在字段内继续温度 0.8 采样，其余三条以字段位置上的条件 logits 按温度 0.8 无放回抽取替代 token，再用同温度生成其余内容。候选 token 的备选池不使用参考答案。这四条是有多样性约束的模型候选，用于构建训练对。
-- **第二跳检索**。第一跳 BM25 观察与原问题组成共同前缀，分支发生在候选查询的 `query` 字段。每个查询实际执行 BM25 并重新排列完整文档，随后贪心生成终答。同一道题中完全相同的文档排序复用贪心续答。入选正负查询必须不同，且实际返回的文档顺序不同。
-- **终答提取**。第一跳观察同时含支持文档和参考答案文本时，在共同文档前缀的 `answer` 字段进行分支。是非题要求支持文档齐全。优先保留仍有部分词匹配的错误答案以覆盖完整姓名、实体和日期粒度错误。
-- **偏好标签**。筛选要求正例在规则补全前后均为 EM=F1=1，工具成功且无协议错误。负例必须有完整终答，补全前后均为 EM=0 且 F1<1，也不含协议错误。额外剔除明确的日期、单位、缩写等价写法，以及没有文档依据的单字母拼写变动。抽取训练对时优先覆盖独立题，优先选择能复现贪心错误答案或贪心查询的负例。人工同义复核仍有价值。本轮的格式样本混合比例为 0。
-- **单步损失**。同一个前缀在两侧共享。训练仅对所选的一个 assistant JSON 动作及其结束 token 计算概率，后续观察和续答只决定标签。冻结参考模型使用同一 Qwen3-8B 基座，四组共用逐对参考概率缓存。TRL sigmoid DPO 增加系数 0.1 的正例 token 平均负对数似然。完整文档不截断，LoRA rank 16、alpha 32、BF16、学习率 1e-5、两轮训练。β 取 0.1 和 0.3，均运行种子 42 和 43，每个 optimizer step 的有效批量为 8。
-- **评测对照**。原流程在一次检索后直接作答。另一路在同一批完整文档上让模型实际决定第二跳检索，评估学到的查询策略。HotpotQA distractor 提供每题 10 篇候选文档，这一路的查询通常改变排序，所有全文依然交给终答模型。每路内基座、旧轨迹 DPO 和四组新权重使用相同工作流、temperature=0、Top-10 完整文档和同一 400 题。原流程的 100 道开发题仅用于选择 β，按两种子平均链路成功率、F1、较小 β 的顺序判断。两路的增益均使用各自的纯基座作逐题配对。
+- **Branch Sampling**. Regular temperature 0.8, K=4 sampling covers 84 training questions, generating only 11 pairs, with many candidates only rewriting thoughts. Formal sampling first identifies JSON field boundaries from the greedy draft of this question, then changes token paths within the same message prefix. One branch continues temperature 0.8 sampling within the field, while the other three conditionally draw replacement tokens based on logits at field positions with temperature 0.8 without replacement, then generate the rest of the content with the same temperature. The candidate token pool does not use reference answers. These four are model candidates with diversity constraints, used to build training pairs.
+- **Second-stage Retrieval**. The first-hop BM25 result and the original question form the common prefix. Sampling branches in the `query` field. Each query actually executes BM25 and rearranges the full document, followed by greedy generation of the final answer. The same document sorting is reused for greedy continuation within the same question. Selected positive and negative queries must be different, and the actual returned document order must be different.
+- **Final Answer Extraction**. In the first hop, when observing both supporting document and reference answer text, branch at the `answer` field in the common document prefix. For yes/no questions, the supporting document must be complete. Prioritize retaining error answers with partial word matches to cover incomplete name, entity, and date granularity errors.
+- **Preference Labels**. Filtering criteria require positive examples to have EM=F1=1 both before and after rule completion, with tool success and no protocol errors. Negative examples must have complete final answers, with EM=0 before and after completion and F1<1, also without protocol errors. Additional exclusions include explicit date, unit, abbreviation equivalences, and single-letter spelling changes without documentation support. When extracting training pairs, priority is given to independent questions, and negative examples that can reproduce greedy wrong answers or greedy queries are preferred. Manual synonym verification still holds value. The format sample mixing ratio for this round is 0.
+- **Step-wise Loss**. The same prefix is shared on both sides. Training computes the probability only for the selected assistant JSON action and its end token, while subsequent observations and responses only determine the label. The frozen reference model uses the same Qwen3-8B base, with four groups sharing pairwise reference probability cache. TRL sigmoid DPO adds the mean chosen-token negative log likelihood with a weight of 0.1. Full document without truncation, LoRA rank 16, alpha 32, BF16, learning rate 1e-5, two training epochs. β takes 0.1 and 0.3, both running seeds 42 and 43, with an effective batch size of 8 per optimizer step.
+- **Evaluation Comparison**. The original process directly answers after a single retrieval. The other route allows the model to actually decide the second-hop query on the same batch of complete documents, evaluating the learned query strategy. HotpotQA distractor provides 10 candidate documents per question, with queries in this route typically changing the ranking, and all full texts still handed to the final answer model. Within each route, the base, old trajectory DPO, and four new weight groups use the same workflow, temperature=0, Top-10 complete documents, and the same 400 questions. The 100 development questions of the original process are only used for selecting β, ranking by the mean chain success rate across both seeds, then F1, then smaller β. The gains of both routes are evaluated using their respective pure base models for pairwise comparison per question.
 
-优化损失为 $-\log\sigma(\beta[\Delta_+-\Delta_-])+0.1\,\mathrm{NLL}_{+}$，其中 $\Delta_\pm=\log\pi_\theta(a_\pm\mid p)-\log\pi_{\mathrm{ref}}(a_\pm\mid p)$。$p$ 是完全共享的消息前缀，$a_\pm$ 各是一个 JSON 动作。DPO 使用已经采好的离线偏好，训练时不会再调用检索器。
+Optimized loss is $-\log\sigma(\beta[\Delta_+-\Delta_-])+0.1\,\mathrm{NLL}_{+}$, where $\Delta_\pm=\log\pi_\theta(a_\pm\mid p)-\log\pi_{\mathrm{ref}}(a_\pm\mid p)$. $p$ is the fully shared message prefix, and $a_\pm$ are each a JSON action. DPO uses pre-sampled offline preferences and will not call the retriever during training.
 
-从项目根目录运行。其中 1、2、3、6 为本次实验使用的 CUDA 设备编号。单卡复现时依次运行四个采样分片，再将最后一条命令的设备参数设为 `--gpus 0`。
+Run from the project root directory. Among them, 1, 2, 3, and 6 are the CUDA device IDs used in this experiment. When reproducing with a single GPU, run the four sampling shards sequentially, and set the device parameter of the last command to `--gpus 0`.
 
 ```bash
 source outputs/setup/cuda_runtime.env
@@ -57,184 +57,184 @@ done
 .venv/bin/python -m scripts.run_step_dpo --gpus 1 2 3 6
 ```
 
-偏好文件逐行保存同一消息前缀、正负单步动作的原始 token ID 以及两个分支的终答标签。采样台账保留全部四个候选和实际查询后的文档顺序。收到分析附件后，可在解压根目录用 Python 3 从原轨迹重算分数、配对变化和区间。
+Preference files save each line with the same message prefix, original token IDs of positive and negative single-step actions, and the final answer labels of the two branches. Sampling logs retain all four candidates and the document order after actual query. After receiving the analysis attachment, scores, paired changes, and intervals can be recalculated from the original trajectory using Python 3 in the root directory.
 
 ```bash
 python3 -m scripts.compare_step_dpo --metadata-only
 ```
 
-### 训练样例
+### Training Examples
 
-| 决策 | 同前缀内的任务 | 正例 | 负例 |
+| Decision | Tasks within the same prefix | Positive example | Negative example |
 |---|---|---|---|
-| 终答提取 | Maine State Route 206 位于哪个县 | 输出 **Knox County** | 输出 **Washington County**，把观察里的 Washington 镇当成了县 |
-| 第二跳检索 | 为《Modern Inventions》里机器人理发师配音的演员，中间名是什么 | 查询 `Cliff Edwards middle name`，把他的传记排到第 1，终答 **Avon** | 查询 `voice of robot barber in Modern Inventions middle name`，Cliff Edwards 的传记排到第 5。模型错取了第 3 篇中 Milhouse Van Houten 的中间名 **Mussolini** |
+| Final Answer Extraction | Maine State Route 206 is located in which county | **Knox County** | Output **Washington County**, mistaking the town of Washington in the observation for a county |
+| Second-hop retrieval | The middle name of the actor who provided the voice for the robot hairdresser in "Modern Inventions" | Query `Cliff Edwards middle name`, rank his biography 1st, final answer **Avon** | Query `voice of robot barber in Modern Inventions middle name`, Cliff Edwards's biography ranks 5th. The model incorrectly selected the middle name **Mussolini** of Milhouse Van Houten from the 3rd document. |
 
-两条样例的训练 ID 分别为 `hotpot-5a834d4355429954d2e2ec88:finish:3:0` 与 `hotpot-5abd487a5542996e802b4765:second_hop:1:3`。原始前缀、动作及分支标签见偏好文件。第二跳的支持文档仍然保留在完整观察中。[初版偏好文件](../outputs/step_dpo/initial_preferences.jsonl) · [分支台账](../outputs/step_dpo/branches.jsonl)
+The training IDs of the two examples are `hotpot-5a834d4355429954d2e2ec88:finish:3:0` and `hotpot-5abd487a5542996e802b4765:second_hop:1:3`, respectively. The original prefix, action, and branch labels are seen in the preference file. The supporting document from the second hop is still retained in the full observation. [Initial Preference File](../outputs/step_dpo/initial_preferences.jsonl) · [Branch Ledger](../outputs/step_dpo/branches.jsonl)
 
 <!-- step-dpo-results-start -->
 
-## Step-level DPO 实验结果
+## Step-level DPO results
 
-原改进流程下，开发集选定配置的两个种子未同时取得正的盲测增益。现有证据仍不足以确认稳定增益。
+Under the current improved process, the two selected seeds on the development set did not simultaneously achieve positive blind test gains. Existing evidence is still insufficient to confirm stable gains.
 
-额外训练集含 500 道 HotpotQA 题。筛得 400 对样本，覆盖 291 道独立题。
-终答提取占 356 对（89.0%），第二跳检索占 44 对（11.0%）。协议类混合样本为 0，全部入选负例均为终答判错。
-入选样本中有 48 道独立题的初始贪心终答判错。266 对终答负例与参考答案存在词重叠，13 对第二跳的正例把支持文档排得更靠前。
-开发集预先选择 β=0.3，两个种子都进入下面的盲测。
-链路成功同时要求 EM 正确和至少一次工具调用成功。错误表分母为每组 400 题，同一题可有多个错误。配对 Bootstrap 按测试批次及题型分层，不拆开同一道题的两个模型结果，重采样 10,000 次。区间和净增益单位为百分点。
+The additional training set contains 500 HotpotQA questions. Screened 400 sample pairs, covering 291 independent questions.
+Final answer extraction accounts for 356 pairs (89.0%), and the second-hop retrieval accounts for 44 pairs (11.0%). Protocol-mixed samples are 0, and all selected negative examples are final answer errors.
+Among the selected samples, 48 independent questions had initial greedy final answers judged incorrect. 266 pairs of final answer negatives had word overlap with the reference answer, and 13 pairs of second-hop positives ranked the supporting documents more prominently.
+The development set pre-selects β=0.3, and both seeds enter the following blind test.
+Chain success requires both EM correctness and at least one successful tool call. The denominator of the error table is 400 questions per group, and the same question can have multiple errors. Paired Bootstrap is stratified by test batch and question type, without splitting the results of the same question between two models, and resamples 10,000 times. The interval and net gain are in percentage points.
 
-| 开发集配置 | 成功 | F1 |
+| Development Set Configuration | Success | F1 |
 |---|---:|---:|
-| Qwen3-8B 基座 | 75/100 | 86.34% |
+| Qwen3-8B Base Model | 75/100 | 86.34% |
 | Trajectory DPO β=0.3 | 75/100 | 86.34% |
-| Step-DPO β=0.1，种子 42 | 76/100 | 87.27% |
-| Step-DPO β=0.1，种子 43 | 77/100 | 88.27% |
-| Step-DPO β=0.3，种子 42 | 77/100 | 87.33% |
-| Step-DPO β=0.3，种子 43 | 77/100 | 87.28% |
+| Step-DPO β=0.1, seed 42 | 76/100 | 87.27% |
+| Step-DPO β=0.1, seed 43 | 77/100 | 88.27% |
+| Step-DPO β=0.3, seed 42 | 77/100 | 87.33% |
+| Step-DPO β=0.3, seed 43 | 77/100 | 87.28% |
 
-最后 20 个优化步中，四组训练的正例动作平均对数概率相对参考模型变化 -0.44 至 -0.06，负例变化 -5.41 至 -3.71。偏好间隔的扩大主要来自负例概率降低。这些数字来自训练批次。
+In the last 20 optimization steps, the average log probabilities of the positive action examples from the four trained groups changed from -0.44 to -0.06 relative to the reference model, while the negative examples changed from -5.41 to -3.71. The expansion of the preference gap is mainly due to the decreased probability of negative examples. These numbers come from the training batches.
 
-### 原改进流程，第一跳检索后直接作答
+### Grounded workflow with direct answers after first-hop retrieval
 
-| 模型 | Holdout | Confirmation | 共计成功 | EM | F1 | HotpotQA EM | 算术 EM | 平均步数 | 平均工具数 | 新增 / 丢失 | 净增益与 95% 区间 |
+| Model | Holdout | Confirmation | Total success | EM | F1 | HotpotQA EM | Arithmetic EM | Average Steps | Average number of tools used | Added / Lost | Net gain and 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-8B 基座 | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.60% | 56.43% | 100.00% | 2.00 | 1.00 | — | — |
+| Qwen3-8B Base Model | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.60% | 56.43% | 100.00% | 2.00 | 1.00 | — | — |
 | Trajectory DPO β=0.3 | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.68% | 56.43% | 100.00% | 2.00 | 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] pp |
-| Step-DPO β=0.1，种子 42 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 80.74% | 56.07% | 100.00% | 2.00 | 1.00 | 6 / 7 | -0.25 [-2.00, +1.50] pp |
-| Step-DPO β=0.1，种子 43 | 140/200 | 139/200 | 279/400 (69.75%) | 69.75% | 80.98% | 56.79% | 100.00% | 2.00 | 1.00 | 7 / 6 | +0.25 [-1.50, +2.00] pp |
-| Step-DPO β=0.3，种子 42 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 80.59% | 56.07% | 100.00% | 2.00 | 1.00 | 5 / 6 | -0.25 [-1.75, +1.50] pp |
-| Step-DPO β=0.3，种子 43 | 139/200 | 139/200 | 278/400 (69.50%) | 69.50% | 80.84% | 56.43% | 100.00% | 2.00 | 1.00 | 5 / 5 | +0.00 [-1.50, +1.50] pp |
+| Step-DPO β=0.1, seed 42 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 80.74% | 56.07% | 100.00% | 2.00 | 1.00 | 6 / 7 | -0.25 [-2.00, +1.50] pp |
+| Step-DPO β=0.1, seed 43 | 140/200 | 139/200 | 279/400 (69.75%) | 69.75% | 80.98% | 56.79% | 100.00% | 2.00 | 1.00 | 7 / 6 | +0.25 [-1.50, +2.00] pp |
+| Step-DPO β=0.3, seed 42 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 80.59% | 56.07% | 100.00% | 2.00 | 1.00 | 5 / 6 | -0.25 [-1.75, +1.50] pp |
+| Step-DPO β=0.3, seed 43 | 139/200 | 139/200 | 278/400 (69.50%) | 69.50% | 80.84% | 56.43% | 100.00% | 2.00 | 1.00 | 5 / 5 | +0.00 [-1.50, +1.50] pp |
 
-| 模型 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Model | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-8B 基座 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Qwen3-8B Base Model | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Trajectory DPO β=0.3 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.1，种子 42 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.1，种子 43 | 30.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.3，种子 42 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.3，种子 43 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.1, seed 42 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.1, seed 43 | 30.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.3, seed 42 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.3, seed 43 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-### 完整文档流程，增加模型决策的第二跳检索
+### Full-document workflow with model-directed second-hop retrieval
 
-| 模型 | Holdout | Confirmation | 共计成功 | EM | F1 | HotpotQA EM | 算术 EM | 平均步数 | 平均工具数 | 新增 / 丢失 | 净增益与 95% 区间 |
+| Model | Holdout | Confirmation | Total success | EM | F1 | HotpotQA EM | Arithmetic EM | Average Steps | Average number of tools used | Added / Lost | Net gain and 95% interval |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-8B 基座 | 141/200 | 139/200 | 280/400 (70.00%) | 70.00% | 81.25% | 57.14% | 100.00% | 2.70 | 1.70 | — | — |
+| Qwen3-8B Base Model | 141/200 | 139/200 | 280/400 (70.00%) | 70.00% | 81.25% | 57.14% | 100.00% | 2.70 | 1.70 | — | — |
 | Trajectory DPO β=0.3 | 142/200 | 139/200 | 281/400 (70.25%) | 70.25% | 81.43% | 57.50% | 100.00% | 2.70 | 1.70 | 7 / 6 | +0.25 [-1.50, +2.00] pp |
-| Step-DPO β=0.1，种子 42 | 139/200 | 137/200 | 276/400 (69.00%) | 69.00% | 80.77% | 55.71% | 100.00% | 2.70 | 1.70 | 7 / 11 | -1.00 [-3.00, +1.00] pp |
-| Step-DPO β=0.1，种子 43 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 81.50% | 56.07% | 100.00% | 2.70 | 1.70 | 8 / 11 | -0.75 [-3.00, +1.25] pp |
-| Step-DPO β=0.3，种子 42 | 143/200 | 137/200 | 280/400 (70.00%) | 70.00% | 81.26% | 57.14% | 100.00% | 2.70 | 1.70 | 9 / 9 | +0.00 [-2.00, +2.00] pp |
-| Step-DPO β=0.3，种子 43 | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 81.45% | 56.43% | 100.00% | 2.70 | 1.70 | 6 / 8 | -0.50 [-2.25, +1.25] pp |
+| Step-DPO β=0.1, seed 42 | 139/200 | 137/200 | 276/400 (69.00%) | 69.00% | 80.77% | 55.71% | 100.00% | 2.70 | 1.70 | 7 / 11 | -1.00 [-3.00, +1.00] pp |
+| Step-DPO β=0.1, seed 43 | 139/200 | 138/200 | 277/400 (69.25%) | 69.25% | 81.50% | 56.07% | 100.00% | 2.70 | 1.70 | 8 / 11 | -0.75 [-3.00, +1.25] pp |
+| Step-DPO β=0.3, seed 42 | 143/200 | 137/200 | 280/400 (70.00%) | 70.00% | 81.26% | 57.14% | 100.00% | 2.70 | 1.70 | 9 / 9 | +0.00 [-2.00, +2.00] pp |
+| Step-DPO β=0.3, seed 43 | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 81.45% | 56.43% | 100.00% | 2.70 | 1.70 | 6 / 8 | -0.50 [-2.25, +1.25] pp |
 
-| 模型 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Model | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| Qwen3-8B 基座 | 30.00% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Qwen3-8B Base Model | 30.00% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | Trajectory DPO β=0.3 | 29.75% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.1，种子 42 | 31.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.1，种子 43 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.3，种子 42 | 30.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
-| Step-DPO β=0.3，种子 43 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.1, seed 42 | 31.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.1, seed 43 | 30.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.3, seed 42 | 30.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
+| Step-DPO β=0.3, seed 43 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-### 原基座答错与 Step-DPO 答对的案例
+### Case where the base model answers incorrectly and Step-DPO answers correctly
 
-两例根据可核对的支持文档选取，分别涉及答案粒度与跨文档证据漏读。
+Two examples were selected based on verifiable supporting documents, each involving answer granularity and cross-document evidence omission.
 
 #### hotpot-5ae0af5555429945ae95941e（confirmation，direct）
 
 EMU Australia is best known for their unisex style boots that are typically made of what?
 
-参考答案为 **Sheepskin**。
+The reference answer is **Sheepskin**.
 
-- **base**　终答「sheepskin and Merino Wool」，EM 0。检索「EMU Australia is best known for their unisex style boots that are typically made of what?」，排名前四为 EMU Australia、Ugg boots、Rod Hull、Tricorne → 「{"thought":"The text states EMU Australia is best known for sheepskin and Merino Wool products, with signature products being sheepskin boots. Ugg boots are described as a unisex style of sheepskin boot. The answer combines both entities.","action":"finish","answer":"sheepskin and Merino Wool"}」。
-- **trajectory**　终答「sheepskin and Merino Wool」，EM 0。检索「EMU Australia is best known for their unisex style boots that are typically made of what?」，排名前四为 EMU Australia、Ugg boots、Rod Hull、Tricorne → 「{"thought":"The text states that EMU Australia is best known for their sheepskin and Merino Wool products, specifically sheepskin boots.","action":"finish","answer":"sheepskin and Merino Wool"}」。
-- **seed42**　终答「sheepskin」，EM 1。检索「EMU Australia is best known for their unisex style boots that are typically made of what?」，排名前四为 EMU Australia、Ugg boots、Rod Hull、Tricorne → 「{"thought":"The text states EMU Australia is best known for sheepskin and Merino Wool products, with signature products being sheepskin boots. Ugg boots are described as a unisex style of sheepskin boot.","action":"finish","answer":"sheepskin"}」。
-- **seed43**　终答「sheepskin」，EM 1。检索「EMU Australia is best known for their unisex style boots that are typically made of what?」，排名前四为 EMU Australia、Ugg boots、Rod Hull、Tricorne → 「{"thought":"The text states EMU Australia is best known for their sheepskin and Merino Wool products, specifically sheepskin boots.","action":"finish","answer":"sheepskin"}」。
+- **base** Final answer 「sheepskin and Merino Wool」, EM 0. Retrieval 「EMU Australia is best known for their unisex style boots that are typically made of what?」, top four are EMU Australia, Ugg boots, Rod Hull, Tricorne → 「{"thought":"The text states EMU Australia is best known for sheepskin and Merino Wool products, with signature products being sheepskin boots. Ugg boots are described as a unisex style of sheepskin boot. The answer combines both entities.","action":"finish","answer":"sheepskin and Merino Wool"}」.
+- **trajectory** Final answer "sheepskin and Merino Wool", EM 0. Retrieve "EMU Australia is best known for their unisex style boots that are typically made of what?", top four are EMU Australia, Ugg boots, Rod Hull, Tricorne → "{"thought":"The text states that EMU Australia is best known for their sheepskin and Merino Wool products, specifically sheepskin boots.","action":"finish","answer":"sheepskin and Merino Wool"}".
+- **seed42** Final answer "sheepskin", EM 1. Retrieve "EMU Australia is best known for their unisex style boots that are typically made of what?" Top four are EMU Australia, Ugg boots, Rod Hull, Tricorne → "{"thought":"The text states EMU Australia is best known for sheepskin and Merino Wool products, with signature products being sheepskin boots. Ugg boots are described as a unisex style of sheepskin boot.","action":"finish","answer":"sheepskin"}".
+- **seed43** Final answer "sheepskin", EM 1. Retrieval "EMU Australia is best known for their unisex style boots that are typically made of what?" Top four are EMU Australia, Ugg boots, Rod Hull, Tricorne → "{"thought":"The text states EMU Australia is best known for their sheepskin and Merino Wool products, specifically sheepskin boots.","action":"finish","answer":"sheepskin"}".
 
 #### hotpot-5ae394e05542990afbd1e18d（holdout，direct）
 
 "The Fixer" is a song from an album produced by who ?
 
-参考答案为 **Brendan O'Brien**。
+The reference answer is **Brendan O'Brien**.
 
-- **base**　终答「The text does not mention the producer of Backspacer.」，EM 0。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
-- **trajectory**　终答「The text does not mention the producer of Backspacer.」，EM 0。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
-- **seed42**　终答「Brendan O'Brien」，EM 1。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the album Backspacer, which is mentioned in the excerpt about the band Pearl Jam.","action":"finish","answer":"Brendan O'Brien"}」。
-- **seed43**　终答「not mentioned」，EM 0。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"not mentioned"}」。
+- **base** The final answer is "The text does not mention the producer of Backspacer." with EM 0. Retrieval "The Fixer" is a song from an album produced by who ?" top four are The Fixer (song), Como Tu Mujer, Bigger Hands, Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」.
+- **trajectory**　Final answer「The text does not mention the producer of Backspacer.」，EM 0。Retrieve「"The Fixer" is a song from an album produced by who ?」，top four are The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
+- **seed42** Final answer "Brendan O'Brien", EM 1. Retrieve "The Fixer" is a song from an album produced by who ?", top four are The Fixer (song), Como Tu Mujer, Bigger Hands, Owari no Hoshi no Love Song → "{"thought":"The Fixer is from the album Backspacer, which is mentioned in the excerpt about the band Pearl Jam.","action":"finish","answer":"Brendan O'Brien"}".
+- **seed43** Final answer "not mentioned", EM 0. Retrieval "The Fixer" is a song from an album produced by who ?", top four are The Fixer (song), Como Tu Mujer, Bigger Hands, Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"not mentioned"}」.
 
-[初版偏好样本](../outputs/step_dpo/initial_preferences.jsonl) · [采样统计](../outputs/step_dpo/preference_stats.json) · [完整逐题统计及置信区间](../outputs/step_dpo/comparison.json) · [案例完整轨迹](../outputs/step_dpo/improved_cases.json) · [偏好数据审计](../outputs/step_dpo/preference_audit.json) · [开发集选择和权重哈希](../outputs/step_dpo/selection.json)
+[Initial Preference Samples](../outputs/step_dpo/initial_preferences.jsonl) · [Sampling Statistics](../outputs/step_dpo/preference_stats.json) · [Complete Question-by-Question Statistics and Confidence Intervals](../outputs/step_dpo/comparison.json) · [Complete Trajectory Cases](../outputs/step_dpo/improved_cases.json) · [Preference Data Audit](../outputs/step_dpo/preference_audit.json) · [Development Set Selection and Weight Hash](../outputs/step_dpo/selection.json)
 
 <!-- step-dpo-results-end -->
 
-### 两个种子共同变化的题
+### Two seed questions that change together
 
-在原改进流程中，开发集选出的 β=0.3 两个种子共同修正 4 题、共同丢失 5 题。逐题核查发现，3 个共同修正主要来自和参考字符串更一致，例如 `Westchester County → Westchester`、`hydrogenated fats → hydrogenated`，以及把证据列出的别称 `Gloriana` 换成 `The Virgin Queen`。剩下一例是 EMU Australia 的靴子材质，两个种子都删掉了从品牌产品总类误带入的 Merino wool。
+In the original improved process, the development set selected β=0.3 two seeds to jointly correct 4 questions and jointly lose 5 questions. Upon checking each question individually, 3 of the jointly corrected cases mainly come from being more consistent with the reference string, for example `Westchester County → Westchester`, `hydrogenated fats → hydrogenated`, and replacing the alternative names of evidence listed `Gloriana` with `The Virgin Queen`. The remaining case is the boot material of EMU Australia, where both seeds removed Merino wool mistakenly brought in from the brand's product category.
 
-共同丢失的 5 题都出现了参考答案缩短，例如 `East African Breweries Limited → East African Breweries`、`Tallaght, South Dublin → Tallaght` 和 `Commander James Bond RN → James Bond`。280 道 HotpotQA 题上，基座的规范化终答平均为 2.50 词，两个种子分别为 2.30 和 2.28 词。两种子共同发生的变化很大一部分集中在答案范围。逐题配对和总体区间沿用冻结的 EM/F1，人工核查只用于解释。[逐题配对 ID 与分题型区间](../outputs/step_dpo/comparison.json)
+Commonly lost 5 questions all show shortened reference answers, for example `East African Breweries Limited → East African Breweries`, `Tallaght, South Dublin → Tallaght`, and `Commander James Bond RN → James Bond`. On 280 HotpotQA questions, the base model's normalized final answer average is 2.50 words, with two seeds respectively 2.30 and 2.28 words. A large portion of the changes shared by both seeds is concentrated on the answer range. Pairwise per-question and overall interval follow the frozen EM/F1, and manual verification is only used for explanation. [Per-question pairing ID and sub-type intervals](../outputs/step_dpo/comparison.json)
 
 <!-- step-dpo-rate-start -->
 
-### 补充学习率敏感性
+### Supplement learning rate sensitivity
 
 
-主实验开盲后，将 β 固定为开盲前由开发集选出的 0.3，在相同偏好集上加跑学习率 2e-5。筛查规则要求两个种子都达到原有的 77/100，且至少一个种子超过 77/100。
+After unblinding, β is fixed to the value selected from the development set before unblinding 0.3, and learning rate 2e-5 is re-run on the same preference set. Screening rules require both seeds to reach the original 77/100, and at least one seed to exceed 77/100.
 
-| 种子 | 学习率 1e-5，开发集 | 学习率 2e-5，开发集 | 2e-5 F1 |
+| Seed | Learning rate 1e-5, development set | Learning rate 2e-5, development set | 2e-5 F1 |
 |---|---:|---:|---:|
 | 42 | 77/100 | 78/100 | 88.41% |
 | 43 | 77/100 | 78/100 | 88.41% |
 
-补充配置通过开发集筛查。此阶段的结果仅来自开发集。
+Supplementary configuration is screened through the development set. The results of this stage are only from the development set.
 
-[补充配置与开发集结果](../outputs/step_dpo/sensitivity/development.json)
+[Supplementary Configuration and Development Set Results](../outputs/step_dpo/sensitivity/development.json)
 
 <!-- step-dpo-rate-end -->
 
 <!-- step-dpo-confirm-start -->
 
-### 新确认集与原题探索性复测
+### New confirmation set and exploratory retesting of the original questions
 
-新确认集含 280 道 HotpotQA 和 120 道算术题，ID 与规范化题文均与此前各划分互斥。先按开发集门槛确定 2e-5 的两个配置，再读取新确认集的分数。原 400 题在前一轮已经开盲，其 2e-5 结果列为探索性复测。
+The new validation set contains 280 HotpotQA questions and 120 arithmetic problems, with IDs and normalized question texts mutually exclusive from all previous splits. First, determine the two configurations for 2e-5 based on the development set threshold, then read the scores of the new validation set. The original 400 question was already blinded in the previous round, and its 2e-5 results are listed as exploratory re-evaluation.
 
-| 评测 | 模型 | 成功 | F1 | 新增 / 丢失 | 95% 增益区间（百分点） |
+| Evaluation | Model | Success | F1 | Added / Lost | 95% Gain range (percentage points) |
 |---|---|---:|---:|---:|---:|
-| 新确认集 | base | 296/400 | 85.00% | — | — |
-| 新确认集 | trajectory | 298/400 | 85.15% | 5 / 3 | [-0.75, +2.00] |
-| 新确认集 | step-s42 | 295/400 | 84.85% | 9 / 10 | [-2.25, +1.75] |
-| 新确认集 | step-s43 | 293/400 | 84.51% | 8 / 11 | [-2.75, +1.25] |
-| 新确认集 | rate2e5-s42 | 297/400 | 84.82% | 10 / 9 | [-1.75, +2.25] |
-| 新确认集 | rate2e5-s43 | 294/400 | 85.02% | 8 / 10 | [-2.50, +1.50] |
-| 原 400 题探索性复测 | base | 278/400 | 80.60% | — | — |
-| 原 400 题探索性复测 | rate2e5-s42 | 279/400 | 80.96% | 6 / 5 | [-1.25, +2.00] |
-| 原 400 题探索性复测 | rate2e5-s43 | 280/400 | 80.58% | 6 / 4 | [-1.00, +2.00] |
+| New Confirmation Set | base | 296/400 | 85.00% | — | — |
+| New Confirmation Set | trajectory | 298/400 | 85.15% | 5 / 3 | [-0.75, +2.00] |
+| New Confirmation Set | step-s42 | 295/400 | 84.85% | 9 / 10 | [-2.25, +1.75] |
+| New Confirmation Set | step-s43 | 293/400 | 84.51% | 8 / 11 | [-2.75, +1.25] |
+| New Confirmation Set | rate2e5-s42 | 297/400 | 84.82% | 10 / 9 | [-1.75, +2.25] |
+| New Confirmation Set | rate2e5-s43 | 294/400 | 85.02% | 8 / 10 | [-2.50, +1.50] |
+| Exploratory Re-test 400 | base | 278/400 | 80.60% | — | — |
+| Exploratory Re-test 400 | rate2e5-s42 | 279/400 | 80.96% | 6 / 5 | [-1.25, +2.00] |
+| Exploratory Re-test 400 | rate2e5-s43 | 280/400 | 80.58% | 6 / 4 | [-1.00, +2.00] |
 
-`step-s42` 和 `step-s43` 为 β=0.3、学习率 1e-5 的两组。
-`rate2e5` 为补充学习率对照。
-[新确认集清单](../outputs/step_dpo/sensitivity/independent/manifest.json) · [新确认集配对统计](../outputs/step_dpo/sensitivity/independent/comparison.json) · [原题探索性统计](../outputs/step_dpo/sensitivity/original_recheck/comparison.json)
+`step-s42` and `step-s43` are two groups with β=0.3 and learning rate 1e-5.
+`rate2e5` To supplement the learning rate comparison.
+[New Confirmation Set List](../outputs/step_dpo/sensitivity/independent/manifest.json) · [New Confirmation Set Pair Statistics](../outputs/step_dpo/sensitivity/independent/comparison.json) · [Original Question Exploratory Statistics](../outputs/step_dpo/sensitivity/original_recheck/comparison.json)
 
 <!-- step-dpo-confirm-end -->
 
 <!-- step-dpo-anchored-start -->
 
-### 长短偏好平衡与正例概率保护
+### Balancing Long and Short Preferences with Positive Example Probability Protection
 
-原终答训练对中，正例更短 186 对、等长 114 对、更长 56 对。复测使用原 400 个偏好对，将较短组与较长组的总权重各设为 121，等长组为 114。同组中，基座原先答错的题权重翻倍后再归一化。第二跳每对权重为 1。
+In the original final answer training, positive examples include shorter 186 pairs, equal-length 114 pairs, and longer 56 pairs. The re-evaluation uses the original 400 preference pairs, setting the total weights of the shorter and longer groups to 121, and the equal-length group to 114. Within the same group, the weights of the base model's previously incorrect answers are doubled and then normalized. For the second hop, each pair's weight is 1.
 
-原对中 400/400 对共享同一 thought。冻结参考模型已经给 339 对的正例更高的动作概率。只看复现基座实际错误终答的 34 对时，参考模型仅在 1 对中更偏好正例。
+In 400/400 the same thought is shared. The frozen reference model already gives 339 pairs a higher action probability for the positive example. When only looking at the 34 pairs where the base model's actual errors lead to final answers, the reference model only prefers the positive example in 1 pairs.
 
-两组保留 0.1 的正例 NLL，并在正例概率低于冻结参考模型时加入系数 0.15 的单边惩罚。一组对完整动作计分，另一组只对 JSON 的答案或查询值及结束引号计分。后者仍保留完整上下文。
+Two groups retain 0.1 positive example NLL and add a one-sided penalty of 0.15 when the positive probability is below the frozen reference model. One group scores the full action, while the other scores only the answer or query value and closing quotation mark in the JSON. The latter still retains the full context.
 
-开发集选定配置为 `balanced`。新确认集与已用数据按 ID 和规范化题文互斥。预设确认标准要求获选配置两个种子的配对区间下界均大于零。本次未达到该标准。
+The development set is selected with configuration `balanced`. The newly confirmed set is mutually exclusive with the used data by ID and normalized question-text. The preset confirmation criteria require that the lower bounds of the paired intervals for the selected configuration across two seeds are both greater than zero. This criterion was not met in this case.
 
-| 配置 | 开发集成功 | 末 20 步正例对数概率差 | 末 20 步负例对数概率差 | 新确认集 QA 平均答案词数 |
+| Configuration | Development successes | Chosen log-probability difference in the last 20 steps | Rejected log-probability difference in the last 20 steps | New Confirmation Set QA Average Answer Word Count |
 |---|---:|---:|---:|---:|
 | balanced-s42 | 76/100 | +0.202 | -1.430 | 2.30 |
 | balanced-s43 | 75/100 | +0.219 | -1.150 | 2.34 |
 | field-s42 | 75/100 | +0.045 | -1.579 | 2.34 |
 | field-s43 | 76/100 | +0.045 | -1.329 | 2.33 |
 
-新确认集基座回答平均 2.40 词。对数概率差相对各组对应的冻结参考计算，完整动作与字段计分的范围不同。
+New confirmation set base answer average 2.40 words. The log probability difference is relative to the frozen reference for each group, and the range of full action and field scoring is different.
 
-| 新确认集配置 | 成功 | EM | F1 | 平均步数 | 新增 / 丢失 | 配对 95% 区间（百分点） |
+| New confirmation set configuration | Success | EM | F1 | Average Steps | Added / Lost | Pair 95% interval (percent points) |
 |---|---:|---:|---:|---:|---:|---:|
 | base | 297/400 | 74.25% | 83.96% | 2.00 | 0 / 0 | [+0.00, +0.00] |
 | trajectory | 297/400 | 74.25% | 83.74% | 2.00 | 3 / 3 | [-1.25, +1.25] |
@@ -245,7 +245,7 @@ EMU Australia is best known for their unisex style boots that are typically made
 | field-s42 | 298/400 | 74.50% | 84.30% | 2.00 | 3 / 2 | [-0.75, +1.25] |
 | field-s43 | 298/400 | 74.50% | 84.22% | 2.00 | 2 / 1 | [-0.50, +1.25] |
 
-| 原 400 题探索性复测 | 成功 | F1 | 新增 / 丢失 | 配对 95% 区间（百分点） |
+| Exploratory Re-test 400 | Success | F1 | Added / Lost | Pair 95% interval (percent points) |
 |---|---:|---:|---:|---:|
 | base | 278/400 | 80.60% | 0 / 0 | [+0.00, +0.00] |
 | balanced-s42 | 282/400 | 81.67% | 4 / 0 | [+0.25, +2.00] |
@@ -253,84 +253,84 @@ EMU Australia is best known for their unisex style boots that are typically made
 | field-s42 | 281/400 | 80.76% | 4 / 1 | [-0.25, +2.00] |
 | field-s43 | 280/400 | 80.97% | 3 / 1 | [-0.50, +1.50] |
 
-另在 118 道基座原本答错的训练题上，从相同观察前缀的 thought 早段分支。通过回放审计的偏好有 30 对，覆盖 24 题。相对原 400 对新增 7 道基座答错的题。预设覆盖门槛为 12 题。试采低于门槛，本节四组仍训练原 400 对。
-[分支试采审计](../outputs/step_dpo/anchored/reasoning_pilot/decision.json)
+Additionally, on the original 118 base model's incorrectly answered training questions, branching from the early part of the thought with the same observation prefix. Through replay auditing, there are 30 preference pairs, covering 24 questions. Compared to the original 400 pairs, 7 new questions where the base model answered incorrectly are added. The preset coverage threshold is 12 questions. Sampling below the threshold, the four groups in this section still train the original 400 pairs.
+[Branch Trial Audit](../outputs/step_dpo/anchored/reasoning_pilot/decision.json)
 
-原 400 题在前几轮已开盲，因此本节的原题分数用于探索性对照。结果 JSON 包含所有开发分数、错误占比、训练末段正负例概率变化和逐题变动。
+The original 400 question was unblinded in previous rounds, so the original question scores in this section are used for exploratory comparison. The results JSON includes all development scores, error proportions, changes in positive and negative example probabilities at the end of training, and per-question variations.
 
-[划分与训练协议](../outputs/step_dpo/anchored/protocol.json) · [详细结果](../outputs/step_dpo/anchored/comparison.json)
+[Splitting and Training Protocol](../outputs/step_dpo/anchored/protocol.json) · [Detailed Results](../outputs/step_dpo/anchored/comparison.json)
 
 <!-- step-dpo-anchored-end -->
 
 <!-- step-dpo-anchored-review-start -->
 
-### 新确认集的两条逐题复核
+### Two items of the newly confirmed set reviewed item by item
 
-- **《胡桃夹子》相关编舞者。** 两份支持文档分别排第 1 和第 9。基座把被编舞的人 Darci Kistler 当成了答案。完整动作组的两个种子都答对 George Balanchine。
-- **两座城堡的位置共性。** 两份城堡文档分别排第 3 和第 5。基座答“两处都是地貌”，完整动作组种子 42 从文档中答出 Scotland，种子 43 仍答成“两者都是地理特征”。
+- **Choreographers related to The Nutcracker.** Two supporting documents are ranked at 1 and 9. The base considers the choreographed person Darci Kistler as the answer. Both seeds of the full action group answer George Balanchine correctly.
+- **Commonalities in the locations of the two castles.** The two castle documents are ranked at 3 and 5. The base answer states "both are landforms," and the complete action group seed 42 answers Scotland from the document, while seed 43 still answers "both are geographical features."
 
-共同修正中还有一题把 `tennis player` 改为 `professional tennis player`。共同丢失的一题把 `Barbara Bush` 写成 `Barbara Bush (née Pierce)`。正式 EM 仍按冻结标签计算，这两题说明多一题的净变化中也包含答案范围与实体别名的影响。
+There is also a question in the joint correction where `tennis player` is changed to `professional tennis player`. There is a question lost by both where `Barbara Bush` is written as `Barbara Bush (née Pierce)`. The official EM is still calculated based on frozen labels, and these two questions show that the net change with an additional question also includes the impact of answer range and entity aliases.
 
-[两题完整轨迹](../outputs/step_dpo/anchored/selected_cases.json)
+[Two complete trajectories](../outputs/step_dpo/anchored/selected_cases.json)
 
 <!-- step-dpo-anchored-review-end -->
 
 <!-- closed-book-start -->
 
-### 基座直答与两种 ReAct 流程
+### Baseline Direct Answer and Two ReAct Processes
 
-各组使用同一组 Qwen3-8B 权重、同一批原 400 题，以及贪心解码。两种无工具方式都只接收题面。简短推理组先输出 thought，再取最终 answer。评分时统一读取数值型与字符串型答案。答对率（EM）等于答对题数除以总题数。工具链路成功还要求至少一次工具执行成功。
+Each group uses the same set of Qwen3-8B weights, the same batch of original 400 questions, and greedy decoding. Both tool-free approaches only receive the question text. The short reasoning group first outputs thought, then takes the final answer. During scoring, numerical and string-type answers are uniformly read. The accuracy (EM) is equal to the number of correct answers divided by the total number of questions. A successful tool chain requires at least one successful tool execution.
 
-| 运行方式 | 总体答对率（EM） | HotpotQA | 算术 | 工具链路成功 |
+| Running method | Overall Accuracy (EM) | HotpotQA | Arithmetic | Toolchain success |
 |---|---:|---:|---:|---:|
-| 基座直答 | 60/400（15.00%） | 40/280 | 20/120 | 不适用 |
-| 基座简短推理，无工具 | 104/400（26.00%） | 48/280 | 56/120 | 不适用 |
-| 普通 ReAct | 255/400（63.75%） | 137/280 | 118/120 | 255/400 |
-| 改进 ReAct | 278/400（69.50%） | 158/280 | 120/120 | 278/400 |
+| Baseline Direct Answer | 60/400（15.00%） | 40/280 | 20/120 | Not applicable |
+| Baseline Short Reasoning, No Tools | 104/400（26.00%） | 48/280 | 56/120 | Not applicable |
+| Ordinary ReAct | 255/400（63.75%） | 137/280 | 118/120 | 255/400 |
+| Improving ReAct | 278/400（69.50%） | 158/280 | 120/120 | 278/400 |
 
-这里的 120/120 是原评测集的算术子集得分。同一评测集里的 280 道 HotpotQA 题使用文档检索，改进版 ReAct 答对 158 道。后续 Step-level DPO 新采的 500 道训练题全部来自 HotpotQA。
+Here 120/120 is the arithmetic subset score of the original evaluation set. The same evaluation set contains 280 HotpotQA questions that use document retrieval, with the improved ReAct answering 158 correctly. Subsequent Step-level DPO newly sampled 500 training questions are all from HotpotQA.
 
-[逐题比较](../outputs/step_dpo/closed_book/comparison.json)
+[Item-by-Item Comparison](../outputs/step_dpo/closed_book/comparison.json)
 
 <!-- closed-book-end -->
 
 <!-- step-dpo-evidence-start -->
 
-### 问答错误诊断与证据排序对照
+### Question-Answer Error Diagnosis and Evidence Ranking Comparison
 
-500 道训练题中，贪心基座答对 382 道（76.4%），答错 118 道。118 道错题均已满足支持文档与答案可见检查。六份采样台账合并后，59 道错题产生过符合原条件的正例。只读标注支持文档时，基座在这些错题中答对 29 道，其中 6 道此前没有采到过合格正例。
+In the 500 training questions, the greedy base answered 382 correctly (76.4%) and 118 incorrectly. 118 of the wrong answers have already met the support document and answer visibility checks. After merging six sampling records, 59 of the wrong answers had generated positive examples that met the original conditions. When reading the support documents only, the base answered 29 correctly among these wrong answers, of which 6 had not been sampled with qualified positive examples before.
 
-公开的 HotpotQA 支持标签只用于证据诊断和在训练题上训练文档排序器。在 70 道问答开发题上，BM25 前两篇同时命中两份支持文档的题有 31 道，排序器选出的两篇同时命中 57 道。全部答对数沿用原 EM 规则和观察答案补全。原生思考组增加到 1024 个生成 token。开发集用于探索，数字只描述这批题的表现。
+The public HotpotQA support labels are only used for evidence diagnosis and training the document retriever on training questions. On 70 QA development questions, there are 31 questions where BM25's top two documents both hit two supporting documents, and the retriever selected two documents that both hit 57 questions. The total number of correct answers follows the original EM rules and observed answer completion. The native thinking group is increased to 1024 generated tokens. The development set is used for exploration, and the numbers only describe the performance on this batch of questions.
 
-开发轨迹里也有同一实体因写法不同而算错的例子，例如 `Marks & Spencer` 对 `Marks and Spencer plc`，以及 `Yoruba people` 对 `The Yoruba`。这些题仍按冻结参考答案计分。
+There are also examples in the development trajectory where the same entity is counted incorrectly due to different writing styles, such as `Marks & Spencer` versus `Marks and Spencer plc`, and `Yoruba people` versus `The Yoruba`. These questions are still scored based on the frozen reference answers.
 
-| 读文档方式 | 答对数 | 修正 / 丢失 | 净变化 95% 区间（百分点） |
+| Reading the document method | Number of correct answers | Correct / Lost | Net Change 95% Interval (Percentage Points) |
 |---|---:|---:|---:|
-| BM25 全文，原顺序 | 45/70 | 0 / 0 | [+0.00, +0.00] |
-| 只读标注支持文档（诊断） | 47/70 | 4 / 2 | [-4.29, +10.00] |
-| 只读标注支持句（诊断） | 48/70 | 5 / 2 | [-2.86, +11.43] |
-| 只读 BM25 前两篇 | 34/70 | 2 / 13 | [-25.71, -5.71] |
-| 只读训练集排序器选出的两篇 | 42/70 | 2 / 5 | [-11.43, +2.86] |
-| 排序器选出的两篇优先，保留全文 | 47/70 | 3 / 1 | [-2.86, +8.57] |
-| BM25 全文，启用 Qwen 原生思考 | 42/70 | 3 / 6 | [-12.86, +4.29] |
+| BM25 Full Text, Original Order | 45/70 | 0 / 0 | [+0.00, +0.00] |
+| Read-only annotated documentation (diagnosis) | 47/70 | 4 / 2 | [-4.29, +10.00] |
+| Read-only annotated support sentence (diagnosis) | 48/70 | 5 / 2 | [-2.86, +11.43] |
+| Read BM25 first two passages | 34/70 | 2 / 13 | [-25.71, -5.71] |
+| Two articles selected by the read-only training set sorter | 42/70 | 2 / 5 | [-11.43, +2.86] |
+| The top two selected by the sorter are retained in full text | 47/70 | 3 / 1 | [-2.86, +8.57] |
+| BM25 Full Text, Enable Qwen Native Thinking | 42/70 | 3 / 6 | [-12.86, +4.29] |
 
-[候选覆盖率与逐题变化](../outputs/step_dpo/evidence_diagnosis/comparison.json)
+[Candidate Coverage and Per-Question Variation](../outputs/step_dpo/evidence_diagnosis/comparison.json)
 
 <!-- step-dpo-evidence-end -->
 
 <!-- step-dpo-reference-errors-start -->
 
-### 复现基座实际错误的偏好对
+### Preference pairs for reproducing the base model's actual errors
 
-在相同完整文档观察下，对基座原本答错的训练题采用多组四候选采样。入选的新终答对要求负分支复现基座错误，正分支通过原 EM/F1 和协议检查，两条动作的 thought 不同。
+Under the same full document observation, multiple groups of four candidate sampling are used for training questions that the base model originally answered incorrectly. The selected new final answers require the negative branch to reproduce the base model's error, while the positive branch passes through the original EM/F1 and protocol check, with different thoughts for the two actions.
 
-初稿中标签有 EM 差异的 53 道终答题逐题复核后，剔除了 29 道同义或有歧义的题。第二跳复核另剔除 17 对。初稿训练在评测前中止，清理后的版本比同口径的旧样本新增 13 道实际错误题。
+After rechecking each final answer with EM differences in the draft 53 questions, 29 questions with synonymous or ambiguous content were removed. The second round of review further removed 17 pairs. The initial draft training was halted before evaluation, and the cleaned version added 13 actual error questions compared to the old samples under the same criteria.
 
-新配方含 376 对，覆盖 291 道独立题，其中 24 道题的偏好对复现了基座实际错误。复核后保留 27 对第二跳偏好。
-复现基座错误的 32 对占总训练权重的 41.6%，其中 25 对的负例在冻结参考模型下更可能。这一轮同时改变采样与权重。
-开发集选出 β=0.1。固定的 800 道新确认题包括 560 道问答与 240 道算术。两个种子的区间未同时满足下界大于零。
+New recipe contains 376 pairs, covering 291 independent questions, among which 24 questions' preference pairs reproduce the actual errors of the base model. After verification, 27 second-hop preference pairs are retained.
+Reproduce the base error's 32 accounting for 41.6% of the total training weight, where 25 pairs' negatives are more likely under the frozen reference model. This round simultaneously changes sampling and weighting.
+The development set selects β=0.1. The fixed 800 new confirmation questions include 560 QA and 240 arithmetic problems. The intervals of the two seeds do not simultaneously satisfy the lower bound being greater than zero.
 
-| 新确认集 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 新增 / 丢失 | 净变化及 95% 区间（百分点） |
+| New Confirmation Set | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Added / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 589/800 | 73.62% | 84.47% | 62.32% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 587/800 | 73.38% | 84.46% | 61.96% | 2.00 | 1.00 | 3 / 5 | -0.25 [-1.00, +0.38] |
@@ -341,7 +341,7 @@ EMU Australia is best known for their unisex style boots that are typically made
 | b0.3-s42 | 583/800 | 72.88% | 83.83% | 61.25% | 2.00 | 1.00 | 1 / 7 | -0.75 [-1.50, -0.12] |
 | b0.3-s43 | 585/800 | 73.12% | 84.01% | 61.61% | 2.00 | 1.00 | 1 / 5 | -0.50 [-1.12, +0.00] |
 
-| 原 400 题探索性复测 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 新增 / 丢失 | 净变化及 95% 区间（百分点） |
+| Exploratory Re-test 400 | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Added / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 278/400 | 69.50% | 80.60% | 56.43% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 278/400 | 69.50% | 80.68% | 56.43% | 2.00 | 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -350,49 +350,49 @@ EMU Australia is best known for their unisex style boots that are typically made
 | b0.3-s42 | 281/400 | 70.25% | 81.00% | 57.50% | 2.00 | 1.00 | 4 / 1 | +0.75 [-0.25, +2.00] |
 | b0.3-s43 | 281/400 | 70.25% | 80.95% | 57.50% | 2.00 | 1.00 | 4 / 1 | +0.75 [-0.25, +2.00] |
 
-[采样与回放统计](../outputs/step_dpo/reference_errors/mining.json) · [终答语义复核](../outputs/step_dpo/reference_errors/semantic_review.json) · [第二跳语义复核](../outputs/step_dpo/reference_errors/query_semantic_review.json) · [训练及评测协议](../outputs/step_dpo/reference_errors/protocol.json) · [逐题对比与错误统计](../outputs/step_dpo/reference_errors/comparison.json)
+[Sampling and Replay Statistics](../outputs/step_dpo/reference_errors/mining.json) · [Final Answer Semantic Review](../outputs/step_dpo/reference_errors/semantic_review.json) · [Second-hop Semantic Review](../outputs/step_dpo/reference_errors/query_semantic_review.json) · [Training and Evaluation Protocol](../outputs/step_dpo/reference_errors/protocol.json) · [Question-wise Comparison and Error Statistics](../outputs/step_dpo/reference_errors/comparison.json)
 
 <!-- step-dpo-reference-errors-end -->
 
-### 新单步 DPO 的两条问答修正
+### Two QA corrections for step-level DPO
 
-- **Alison Castle 编辑的出版物。** 基座看到 Beatles 就选了《The Beatles Tapes from the David Wigg Interviews》，但轨迹没有证据显示 Alison Castle 编辑了这本书。β=0.1 的两个种子都把《Linda McCartney's Life in Photography》和 Linda McCartney 与 Paul McCartney 的关系连起来，答对了书名。题号 `hotpot-5a7f341655429930675136a0`。
-- **与 DJ Khaled 合作的唱片公司共同创立者。** 基座答 Plies 的继兄弟。支持文档写明 Plies 与继兄弟共同创立 Big Gates Records，DJ Khaled 的专辑曲目也列出 Plies。β=0.1 的种子 42 答对 Plies，但思考中用了发行年份推断。种子 43 仍答错。题号 `hotpot-5ab472a35542991779162c98`。
+- **Publication edited by Alison Castle.** The base selected "The Beatles Tapes from the David Wigg Interviews" upon seeing the Beatles, but the trajectory does not show evidence that Alison Castle edited this book. Both seeds with β=0.1 linked "Linda McCartney's Life in Photography" and Linda McCartney's relationship with Paul McCartney, correctly answering the book title. Question number `hotpot-5a7f341655429930675136a0`.
+- **Co-founder of the record label collaborating with DJ Khaled.** Baseline answer Plies's stepbrother. Supporting document states that Plies and his stepbrother co-founded Big Gates Records, and DJ Khaled's tracklist also lists Plies. β=0.1 seed 42 answered Plies correctly but inferred using the release year in thought. Seed 43 still answered incorrectly. Question number `hotpot-5ab472a35542991779162c98`.
 
-[基座轨迹](../outputs/step_dpo/reference_errors/eval/fresh-base.jsonl) · [种子 42 轨迹](../outputs/step_dpo/reference_errors/eval/fresh-b0.1-s42.jsonl) · [种子 43 轨迹](../outputs/step_dpo/reference_errors/eval/fresh-b0.1-s43.jsonl)
+[Base Trajectory](../outputs/step_dpo/reference_errors/eval/fresh-base.jsonl) · [Seed 42 Trajectory](../outputs/step_dpo/reference_errors/eval/fresh-b0.1-s42.jsonl) · [Seed 43 Trajectory](../outputs/step_dpo/reference_errors/eval/fresh-b0.1-s43.jsonl)
 
 <!-- evidence-rerank-confirm-start -->
 
-### 保留全文的证据重排确认
+### Preserve full text evidence reordering confirmation
 
-在读取本批验证成绩前，用开发集冻结全文重排配置。两组使用同一 Qwen3-8B 参数和计算器流程。重排器由 500 道训练题拟合，验证时仅使用问题和检索返回的文档。
+Before reading the current batch of validation scores, freeze the full re-ranking configuration using the development set. Both groups use the same Qwen3-8B parameters and calculator process. The re-ranker is fitted on 500 training questions, and during validation, only the question and retrieved documents are used.
 
-| 评测 | 基座答对 | 重排答对 | 新增 / 丢失 | 95% 区间（百分点） |
+| Evaluation | Base answer correct | Reorder correct answer | Added / Lost | 95% Interval (percentage points) |
 |---|---:|---:|---:|---:|
 | HotpotQA | 349/560 | 349/560 | 11 / 11 | [-1.61, +1.61] |
-| 全部题目 | 589/800 | 589/800 | 11 / 11 | [-1.12, +1.12] |
+| All questions | 589/800 | 589/800 | 11 / 11 | [-1.12, +1.12] |
 
-[逐题统计](../outputs/step_dpo/evidence_diagnosis/fresh_rerank_comparison.json)
+[Question-wise Statistics](../outputs/step_dpo/evidence_diagnosis/fresh_rerank_comparison.json)
 
 <!-- evidence-rerank-confirm-end -->
 
 <!-- step-dpo-supervised-bridge-start -->
 
-### 先监督证据推理，再做单步 DPO
+### First supervise evidence reasoning, then perform step-level DPO
 
-此前偏好数据里有 317 对常规终答动作首次在答案字段内分歧。复现基座真实错答的 32 对中，有 21 对在答案字段前就已分歧。
+Previously, there were 317 preference pairs where the conventional final answer action first diverged in the answer field. Among the 32 pairs that reproduced the base model's real mistakes, there were 21 pairs that already diverged before the answer field.
 
-在冻结的 500 道训练题上构造 500 条正例示范，覆盖 118 道基座贪心答错的题。教师用标注支持句和参考答案构造正例。学生的提示继续使用原题和 BM25 全文。训练原始数据中有一条支持句索引超出对应文档，教师在该位置读取整篇支持文档。正例示范用于一轮监督训练。随后复用已复核的 376 对同前缀偏好数据。每个种子的监督权重同时作为 DPO 初始权重和固定参考政策。
+Construct 500 positive examples on the frozen 500 training questions, covering 118 questions where the base greedy model answered incorrectly. The teacher uses annotated supporting sentences and reference answers to construct the positive examples. The student's prompt continues to use the original question and BM25 full text. There is one supporting sentence index that exceeds the corresponding document in the training data, and the teacher reads the entire supporting document at that position. The positive examples are used for one round of supervised training. Subsequently, the already reviewed 376 preference pairs of the same prefix preference data are reused. The supervised weight for each seed is simultaneously used as the DPO initial weight and fixed reference policy.
 
-开发集预先选出 β=0.3。新确认题为 1,000 道互斥题。两种子的 95% 区间下界均大于零时才确认增益。相对基座的综合增益未通过验证。DPO 相对同种子监督模型的增益未通过验证。
+The development set pre-selected β=0.3. A new confirmation of 1,000 exclusive questions was made. The lower bounds of 95% intervals for both subgroups were greater than zero before confirming the gain. The comprehensive gain relative to the baseline was not validated. The gain of DPO relative to the same seed supervised model was not validated.
 
-在同一训练集重跑贪心解码，基座为 382/500，两份监督权重分别为 386/500 和 387/500。
+On the same training set with greedy decoding, the base scored 382/500 and the two supervised checkpoints scored 386/500 and 387/500.
 
-单种子监督强度对照把错题权重提至 3 倍，训练两轮，学习率 3e-5。训练集为 400/500，开发集为 75/100。此对照只使用训练集和开发集。
+Single seed supervision strength comparison increases the weight of wrong answers to 3 times, trains for two rounds, learning rate 3e-5. Training set is 400/500, development set is 75/100. This comparison only uses the training set and development set.
 
-基座与两个监督种子共有 95 道未解决的训练错题。从现有偏好集未覆盖的 80 道复采，19 道产生合格正例，18 道在同组四个候选中同时产生了正例和复现错答的负例。逐题语义复核保留 0 道。其余候选涉及同义答案、答案粒度或参考歧义。
+The base model and two supervised seeds have 95 unresolved training errors. From 80 re-sampled questions not covered by the existing preference set, 19 generated valid positive examples, 18 produced both positive examples and negative examples with repeated wrong answers among the four candidates. Semantic rechecking retained 0 questions. The rest involve synonymous answers, answer granularity, or reference ambiguity.
 
-| 新确认集 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New Confirmation Set | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 734/1000 | 73.40% | 83.87% | 62.00% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 735/1000 | 73.50% | 84.00% | 62.14% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 6 / 5 | +0.10 [-0.50, +0.70] |
@@ -403,7 +403,7 @@ EMU Australia is best known for their unisex style boots that are typically made
 | sft-s42 | 726/1000 | 72.60% | 83.53% | 60.86% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 19 / 27 | -0.80 [-2.10, +0.50] |
 | sft-s43 | 723/1000 | 72.30% | 83.18% | 60.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 15 / 26 | -1.10 [-2.40, +0.10] |
 
-| 原 400 题探索性复测 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 278/400 | 69.50% | 80.60% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 278/400 | 69.50% | 80.68% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -414,67 +414,67 @@ EMU Australia is best known for their unisex style boots that are typically made
 | sft-s42 | 285/400 | 71.25% | 82.46% | 58.93% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 16 / 9 | +1.75 [-0.75, +4.25] |
 | sft-s43 | 285/400 | 71.25% | 82.59% | 58.93% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 16 / 9 | +1.75 [-0.75, +4.25] |
 
-| 新确认集 DPO 相对同种子监督模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New confirmation set DPO relative to the same seed supervised model | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | sft-dpo-b0.1-s42 | 19 / 10 | +0.90 [-0.10, +2.00] |
 | sft-dpo-b0.1-s43 | 20 / 8 | +1.20 [+0.20, +2.30] |
 | sft-dpo-b0.3-s42 | 19 / 12 | +0.70 [-0.40, +1.80] |
 | sft-dpo-b0.3-s43 | 17 / 8 | +0.90 [-0.10, +1.90] |
 
-#### 两条逐题轨迹
+#### Two step-by-step trajectories
 
-两题都用题面做第一跳检索，随后各模型基于同一批全文作答。
+Both questions use the question text as the first-stage retrieval, and then each model answers based on the same full text.
 
 **Nick Hexum of which American rock band helped produce Decomposer by The Matches?** · `hotpot-5a7653d25542992db9473765`
 
-《Decomposer》是 The Matches 的专辑。材料把协助制作的 Nick Hexum 明确归到乐队 311。
+"Decomposer" is an album by The Matches. The material clearly attributes Nick Hexum's assistance in production to the band 311.
 
-- `base` 的轨迹记录了 `The Decomposer album mentions Nick Hexum as one of the producers.`，终答为 `The Matches`。
-- `sft-s42` 的轨迹记录了 `Decomposer was produced by Nick Hexum of 311.`，终答为 `311`。
-- `sft-s43` 的轨迹记录了 `Decomposer was produced by Nick Hexum of 311.`，终答为 `311`。
-- `sft-dpo-b0.3-s42` 的轨迹记录了 `Decomposer's producers include Nick Hexum of 311.`，终答为 `311`。
-- `sft-dpo-b0.3-s43` 的轨迹记录了 `Decomposer's producers include Nick Hexum of 311.`，终答为 `311`。
+- `base` records the trajectory of `The Decomposer album mentions Nick Hexum as one of the producers.`, with the final answer being `The Matches`.
+- `sft-s42` records the trajectory of `Decomposer was produced by Nick Hexum of 311.`, with the final answer being `311`.
+- `sft-s43` records the trajectory of `Decomposer was produced by Nick Hexum of 311.`, with the final answer being `311`.
+- `sft-dpo-b0.3-s42` records the trajectory of `Decomposer's producers include Nick Hexum of 311.`, with the final answer being `311`.
+- `sft-dpo-b0.3-s43` records the trajectory of `Decomposer's producers include Nick Hexum of 311.`, with the final answer being `311`.
 
 **Who is younger Chris Gould or Robbie Gould ?** · `hotpot-5a778cae55429949eeb29eeb`
 
-Chris Gould 生于 1985 年，Robbie Gould 生于 1981 年。题目问谁更年轻。
+Chris Gould was born in 1985, Robbie Gould was born in 1981. The question asks who is younger.
 
-- `base` 的轨迹记录了 `Chris Gould was born in 1985 and Robbie Gould in 1981, so Robbie Gould is younger.`，终答为 `Robbie Gould`。
-- `sft-s42` 的轨迹记录了 `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is younger.`，终答为 `Robbie Gould`。
-- `sft-s43` 的轨迹记录了 `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is younger.`，终答为 `Robbie Gould`。
-- `sft-dpo-b0.3-s42` 的轨迹记录了 `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is older.`，终答为 `Chris Gould`。
-- `sft-dpo-b0.3-s43` 的轨迹记录了 `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is older.`，终答为 `Chris Gould`。
+- `base` records the trajectory of `Chris Gould was born in 1985 and Robbie Gould in 1981, so Robbie Gould is younger.`, with the final answer being `Robbie Gould`.
+- `sft-s42` records the trajectory of `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is younger.`, with the final answer being `Robbie Gould`.
+- `sft-s43` records the trajectory of `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is younger.`, with the final answer being `Robbie Gould`.
+- `sft-dpo-b0.3-s42` records the trajectory of `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is older.`, with the final answer being `Chris Gould`.
+- `sft-dpo-b0.3-s43` records the trajectory of `Chris Gould was born in 1985, Robbie Gould in 1981. Robbie is older.`, with the final answer being `Chris Gould`.
 
 
-从分析包重算配对统计。
+Recalculate pair statistics from the analysis package.
 
 ```bash
 python3 -m scripts.compare_step_dpo_supervised --metadata-only
 ```
 
-[示范规模和来源](../outputs/step_dpo/supervised_bridge/demonstration_stats.json) · [冻结协议](../outputs/step_dpo/supervised_bridge/protocol.json) · [逐题结果](../outputs/step_dpo/supervised_bridge/comparison.json)
+[Scale and Sources of Demonstration](../outputs/step_dpo/supervised_bridge/demonstration_stats.json) · [Frozen Protocol](../outputs/step_dpo/supervised_bridge/protocol.json) · [Per-Question Results](../outputs/step_dpo/supervised_bridge/comparison.json)
 
 <!-- step-dpo-supervised-bridge-end -->
 
 <!-- step-dpo-first-divergence-start -->
 
-### 对同前缀首次分岔的单步 DPO
+### Step-level DPO at first divergence with the same prefix
 
-从每对已审核的真实动作找出第一个不同 token。在同一个上下文上对比这两个 token 的概率，DPO 的参考模型也只评分该位置。监督锚定继续使用整条正确动作的逐 token 损失。376 对数据、样本权重和其他超参数沿用前一轮完整动作训练。
+Find the first differing token between each pair of validated true actions. Compare the probabilities of these two tokens on the same context, and the DPO reference model also only scores at this position. Supervised anchoring continues to use the per-token loss of the entire correct action. 376 The data, sample weights, and other hyperparameters are carried over from the previous round of full action training.
 
-在 349 对终答偏好中，基座实际在首次分岔处走了正例分支的有 298 对。在标为复现基座错答的 32 对终答偏好中，25 对与基座实际产生的前缀和负例 token 完全一致，占总训练权重的 31.7%。
+In 349 final answer preference, the base model actually took the positive example branch at the first divergence for 298 pairs. Among the 32 final answer preference pairs labeled as replicating the base model's incorrect answer, 25 pairs exactly match the prefix and negative example tokens generated by the base model, accounting for 31.7% of the total training weight.
 
-按开发集选出 β=0.1。原 400 题用于探索性复测。独立确认集含 700 道问答与 300 道算术，完整动作对照使用前一轮开发集选出的 β。相对基座的可复现增益未获确认。
+Select β=0.1 based on the development set. The original 400 question is used for exploratory retesting. The independent confirmation set contains 700 QA pairs and 300 arithmetic problems, with complete action alignment using β selected from the previous round of the development set. The reproducible gain relative to the baseline has not been confirmed.
 
-沿着上轮的训练错题继续语义复核。在此前未构成配对的 62 道题中，38 道已有可接受答案，8 道存在答案范围差异，11 道参考或题意有歧义。确认的 5 道内容错误在此前 8 种采样方式中均未产生合格正例。
+Continuing semantic review based on the previous round's training errors. Among the 62 questions that were not previously paired, 38 have acceptable answers, 8 have answer range discrepancies, and 11 have ambiguous references or question meanings. The confirmed 5 content errors did not produce any qualified positive examples in the previous 8 sampling methods.
 
-另在这 5 道训练题上用标注支持文档或支持句提出思考前缀，再以相同 BM25 全文采样。复现基座错误分岔且通过正负轨迹检查的题有 3 道。这次试采独立于表中的 376 对训练。
+In addition, on this 5 training question, use annotated supporting documents or supporting sentences to propose thinking prefixes, then sample the full text with the same BM25. The number of questions that reproduce the base model's error divergence and pass the positive and negative trajectory checks is 3. This trial sampling is independent of the 376 pairs of training in the table.
 
-另在监督模型已修正的 2 道明确内容错题上试采，产生 0 对。据全部复核结果构造的下一版数据集新增 3 道实际纠错题，移除 2 对参考有歧义的旧样本，现有 377 对、覆盖 292 道独立训练题。表中模型仍使用原 376 对。 [改版清单](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)
+In addition, on the 2 clearly defined content error questions that have been corrected by the supervised model, a trial was conducted, producing 0 pairs. Based on the results of the full review, the next version of the dataset adds 3 actual error correction questions, removes 2 pairs of ambiguous old samples, and currently has 377 pairs covering 292 independent training questions. The model in the table still uses the original 376 pairs. [Revision List](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)
 
-给定 25 对实际错误的共同前缀，两个选中模型把正确 token 排到第一的分别有 3 和 2 对。这个计数取自训练前缀上的下一 token，整题准确率单独计算。
+Given 25 common prefix of actual errors, two selected models have 3 and 2 pairs respectively where the correct token is ranked first. This count is taken from the next token on the training prefix, and the overall question accuracy is calculated separately.
 
-| 新 1,000 题 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New 1,000 Question | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 710/1000 | 71.00% | 81.76% | 58.57% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 713/1000 | 71.30% | 81.77% | 59.00% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 6 / 3 | +0.30 [-0.30, +0.90] |
@@ -485,7 +485,7 @@ python3 -m scripts.compare_step_dpo_supervised --metadata-only
 | b0.3-s42 | 717/1000 | 71.70% | 82.49% | 59.57% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 12 / 5 | +0.70 [-0.10, +1.50] |
 | b0.3-s43 | 711/1000 | 71.10% | 81.76% | 58.71% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 8 / 7 | +0.10 [-0.60, +0.90] |
 
-| 原 400 题探索性复测 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 278/400 | 69.50% | 80.60% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 278/400 | 69.50% | 80.68% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -494,7 +494,7 @@ python3 -m scripts.compare_step_dpo_supervised --metadata-only
 | b0.3-s42 | 280/400 | 70.00% | 81.30% | 57.14% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 4 / 2 | +0.50 [-0.75, +1.75] |
 | b0.3-s43 | 282/400 | 70.50% | 81.10% | 57.86% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 4 / 0 | +1.00 [+0.25, +2.00] |
 
-| 新确认集相对同种子完整动作模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New confirmation set relative to the same seed complete action model | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | b0.1-s42 | 5 / 5 | +0.00 [-0.60, +0.60] |
 | b0.1-s43 | 4 / 6 | -0.20 [-0.80, +0.40] |
@@ -505,38 +505,38 @@ python3 -m scripts.compare_step_dpo_supervised --metadata-only
 python3 -m scripts.compare_step_dpo_first_divergence --metadata-only
 ```
 
-[冻结协议与分岔审计](../outputs/step_dpo/first_divergence/protocol.json) · [配对结果](../outputs/step_dpo/first_divergence/comparison.json)
+[Frozen Agreement and Fork Audit](../outputs/step_dpo/first_divergence/protocol.json) · [Pairing Results](../outputs/step_dpo/first_divergence/comparison.json)
 
 <!-- step-dpo-first-divergence-end -->
 
-### 首次分岔模型的两条纠错轨迹
+### First divergence model's two error correction trajectories
 
-两题都在新确认集。各模型用题面检索，读取相同的 BM25 全文，然后给出答案。
+Both questions are in the new confirmation set. Each model uses the question text to retrieve, reading the same BM25 full text, then provides an answer.
 
-- `hotpot-5ade595e5542992fa25da761` 问与 Lauren Lane 同演《Interface》且饰演 Punk #1 的演员。基座找到了 Lauren Lane，接着把主演名单中的 John Davies 错配给 Punk #1。两个 β=0.1 模型都在轨迹里把角色匹配到 **Lou Diamond Phillips**，终答也一致。
-- `hotpot-5add2ba55542994ed6169ca8` 问指挥家 Malcolm Sargent 在哪所学院任教。基座从他的传记中取出 **Royal Choral Society**。另一段 Frank Bury 的传记写明他在 **Royal College of Music** 师从 Sargent。两个 β=0.1 模型都答对了学院名，生成的说明仍只提及 Sargent 与合唱团的关联。
+- `hotpot-5ade595e5542992fa25da761` Who is the actor who co-starred with Lauren Lane in "Interface" and played Punk #1? The base found Lauren Lane, then incorrectly matched John Davies from the main cast to Punk #1. Both β=0.1 models matched the role to **Lou Diamond Phillips** in the trajectory, and the final answer was consistent.
+- `hotpot-5add2ba55542994ed6169ca8` Ask where conductor Malcolm Sargent taught. The base takes **Royal Choral Society** from his biography. Another passage from Frank Bury's biography states he studied under Sargent at **Royal College of Music**. Both β=0.1 models answered the college name correctly, but the generated explanations still only mention Sargent's association with the choir.
 
-[基座轨迹](../outputs/step_dpo/first_divergence/eval/fresh-base.jsonl) · [种子 42 轨迹](../outputs/step_dpo/first_divergence/eval/fresh-b0.1-s42.jsonl) · [种子 43 轨迹](../outputs/step_dpo/first_divergence/eval/fresh-b0.1-s43.jsonl)
+[Base Trajectory](../outputs/step_dpo/first_divergence/eval/fresh-base.jsonl) · [Seed 42 Trajectory](../outputs/step_dpo/first_divergence/eval/fresh-b0.1-s42.jsonl) · [Seed 43 Trajectory](../outputs/step_dpo/first_divergence/eval/fresh-b0.1-s43.jsonl)
 
 <!-- targeted-fork-nll-start -->
 
-### 对实际错误分岔增加正确 token 的交叉熵
+### Adding the correct token's cross-entropy for actual error divergences
 
-在修订后的 377 对偏好上训练，覆盖 292 道训练题。首次分岔 DPO、整条正确动作的辅助监督和参考概率下限继续保留。对 28 对与基座实际错误前缀和负例 token 完全一致的偏好，额外增加系数 1 的正确 token 交叉熵。每组训练两轮，保留两个种子。
+Trained on the revised 377 preferences covering 292 training questions. First divergence DPO, auxiliary supervision of the entire correct action, and reference probability lower bound are retained. For 28 pairs with preferences exactly matching the base's actual erroneous prefix and negative example tokens, an additional coefficient 1 of correct token cross-entropy is added. Each group is trained for two rounds, retaining two seeds.
 
-开发集选出 β=0.3。新 1,000 道确认题在训练前冻结，包含 700 道 HotpotQA 和 300 道算术。对照包括在新题上重跑的上一轮首次分岔模型，其训练数据也与本轮不同。原 400 道题此前已开盲，本轮作为探索性复测。选中配置未通过相对基座的两种子配对确认。
+The development set selects β=0.3. New 1,000 questions are confirmed to be frozen before training, including 700 HotpotQA and 300 arithmetic questions. The control includes the previous round's first divergence model rerun on the new questions, with training data also differing from this round. The original 400 questions were previously blinded and are used as exploratory retesting in this round. Selected configurations are not confirmed by two sub-pairs relative to the base.
 
-给定实际错误的训练前缀，两个选中模型把正确 token 提到首位的分别是 3 和 1 对。这是给定前缀的训练诊断。
+Given the actual incorrect training prefix, the two selected models that bring the correct token to the top are 3 and 1 respectively. This is the training diagnosis given the prefix.
 
-同一批训练分岔上，正确与错误 token 的对数概率差中位数，从基座的 -3.25 变为两种子的 -2.88 和 -2.75。
+The median difference in log probabilities between correct and incorrect tokens on the same training split goes from the base's -3.25 to the two children's -2.88 and -2.75.
 
-与上一轮共同的 25 对训练前缀上，本轮首位正确 token 数为 3 和 1。
+On the shared 25 for training prefixes, the number of first correct tokens in this round is 3 and 1.
 
-从原题面重跑这 23 道训练错题。基座正确 0 道，两模型正确 4 和 3 道。上一轮首次分岔模型在相同题面上正确 3 和 4 道。
+Rerun the 23 training error questions from the original problem. The base model got 0 correct, and the two models got 4 and 3 correct respectively. The model that first diverged in the previous round got 3 and 4 correct on the same problem set.
 
-两个种子的精确分发生变化的题按并集复核。5 道修正中，有 2 道确认为内容修正。13 道丢失中，有 2 道确认为内容错误，8 道答案等价，3 道参考或题意有歧义。配对统计沿用冻结的原评分。 [逐题误差复核](../outputs/step_dpo/targeted_nll/paired_answer_review.json)
+Questions where the exact scores of two seeds change are reviewed in union. 5 In the correction process, there are 2 questions confirmed as content corrections. 13 In the lost questions, there are 2 confirmed as content errors, 8 as answer equivalence, and 3 as reference or question ambiguity. Pair statistics continue to use the frozen original scores. [Error Review per Question](../outputs/step_dpo/targeted_nll/paired_answer_review.json)
 
-| 新 1,000 题 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New 1,000 Question | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 738/1000 | 73.80% | 83.65% | 62.57% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 738/1000 | 73.80% | 83.65% | 62.57% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 4 / 4 | +0.00 [-0.50, +0.60] |
@@ -547,7 +547,7 @@ python3 -m scripts.compare_step_dpo_first_divergence --metadata-only
 | b0.3-s42 | 732/1000 | 73.20% | 83.37% | 61.71% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 3 / 9 | -0.60 [-1.30, +0.00] |
 | b0.3-s43 | 733/1000 | 73.30% | 83.36% | 61.86% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 5 / 10 | -0.50 [-1.30, +0.20] |
 
-| 原 400 题探索性复测 | 成功 | EM | F1 | HotpotQA EM | 平均步数 | 平均工具调用 | 幻觉/循环/参数错 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Success | EM | F1 | HotpotQA EM | Average Steps | Average tool call | Hallucination / loop / argument error | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 278/400 | 69.50% | 80.60% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 278/400 | 69.50% | 80.68% | 56.43% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -556,91 +556,91 @@ python3 -m scripts.compare_step_dpo_first_divergence --metadata-only
 | b0.3-s42 | 281/400 | 70.25% | 81.30% | 57.50% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 5 / 2 | +0.75 [-0.50, +2.00] |
 | b0.3-s43 | 281/400 | 70.25% | 80.84% | 57.50% | 2.00 | 1.00 | 0.00%/0.00%/0.00% | 4 / 1 | +0.75 [-0.25, +2.00] |
 
-| 新确认集相对同种子首次分岔模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New confirmation set relative to the first divergence model with the same seed | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | b0.1-s42 | 2 / 1 | +0.10 [-0.20, +0.50] |
 | b0.1-s43 | 5 / 3 | +0.20 [-0.30, +0.80] |
 | b0.3-s42 | 3 / 4 | -0.10 [-0.60, +0.40] |
 | b0.3-s43 | 4 / 4 | +0.00 [-0.50, +0.50] |
 
-#### 两条纠错轨迹
+#### Two error correction trajectories
 
-- `hotpot-5a85ee635542994775f606b4` 比较两座湖哪一座更靠南。基座读到了两个湖的位置，终答为 Waterton Lake。两个选中种子都改答 Dal Lake，但生成的说明仍把两个地区的南北关系写反。
-- `hotpot-5ab58ee6554299488d4d99d6` 问《Not Another B Movie》中一名演员兼导演和制片人的出生日期。基座和种子 42 选了 James Vallo，终答称材料没有他的出生日期。种子 43 用 Joe Estevez 的职业和传记作匹配，答出 1946 年 2 月 13 日。
+- `hotpot-5a85ee635542994775f606b4` Compare which lake is further south. The base read the positions of the two lakes and gave the final answer as Waterton Lake. Both selected seeds changed the answer to Dal Lake, but the generated explanation still wrote the north-south relationship of the two regions in reverse.
+- `hotpot-5ab58ee6554299488d4d99d6` Ask for the birth date of an actor, director, and producer in the movie "Not Another B Movie." Base and seed 42 selected James Vallo, and the final answer stated that the material did not have his birth date. Seed 43 used Joe Estevez's profession and biography for matching, answering 1946 year 2 month 13 day.
 
-[基座轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-base.jsonl) · [种子 42 轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s42.jsonl) · [种子 43 轨迹](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s43.jsonl)
+[Base Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-base.jsonl) · [Seed 42 Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s42.jsonl) · [Seed 43 Trajectory](../outputs/step_dpo/targeted_nll/eval/fresh-b0.3-s43.jsonl)
 
 ```bash
 python3 -m scripts.compare_step_dpo_targeted_nll --metadata-only
 ```
 
-[冻结协议](../outputs/step_dpo/targeted_nll/protocol.json) · [逐题配对结果](../outputs/step_dpo/targeted_nll/comparison.json) · [偏好数据](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)
+[Frozen Agreement](../outputs/step_dpo/targeted_nll/protocol.json) · [Question-wise Pairing Results](../outputs/step_dpo/targeted_nll/comparison.json) · [Preference Data](../outputs/step_dpo/first_divergence/reviewed_preferences/manifest.json)
 
 <!-- targeted-fork-nll-end -->
 
-### 训练偏好标签的语义复核
+### Semantic Review of Preference Labels for Training
 
-从 20 道训练题查到的明确伪负例中，21 对出现在初版训练文件，22 对出现在此前的 377 对修订版。该计数只涉及已核对的题。典型情形包括把带州名的 `Dayton, Ohio` 与 `Dayton` 判成两个答案，以及从两款都采用 Phoenix Command 规则的游戏中只接受其中一款的发行年份。
+Of the confirmed false negatives found on 20 training questions, 21 pairs appeared in the initial training file and 22 in the previous 377-pair revision. The counts cover only the questions reviewed. Examples include treating `Dayton, Ohio` and `Dayton` as distinct answers, or accepting only one release year for two games that both used the Phoenix Command rules.
 
-新增两组训练采样分别对终答和第二跳查询从相同消息前缀完整采样四次，温度为 0.8。语义复核使用相同训练问题的全文检索观察，并结合两份判定提示和人工确认的排除记录。发布前重新执行选中的正负分支，确认正例答对、负例确有实质错误、两支均无工具协议错误。[人工排除记录](../outputs/step_dpo/semantic_preferences/manual_review.json) · [终答采样协议](../outputs/step_dpo/semantic_preferences/finish/protocol.json) · [第二跳采样协议](../outputs/step_dpo/semantic_preferences/second_hop/protocol.json)
+Two additional groups of training samples are generated by fully sampling four times from the same message prefix for the final answer and the second-hop query, with a temperature of 0.8. Semantic verification uses full-text retrieval observations from the same training questions, combined with two sets of judgment prompts and exclusion records confirmed by human verification. The selected positive and negative branches are re-executed before release to confirm that positive examples are answered correctly, negative examples indeed have substantial errors, and neither branch has tool protocol errors. [Human Exclusion Records](../outputs/step_dpo/semantic_preferences/manual_review.json) · [Final Answer Sampling Protocol](../outputs/step_dpo/semantic_preferences/finish/protocol.json) · [Second-Hop Sampling Protocol](../outputs/step_dpo/semantic_preferences/second_hop/protocol.json)
 
-对原训练集的第一批复核覆盖 309 道题、517 个去重后的负例答案。两份判定均认为实质错误且通过首轮人工排除清单的有 77 个，涉及 67 道题。每题最多保留三对后，初筛得到 129 对，其中终答 111 对、第二跳查询 18 对。补采从完整观察的贪心思考、标注支持文档产生的思考、高排名干扰文档产生的思考和无预填四个起点出发，并在同一个完整观察和温度 0.8 下继续采样。支持与干扰文档只用于提出思考前缀，回放与评分仍使用完整 BM25 观察。
+The first round of review on the original training set covers 309 questions and 517 deduplicated negative example answers. Both judgments consider 77 instances as substantial errors that pass the first round of manual exclusion list, involving 67 questions. After retaining at most three pairs per question, the initial screening yields 129 pairs, among which 111 pairs are final answers and 18 pairs are second-hop queries. Additional sampling is conducted from four starting points: greedy thinking from complete observations, thinking generated from annotation support documents, thinking generated from high-ranking interfering documents, and the no-prefill case, and continues sampling under the same complete observation and temperature 0.8. Support and interfering documents are only used to generate thinking prefixes, while replay and scoring still use the full BM25 observation.
 
-随后逐条检查了两份判定共同认定的错答和分歧案例。人工额外剔除 37 个答案变体及 7 道题意或参考答案与证据冲突的题，并根据观察中的原文确认 19 个实质错误。例子包括排除将 `Soul Asylum` 转写成 `Soul Asyla` 的表面错答，以及保留把 Damian Lillard 的出生日期从 7 月 15 日错写成 6 月 15 日的候选。应用每题最多三对的筛选后，原训练集该轮剩 95 对，覆盖 47 道题，含终答 76 对和第二跳查询 19 对。补采使用同一套审查标准。[当前逐答案判定](../outputs/step_dpo/semantic_preferences/agreement_provisional.jsonl) · [人工复核及证据](../outputs/step_dpo/semantic_preferences/manual_audit.json)
+Subsequently, the two judgments were checked item by item for common agreed wrong answers and divergent cases. Human annotators further excluded 37 answer variants and 7 questions where the question intent or reference answer conflicted with the evidence, and confirmed 19 substantive errors based on the original text. Examples include excluding surface-level wrong answers that transcribed `Soul Asylum` as `Soul Asyla`, and retaining candidate answers that incorrectly wrote Damian Lillard's birth date as 6 month 15 day instead of 7 month 15 day. After applying the filtering with a maximum of three preference pairs per question, the original training set for this round remained with 95 pairs, covering 47 questions, including 76 final answers and 19 second-hop queries. The additional sampling used the same review criteria. [Current answer-level judgment](../outputs/step_dpo/semantic_preferences/agreement_provisional.jsonl) · [Manual verification and evidence](../outputs/step_dpo/semantic_preferences/manual_audit.json)
 
-其中一题问谁创办了发行 The Strokes 首张专辑的唱片公司。文档显示首发在 2001 年、发行方为 RCA Records。参考答案指向的是 2003 年成立的 Shoplifter Records，因此该题整题退出训练候选。
+One question asked who founded the record label that released The Strokes' first album. The document shows the debut in 2001 year, with the issuer being RCA Records. The reference answer points to Shoplifter Records, which was established in 2003 year, so the entire question is excluded from training candidates.
 
-混合难度补采队列冻结了 325 对和 140 道独立题，含终答 315 对与第二跳 10 对。发布时重放了 500 条唯一分支，协议类样本为 0。325 对中有 9 对的正负两条动作都从完整消息前缀直接采样，有 251 对来自证据引导的思考前缀补采。该队列用于诊断补采样本的训练效果。完全直接采样的难题组另行训练和报告。[偏好数据清单](../outputs/step_dpo/semantic_preferences/expanded/manifest.json) · [人工复核依据](../outputs/step_dpo/semantic_preferences/expanded/manual_audit.json)
+The mixed difficulty re-sampling queue froze 325 pairs and 140 independent questions, including 315 pairs with final answers and 10 pairs with second-hop. At release, 500 unique branches were replayed, and protocol samples were 0. Among 325 pairs, 9 pairs had both positive and negative action samples directly sampled from the complete message prefix, and 251 pairs came from evidence-guided thinking prefix re-sampling. This queue is used to diagnose the training effectiveness of re-sampled samples. The completely directly sampled difficult group is trained and reported separately. [Preference Data List](../outputs/step_dpo/semantic_preferences/expanded/manifest.json) · [Manual Review Basis](../outputs/step_dpo/semantic_preferences/expanded/manual_audit.json)
 
-HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`、319 道 `medium` 和 88 道 `hard`。旧训练集的 382/500 中，`hard` 子集贡献 53/88。开发集 70 道问答和原 400 题中的 280 道问答全部标为 `hard`。另从 HotpotQA 训练分区冻结 500 道 `hard` 题，按 ID 和规范化题文排除既有训练、开发及评测题，继续使用同一全文 BM25 流程。[难度诊断](../outputs/step_dpo/hard_level/split_diagnostic.json) · [训练集清单](../outputs/step_dpo/hard_level/data/manifest.json)
+HotpotQA original difficulty labels show that the old 500 additional training questions contain 93 `easy`, 319 `medium`, and 88 `hard`. In the old training set 382/500, the `hard` subset contributes 53/88. The development set 70 questions and the original 400 questions' 280 questions are all labeled as `hard`. Additionally, 500 `hard` questions are frozen from the HotpotQA training partition, excluding existing training, development, and evaluation questions by ID and normalized question text, and continue to use the same full-text BM25 process. [Difficulty Diagnosis](../outputs/step_dpo/hard_level/split_diagnostic.json) · [Training Set List](../outputs/step_dpo/hard_level/data/manifest.json)
 
-基座在这 500 道难题上答对 318 道（63.6%）。按支持文档标题和参考答案词面检查，496 道题的首轮观察可进入终答分支采样。对这些题也在已生成动作的答案字段补采替代 token，以增加同一观察下可执行的答案对。[难题训练集贪心轨迹](../outputs/step_dpo/hard_level/seed_decisions.jsonl)
+The base answered 318 of the 500 hard questions correctly (63.6%). Based on supporting document titles and exact reference-answer wording, 496 first-turn observations qualified for final-answer branch sampling. Additional alternative tokens were sampled in the answer field of the generated action to increase the number of answer pairs that could be executed under the same observation. [Greedy trajectories on the hard training set](../outputs/step_dpo/hard_level/seed_decisions.jsonl)
 
-难题组首轮复核覆盖 294 道题和 504 个去重错答候选。人工剔除 42 个近拼写或表述不清的候选和 11 道有歧义或泄露答案的题，并依据原文确认 31 个实质错误。例如，Jacques Tourneur 生于 1904 年，比 Victor Salva 年长。以 1958 年作答是选错了人物。该轮筛选保留 84 对（终答 63 对、第二跳查询 21 对），覆盖 44 道题。[当前逐答案判定](../outputs/step_dpo/hard_level/semantic_review/agreement_provisional.jsonl) · [人工复核及证据](../outputs/step_dpo/hard_level/semantic_review/manual_audit.json)
+The first round of review for the difficult group covered 294 questions and 504 duplicate error answer candidates. Human reviewers removed 42 candidates with near spelling errors or unclear expressions and 11 questions with ambiguity or answer leakage, and confirmed 31 substantive errors based on the original text. For example, Jacques Tourneur was born in 1904, making him older than Victor Salva. Answering 1958 is selecting the wrong person. This round of screening retained 84 pairs (final answers 63 pairs, second-hop queries 21 pairs), covering 44 questions. [Current answer-by-answer judgment](../outputs/step_dpo/hard_level/semantic_review/agreement_provisional.jsonl) · [Manual review and evidence](../outputs/step_dpo/hard_level/semantic_review/manual_audit.json)
 
-难题组另做了证据引导的思考前缀补采。合并后有 361 道题和 726 个去重错答候选。两份语义判定连同继承的人工复核保留 214 对，涉及 100 道题，其中 43 对的两条动作都直接从相同消息前缀生成。[补采判定记录](../outputs/step_dpo/hard_level/semantic_review/expanded/agreement_provisional.jsonl)
+The difficult group also conducted evidence-guided thinking prefix supplementation. After merging, there are 361 questions and 726 duplicate wrong answer candidates. Two semantic judgments along with inherited manual rechecks retain 214 pairs, involving 100 questions, among which 43 pairs have both actions directly generated from the same message prefix. [Supplementary Judgment Records](../outputs/step_dpo/hard_level/semantic_review/expanded/agreement_provisional.jsonl)
 
-难题组另按独立种子复采完整单步动作。每轮对同一原始消息前缀以温度 0.8 各采四个候选。终答与第二跳查询各两轮，第二跳的后续终答统一使用贪心解码。每对偏好动作只在同一题、同一步和同一轮的候选中匹配。完整动作样本与预填思考的候选分别记录。正式语义复核训练的默认偏好损失使用完整单步动作，正动作 NLL 权重为 0.1。
+The difficult group re-samples complete single-step actions independently with a separate seed. In each round, four candidates are sampled for the same original message prefix with temperature 0.8. The final answer and the second-hop query each undergo two rounds, and the subsequent final answers after the second hop are uniformly generated using greedy decoding. Each pair of preference actions is matched only within the same question, same step, and same round candidates. Complete action samples and pre-filled thinking candidates are recorded separately. The default preference loss for formal semantic verification training uses complete single-step actions, with positive action NLL weight 0.1.
 
-第二跳查询两轮共生成 4,000 条动作。3,969 条通过查询和后续终答的完整回放，31 条因协议或生成结束条件被筛除。按 EM/F1 形成 220 个待语义复核的正负组合，统计在配对去重之前。
+The second hop query generated 4,000 actions across two rounds. 3,969 actions were filtered out due to protocol or generation termination conditions, while 31 actions passed through query and subsequent final answer replay. Forming 220 semantic review-ready positive-negative pairs based on EM/F1, before deduplication.
 
-470 道训练题在首轮查询台账中有可复采的第二跳观察，共有 961 个不同的全文文档顺序。先重放一次已执行的第二跳查询，保留重新排序的全文文档和其中的支持证据，再从这个共享观察生成四个完整终答。961 个观察的 3,844 条动作均通过回放，按 EM/F1 得到待语义复核的 340 个正负组合。额外两轮查询另外提供此前未出现的文档顺序。发布前重放前置查询和两条终答，检查实际文档顺序及答对标签。
+470 The training question has a second-hop observation that can be re-sampled in the first round query log, with a total of 961 different full-text document orders. First, replay the executed second-hop queries, preserving the re-ranked full-text documents and their supporting evidence, then generate four complete final answers from this shared observation. 961 observations have 3,844 actions that all pass replay, resulting in 340 positive-negative combinations awaiting semantic review according to EM/F1. Two additional rounds of queries provide previously unseen document orders. Before release, replay the pre-query and two final answers to check the actual document order and answer correctness label.
 
-完整动作样本先给不同题目分配名额，每题初始上限为五对。达到发布规模所需的最小上限会写入清单。训练时各道题的入选对总权重相同，降低同一事实生成多条轨迹带来的权重偏差。
+Full action samples first allocate slots to different questions, with an initial upper limit of five pairs per question. The minimum upper limit required to reach the release scale is written into the list. During training, the total weight of selected pairs for each question is the same, reducing weight bias caused by generating multiple trajectories for the same fact.
 
-正式数据集发布 309 对，覆盖 44 道独立题和 63 个已核实的错答。终答 203 对（65.7%），第二跳查询 106 对（34.3%）。全部正负动作来自相同前缀的同一批四候选，发布时重放 431 条唯一分支。协议类样本为 0，每题最多 11 对。其中 44 对使用同批中另一条会产生已核实错答的完整动作。统计以采样动作对为单位，44 道独立题反映实际题目覆盖度。[正式偏好数据](../outputs/step_dpo/preferences.jsonl) · [发布清单](../outputs/step_dpo/canonical_preference_manifest.json) · [语义判定及原文证据](../outputs/step_dpo/hard_level/semantic_review/complete/semantic_decisions.jsonl)
+Official dataset release 309, covering 44 independent questions and 63 verified incorrect answers. Final answer 203 pairs (65.7%), second-hop queries 106 pairs (34.3%). All positive and negative actions come from the same prefix of a batch of four candidates, and 431 unique branches are replayed at release. Protocol samples are 0, with a maximum of 11 pairs per question. Among them, 44 pairs use a complete action from another in the same batch that would produce a verified incorrect answer. Statistics are based on sampled action pairs, and 44 independent questions reflect the actual question coverage. [Formal Preference Data](../outputs/step_dpo/preferences.jsonl) · [Release List](../outputs/step_dpo/canonical_preference_manifest.json) · [Semantic Judgment and Original Evidence](../outputs/step_dpo/hard_level/semantic_review/complete/semantic_decisions.jsonl)
 
-| 正式数据中的决策 | 正分支 | 负分支 |
+| Decision in Formal Data | Positive branch | Negative branch |
 |---|---|---|
-| 终答。Ken Coomer 参与的最后一张 Wilco 专辑何时完成 | 答 `2001`，与同一观察中的完成年份一致 | 答 `2002`，误用了发行年份 |
-| 第二跳。Taylor Swift、Max Martin 和 Shellback 共同写了哪一首歌 | 查询 `"State of Grace" and "I Knew You Were Trouble" writers`，续答 `I Knew You Were Trouble` | 查询 `song written by Taylor Swift, Max Martin and Shellback`，续答 `State of Grace` |
+| Final answer: When was the last Wilco album that Ken Coomer worked on completed? | Answer `2001`, consistent with the completion year in the same observation | Answer `2002`, which is the release year |
+| Second jump. Which song was written by Taylor Swift, Max Martin, and Shellback together? | Query `"State of Grace" and "I Knew You Were Trouble" writers`, continue answering `I Knew You Were Trouble` | Query `song written by Taylor Swift, Max Martin and Shellback`, continue answering `State of Grace` |
 
-两条记录的标识为 `hotpot-5a7a37f05542994f819ef161:finish:1:2:complete-post-query-1` 和 `hotpot-5a8b30c45542995d1e6f1305:second_hop:3:1:original`。
+Two records are identified as `hotpot-5a7a37f05542994f819ef161:finish:1:2:complete-post-query-1` and `hotpot-5a8b30c45542995d1e6f1305:second_hop:3:1:original`.
 
-主评测沿用 278/400 的 `direct` 流程。控制器用题面完成一次全文 BM25 检索，模型基于该观察作答。该比较直接测量终答和算术链路，第二跳查询能力需要启用 `two-hop` 流程后单独评估。初版中，`two-hop` 基座为 280/400，β=0.3 两个种子为 280/400 和 278/400。[初版按推理流程划分的对照](../outputs/step_dpo/comparison.json)
+Main evaluation follows 278/400's `direct` process. The controller performs a full-text BM25 retrieval based on the question, and the model answers based on this observation. This comparison directly measures the final answer and arithmetic chain, and the second-hop query capability needs to be evaluated separately after enabling `two-hop` process. In the initial version, `two-hop` base is 280/400, β=0.3, with two seeds 280/400 and 278/400. [Initial version control divided by reasoning process](../outputs/step_dpo/comparison.json)
 
-### 答案保持约束在独立确认集上的两条纠错轨迹
+### The answer remains constrained to two error-correction trajectories on the independent validation set
 
-- `hotpot-5a7baae2554299042af8f794` 问 Gothard Wilhelm Butler 效命的国王在波兰的称呼。基座作答 `Władysław II Jagiełło`。两个 β=0.3 种子都先从 Butler 的传记确认他是 John II Casimir Vasa 的卫队队长，再从该国王的传记取出 `Jan Kazimierz`，与参考答案一致。
-- `hotpot-5ae1fc24554299492dc91bbd` 问 John Paesano 为 DreamWorks Dragons 创作的作品。基座把他的另一部作品 `The Maze Runner` 归到该系列。两个 β=0.3 种子都选出该系列的 `Dragons: Riders of Berk`，与参考答案一致。题面把作品称作电影，支持文档将 DreamWorks Dragons 描述为电视系列。
+- `hotpot-5a7baae2554299042af8f794` What was the title of the king for whom Gothard Wilhelm Butler served in Poland? Base answer `Władysław II Jagiełło`. Two β=0.3 seeds first confirmed from Butler's biography that he was the captain of the guard for John II Casimir Vasa, then extracted `Jan Kazimierz` from the biography of that king, matching the reference answer.
+- `hotpot-5ae1fc24554299492dc91bbd` Ask about the works John Paesano composed for DreamWorks Dragons. The base model attributes his other work `The Maze Runner` to this series. Both β=0.3 seeds selected the series `Dragons: Riders of Berk`, consistent with the reference answer. The question refers to the work as a movie, while the supporting document describes DreamWorks Dragons as a television series.
 
-[基座轨迹](../outputs/step_dpo/answer_retention/eval/fresh-base.jsonl) · [种子 42 轨迹](../outputs/step_dpo/answer_retention/eval/fresh-b0.3-s42.jsonl) · [种子 43 轨迹](../outputs/step_dpo/answer_retention/eval/fresh-b0.3-s43.jsonl)
+[Base Trajectory](../outputs/step_dpo/answer_retention/eval/fresh-base.jsonl) · [Seed 42 Trajectory](../outputs/step_dpo/answer_retention/eval/fresh-b0.3-s42.jsonl) · [Seed 43 Trajectory](../outputs/step_dpo/answer_retention/eval/fresh-b0.3-s43.jsonl)
 
-原 400 题上，两个 β=0.3 种子的共同修正都涉及参考答案的范围或写法。`Westchester County` 缩为 `Westchester`，`Golden Valley` 补为 `Golden Valley, Minnesota`，`hydrogenated fats` 缩为 `hydrogenated`。种子 42 另把 `Gloriana` 改成 `The Virgin Queen`，支持文档同时列出这两个别称。种子 43 唯一的丢分把 `Zack Snyder` 扩为 `Zack Snyder's 2004 remake`，支持文档确认这个描述。原表仍按冻结的 EM 判分。[种子 42 Holdout](../outputs/step_dpo/answer_retention/eval/holdout-b0.3-s42.jsonl) · [种子 43 Holdout](../outputs/step_dpo/answer_retention/eval/holdout-b0.3-s43.jsonl) · [种子 42 Confirmation](../outputs/step_dpo/answer_retention/eval/confirmation-b0.3-s42.jsonl) · [种子 43 Confirmation](../outputs/step_dpo/answer_retention/eval/confirmation-b0.3-s43.jsonl)
+On the original 400 question, the common corrections from two β=0.3 seeds both involve the scope or wording of the reference answer. `Westchester County` is reduced to `Westchester`, `Golden Valley` is supplemented to `Golden Valley, Minnesota`, and `hydrogenated fats` is reduced to `hydrogenated`. Seed 42 also changes `Gloriana` to `The Virgin Queen`, and the supporting document lists both alternative names. Seed 43 uniquely loses points by expanding `Zack Snyder` to `Zack Snyder's 2004 remake`, and the supporting document confirms this description. The original table still uses the frozen EM scoring. [Seed 42 Holdout](../outputs/step_dpo/answer_retention/eval/holdout-b0.3-s42.jsonl) · [Seed 43 Holdout](../outputs/step_dpo/answer_retention/eval/holdout-b0.3-s43.jsonl) · [Seed 42 Confirmation](../outputs/step_dpo/answer_retention/eval/confirmation-b0.3-s42.jsonl) · [Seed 43 Confirmation](../outputs/step_dpo/answer_retention/eval/confirmation-b0.3-s43.jsonl)
 
 <!-- step-dpo-answer-retention-start -->
 
-### 对基座已答对的终答加入保留约束
+### Add retention constraint to the final answer for the base model's already correct answers
 
-沿用 377 对偏好、292 道训练题。其中终答 352 对，第二跳查询 25 对。在 235 道基座已答对且正例与贪心动作完全一致的训练题上，逐 token 比较正确答案与最强替代 token 的 logit 差。参考差值封顶为 2，低于参考的部分乘以 0.5 纳入损失。其余训练数据和损失沿用上一轮。
+Following 377 for preferences, 292 training questions. Among them, the final answer 352 pairs, and the second hop query 25 pairs. On 235 base questions that have been answered correctly and where the positive example and greedy action are exactly the same, compare token by token the logit difference between the correct answer and the strongest alternative token. The reference difference cap is 2, and the part below the reference is multiplied by 0.5 and incorporated into the loss. The rest of the training data and loss follow the previous round.
 
-开发集选出 β=0.3。新确认集有 700 道 HotpotQA 和 300 道算术。原 400 题作为探索性复测。选中配置未通过新确认集上相对基座的两种子配对确认。
+Development set selects β=0.3. The newly confirmed set includes 700 HotpotQA and 300 arithmetic questions. The original 400 questions are used as exploratory retesting. Selected configurations were not confirmed by two sub-pairs relative to the baseline on the new confirmation set.
 
-相对基座，两个种子共同修正 11 道题，共同丢失 1 道题。
+Compared to the base, the two seeds jointly correct 11 questions and jointly lose 1 questions.
 
-链路成功同时要求答对和至少一次工具调用成功。错误率按题计算，配对区间使用 10,000 次分层 Bootstrap。
+Chain success requires both correct answering and at least one successful tool call. Error rate is calculated per question, and pairing intervals use 10,000 times stratified Bootstrap.
 
-| 新 1,000 题 | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New 1,000 Question | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 708/1000 (70.80%) | 70.80% | 82.18% | 58.29% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 712/1000 (71.20%) | 71.20% | 82.51% | 58.86% | 100.00% | 2.00 | 1.00 | 8 / 4 | +0.40 [-0.30, +1.10] |
@@ -651,7 +651,7 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | b0.3-s42 | 716/1000 (71.60%) | 71.60% | 82.91% | 59.43% | 100.00% | 2.00 | 1.00 | 13 / 5 | +0.80 [+0.00, +1.70] |
 | b0.3-s43 | 721/1000 (72.10%) | 72.10% | 83.06% | 60.14% | 100.00% | 2.00 | 1.00 | 14 / 1 | +1.30 [+0.60, +2.10] |
 
-| 新 1,000 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| New 1,000 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 29.20% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 28.80% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -662,7 +662,7 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | b0.3-s42 | 28.40% | 0.10% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 27.90% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-| 新确认集 HotpotQA 配对 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New Confirmation Set HotpotQA Pairs | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | base | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 8 / 4 | +0.57 [-0.43, +1.57] |
@@ -673,7 +673,7 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | b0.3-s42 | 13 / 5 | +1.14 [+0.00, +2.29] |
 | b0.3-s43 | 14 / 1 | +1.86 [+0.86, +3.00] |
 
-| 原 400 题探索性复测 | Holdout | Confirmation | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Holdout | Confirmation | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.60% | 56.43% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.68% | 56.43% | 100.00% | 2.00 | 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -682,7 +682,7 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | b0.3-s42 | 144/200 | 138/200 | 282/400 (70.50%) | 70.50% | 81.16% | 57.86% | 100.00% | 2.00 | 1.00 | 4 / 0 | +1.00 [+0.25, +2.00] |
 | b0.3-s43 | 142/200 | 138/200 | 280/400 (70.00%) | 70.00% | 80.49% | 57.14% | 100.00% | 2.00 | 1.00 | 3 / 1 | +0.50 [-0.50, +1.50] |
 
-| 原 400 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Original 400 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -691,18 +691,18 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | b0.3-s42 | 29.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 30.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-上一轮对照训练使用 β=0.3。β 相同的两次实验用于比较是否加入答案保留约束。
+The previous round of training used β=0.3. Two experiments with the same β were used to compare whether adding answer retention constraints made a difference.
 
-| 新确认集相对上一轮同种子模型 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New confirmation set relative to the previous round with the same seed model | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | b0.1-s42 | 4 / 2 | +0.20 [-0.30, +0.70] |
 | b0.1-s43 | 4 / 5 | -0.10 [-0.70, +0.50] |
 | b0.3-s42 | 3 / 6 | -0.30 [-0.90, +0.30] |
 | b0.3-s43 | 5 / 3 | +0.20 [-0.30, +0.80] |
 
-下表在已知正确的训练前缀上逐 token 评分。所有答案 token 排首位是一项局部训练指标。
+The table below scores token by token on the known correct prefix. Having all answer tokens ranked first is a local training metric.
 
-| 模型 | 所有答案 token 排首位 | 低于基座上限的 token |
+| Model | All answer tokens are placed first | tokens below the base upper limit |
 |---|---:|---:|
 | base | 235/235 | 0/1022 |
 | b0.3-s42 | 235/235 | 2/1022 |
@@ -710,46 +710,46 @@ HotpotQA 原始难度标签显示，旧 500 道额外训练题含 93 道 `easy`�
 | targeted-s42 | 235/235 | 1/1022 |
 | targeted-s43 | 235/235 | 2/1022 |
 
-#### 原 400 题的纠错轨迹
+#### Corrected Trajectory of 400 Question
 
 **hotpot-5adf72095542992d7e9f935d（holdout）** The New York, Westchester and Boston Railway has a terminus at the New York city in what county?
 
-参考答案为 **Westchester**。
+The reference answer is **Westchester**.
 
-- **base** 终答「Westchester County」，EM 0。检索「The New York, Westchester and Boston Railway has a terminus at the New York city in what county?」，排名前四为 New York, Westchester and Boston Railway、Quaker Ridge (NYW&amp;B station)、New York State Route 9A、Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester County"}」。
-- **seed42** 终答「Westchester」，EM 1。检索「The New York, Westchester and Boston Railway has a terminus at the New York city in what county?」，排名前四为 New York, Westchester and Boston Railway、Quaker Ridge (NYW&amp;B station)、New York State Route 9A、Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester"}」。
-- **seed43** 终答「Westchester」，EM 1。检索「The New York, Westchester and Boston Railway has a terminus at the New York city in what county?」，排名前四为 New York, Westchester and Boston Railway、Quaker Ridge (NYW&amp;B station)、New York State Route 9A、Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester"}」。
-- **trajectory** 终答「Westchester County」，EM 0。检索「The New York, Westchester and Boston Railway has a terminus at the New York city in what county?」，排名前四为 New York, Westchester and Boston Railway、Quaker Ridge (NYW&amp;B station)、New York State Route 9A、Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester County"}」。
+- **base** Final answer "Westchester County", EM 0. Retrieve "The New York, Westchester and Boston Railway has a terminus at the New York city in what county?" with top four results: New York, Westchester and Boston Railway, Quaker Ridge (NYW&B station), New York State Route 9A, Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester County"}」.
+- **seed42** Final Answer "Westchester", EM 1. Retrieve "The New York, Westchester and Boston Railway has a terminus at the New York city in what county?" with top four results: New York, Westchester and Boston Railway, Quaker Ridge (NYW&B station), New York State Route 9A, Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester"}」.
+- **seed43** Final Answer "Westchester", EM 1. Retrieval "The New York, Westchester and Boston Railway has a terminus at the New York city in what county?" Top four results are New York, Westchester and Boston Railway, Quaker Ridge (NYW&B station), New York State Route 9A, Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester"}」.
+- **trajectory** Final answer "Westchester County", EM 0. Retrieve "The New York, Westchester and Boston Railway has a terminus at the New York city in what county?" with top four results: New York, Westchester and Boston Railway, Quaker Ridge (NYW&B station), New York State Route 9A, Esplanade (Bronx) → 「{"thought":"The railway ran from the southernmost part of the South Bronx to Mount Vernon, which is in Westchester County.","action":"finish","answer":"Westchester County"}」.
 
 **hotpot-5ae057fd55429945ae959328（holdout）**  Robert Smith founded the multinational company headquartered in what city?
 
-参考答案为 **Golden Valley, Minnesota,**。
+The reference answer is **Golden Valley, Minnesota**.
 
-- **base** 终答「Golden Valley」，EM 0。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}」。
-- **seed42** 终答「Golden Valley, Minnesota」，EM 1。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}」。
-- **seed43** 终答「Golden Valley, Minnesota」，EM 1。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}」。
-- **trajectory** 终答「Golden Valley」，EM 0。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}」。
+- **base** Final answer "Golden Valley", EM 0. Retrieval "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}".
+- **seed42** Final Answer "Golden Valley, Minnesota" with EM 1. Retrieval for "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}".
+- **seed43** Final Answer "Golden Valley, Minnesota" with EM 1. Retrieval for "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}".
+- **trajectory** Final answer "Golden Valley", EM 0. Retrieval "Robert Smith founded the multinational company headquartered in what city?" top four are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}".
 
 
 ```bash
 python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 ```
 
-[冻结协议](../outputs/step_dpo/answer_retention/protocol.json) · [逐题配对结果](../outputs/step_dpo/answer_retention/comparison.json) · [案例完整轨迹](../outputs/step_dpo/answer_retention/improved_cases.json)
+[Frozen Agreement](../outputs/step_dpo/answer_retention/protocol.json) · [Question Pairing Results](../outputs/step_dpo/answer_retention/comparison.json) · [Case Complete Trajectory](../outputs/step_dpo/answer_retention/improved_cases.json)
 
 <!-- step-dpo-answer-retention-end -->
 
 <!-- step-dpo-semantic-mixed-start -->
 
-### 语义复核后的单步 DPO（原训练集重新筛选）
+### Step-level DPO (Original training set re-screening after semantic verification)
 
-训练题共 500 道。入选 325 对，覆盖 140 道题。其中终答 315 对，第二跳检索 10 对。其中 9 对的两侧都从完整消息前缀直接采样。选中分支共重放 500 条。所有样本均通过协议及答案评分复核。训练使用 Qwen3-8B、LoRA r=16、alpha=32、BF16、学习率 1e-5 和两轮训练，偏好损失对比同前缀的完整单步动作，正动作 NLL 权重为 0.1。对照 β=0.1 与 0.3，每组使用两个随机种子。
+There are 500 training questions. 325 preference pairs are selected, covering 140 questions. Among them, 315 pairs reach the final answer, and 10 pairs use second-stage retrieval. Among these, 9 pairs sample directly from the full message prefix on both sides. The selected branches replay 500 samples. All samples pass protocol and answer scoring verification. Training uses Qwen3-8B, LoRA r=16, alpha=32, BF16, learning rate 1e-5, and two training epochs. Preference loss compares with the same prefix of full single-step actions, with positive action NLL weight 0.1. As a control, β=0.1 and 0.3 are used, with two random seeds per group.
 
-开发集选出 β=0.1。独立确认集使用 700 道问答和 300 道算术。在独立确认集上，未获得两个种子配对区间下界均大于零的证据。
+Development set selects β=0.1. Independent validation set uses 700 question-answer pairs and 300 arithmetic problems. On the independent validation set, there is no evidence of lower bounds greater than zero for both seed pairings.
 
-原 400 题为探索性复测。链路成功要求答对且至少成功调用一次工具。错误占比以题为分母，置信区间由 10,000 次分层配对 Bootstrap 计算。
+Original 400 is exploratory retest. Chain success requires correct answer and at least one successful tool call. Error proportion uses the question as denominator, with confidence interval calculated by 10,000 times stratified paired Bootstrap.
 
-| 原 400 题探索性复测 | Holdout | Confirmation | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Holdout | Confirmation | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.60% | 56.43% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.68% | 56.43% | 100.00% | 2.00 | 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -758,7 +758,7 @@ python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 | b0.3-s42 | 141/200 | 138/200 | 279/400 (69.75%) | 69.75% | 80.74% | 56.79% | 100.00% | 2.00 | 1.00 | 4 / 3 | +0.25 [-1.00, +1.50] |
 | b0.3-s43 | 141/200 | 140/200 | 281/400 (70.25%) | 70.25% | 80.85% | 57.50% | 100.00% | 2.00 | 1.00 | 6 / 3 | +0.75 [-0.75, +2.25] |
 
-| 原 400 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Original 400 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -767,23 +767,23 @@ python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 | b0.3-s42 | 30.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 29.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-启用模型的第二跳查询后，仍使用原 400 题，配对基准为同一流程下的基座。
+After enabling the second-hop query of the model, the original 400 question is still used, with the baseline being the same process.
 
-| 两跳流程诊断 | Holdout | Confirmation | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Two-hop process diagnosis | Holdout | Confirmation | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 141/200 | 139/200 | 280/400 (70.00%) | 70.00% | 81.25% | 57.14% | 100.00% | 2.70 | 1.70 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 142/200 | 139/200 | 281/400 (70.25%) | 70.25% | 81.43% | 57.50% | 100.00% | 2.70 | 1.70 | 7 / 6 | +0.25 [-1.50, +2.00] |
 | b0.1-s42 | 143/200 | 142/200 | 285/400 (71.25%) | 71.25% | 82.18% | 58.93% | 100.00% | 2.70 | 1.70 | 12 / 7 | +1.25 [-0.75, +3.50] |
 | b0.1-s43 | 142/200 | 140/200 | 282/400 (70.50%) | 70.50% | 81.89% | 57.86% | 100.00% | 2.70 | 1.70 | 11 / 9 | +0.50 [-1.75, +2.75] |
 
-| 两跳流程诊断 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Two-hop process diagnosis | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 30.00% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 29.75% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.1-s42 | 28.75% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.1-s43 | 29.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-| 新 1,000 题 | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New 1,000 Question | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 732/1000 (73.20%) | 73.20% | 82.20% | 61.71% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 733/1000 (73.30%) | 73.30% | 82.25% | 61.86% | 100.00% | 2.00 | 1.00 | 5 / 4 | +0.10 [-0.50, +0.70] |
@@ -792,7 +792,7 @@ python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 | b0.3-s42 | 734/1000 (73.40%) | 73.40% | 82.24% | 62.00% | 100.00% | 2.00 | 1.00 | 13 / 11 | +0.20 [-0.70, +1.20] |
 | b0.3-s43 | 737/1000 (73.70%) | 73.70% | 82.43% | 62.43% | 100.00% | 2.00 | 1.00 | 15 / 10 | +0.50 [-0.50, +1.50] |
 
-| 新 1,000 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| New 1,000 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 26.80% | 0.20% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 26.70% | 0.20% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -801,7 +801,7 @@ python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 | b0.3-s42 | 26.60% | 0.30% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 26.30% | 0.30% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-| 新确认集 HotpotQA 配对 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New Confirmation Set HotpotQA Pairs | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | base | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 5 / 4 | +0.14 [-0.71, +1.00] |
@@ -810,55 +810,55 @@ python3 -m scripts.compare_step_dpo_answer_retention --metadata-only
 | b0.3-s42 | 13 / 11 | +0.29 [-1.00, +1.71] |
 | b0.3-s43 | 15 / 10 | +0.71 [-0.71, +2.14] |
 
-下表取训练最后 20 次优化更新的均值。对数概率的变化以冻结基座为参照。
+The table below shows the average of the last 20 optimization updates during training. The change in log probability is referenced against the frozen base.
 
-| 模型 | 正动作 NLL | 正动作 log 概率变化 | 负动作 log 概率变化 |
+| Model | Positive Action NLL | Log Probability Change of the Action | Negative Action Log Probability Change |
 |---|---:|---:|---:|
 | b0.1-s42 | 0.193 | -2.005 | -20.714 |
 | b0.1-s43 | 0.228 | -1.943 | -18.407 |
 | b0.3-s42 | 0.166 | -0.978 | -14.084 |
 | b0.3-s43 | 0.203 | -1.009 | -12.501 |
 
-#### 原 400 题的纠错轨迹
+#### Corrected Trajectory of 400 Question
 
 **hotpot-5ae394e05542990afbd1e18d（holdout）** "The Fixer" is a song from an album produced by who ?
 
-参考答案为 **Brendan O'Brien**。
+The reference answer is **Brendan O'Brien**.
 
-- **base** 终答「The text does not mention the producer of Backspacer.」，EM 0。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
-- **trajectory** 终答「The text does not mention the producer of Backspacer.」，EM 0。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
-- **seed42** 终答「Brendan O'Brien」，EM 1。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the album Backspacer, which is mentioned in the excerpt about the band Pearl Jam.","action":"finish","answer":"Brendan O'Brien"}」。
-- **seed43** 终答「Brendan O'Brien」，EM 1。检索「"The Fixer" is a song from an album produced by who ?」，排名前四为 The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from Pearl Jam's album Backspacer, which was produced by Brendan O'Brien.","action":"finish","answer":"Brendan O'Brien"}」。
+- **base** Final answer "The text does not mention the producer of Backspacer."，EM 0。Search "The Fixer" is a song from an album produced by who ?"，top four are The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
+- **trajectory** Final answer "The text does not mention the producer of Backspacer."，EM 0。Retrieve "The Fixer" is a song from an album produced by who ?"，top four are The Fixer (song)、Como Tu Mujer、Bigger Hands、Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the Backspacer album, which is Pearl Jam's ninth studio album. The text does not mention the producer of Backspacer.","action":"finish","answer":"The text does not mention the producer of Backspacer."}」。
+- **seed42** Final Answer "Brendan O'Brien", EM 1. Retrieve "The Fixer" is a song from an album produced by who ?", top four are The Fixer (song), Como Tu Mujer, Bigger Hands, Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from the album Backspacer, which is mentioned in the excerpt about the band Pearl Jam.","action":"finish","answer":"Brendan O'Brien"}」.
+- **seed43** Final Answer "Brendan O'Brien", EM 1. Retrieve "The Fixer" is a song from an album produced by who ?", top four are The Fixer (song), Como Tu Mujer, Bigger Hands, Owari no Hoshi no Love Song → 「{"thought":"The Fixer is from Pearl Jam's album Backspacer, which was produced by Brendan O'Brien.","action":"finish","answer":"Brendan O'Brien"}」.
 
 **hotpot-5aba902455429901930fa834（holdout）** Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"
 
-参考答案为 **Gene Serdena**。
+The reference answer is **Gene Serdena**.
 
-- **base** 终答「Michael Sheen and Laurence Fishburne are already listed, so no additional names are provided in the excerpt.」，EM 0。检索「Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"」，排名前四为 Passengers (2016 film)、The Gospel of Us、The Hunger Games (film)、Ant-Man and the Wasp → 「{"thought":"The excerpt mentions other actors in Passengers besides the listed ones.","action":"finish","answer":"Michael Sheen and Laurence Fishburne are already listed, so no additional names are provided in the excerpt."}」。
-- **trajectory** 终答「Michael Sheen and Laurence Fishburne are already listed, so the answer is no additional actors are mentioned.」，EM 0。检索「Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"」，排名前四为 Passengers (2016 film)、The Gospel of Us、The Hunger Games (film)、Ant-Man and the Wasp → 「{"thought":"The excerpt mentions other actors in 'Passengers' besides the listed ones.","action":"finish","answer":"Michael Sheen and Laurence Fishburne are already listed, so the answer is no additional actors are mentioned."}」。
-- **seed42** 终答「Gene Serdena」，EM 1。检索「Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"」，排名前四为 Passengers (2016 film)、The Gospel of Us、The Hunger Games (film)、Ant-Man and the Wasp → 「{"thought":"The excerpt mentions Gene Serdena as a set decorator nominated for an Academy Award for 'Passengers' but does not list any other actors.","action":"finish","answer":"Gene Serdena"}」。
-- **seed43** 终答「Gene Serdena」，EM 1。检索「Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"」，排名前四为 Passengers (2016 film)、The Gospel of Us、The Hunger Games (film)、Ant-Man and the Wasp → 「{"thought":"The excerpt mentions Gene Serdena as a set decorator nominated for an Academy Award for 'Passengers' but does not list any other actors.","action":"finish","answer":"Gene Serdena"}」。
+- **base** Final answer "Michael Sheen and Laurence Fishburne are already listed, so no additional names are provided in the excerpt."，EM 0。Search "Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"", top four are Passengers (2016 film), The Gospel of Us, The Hunger Games (film), Ant-Man and the Wasp → 「{"thought":"The excerpt mentions other actors in Passengers besides the listed ones.","action":"finish","answer":"Michael Sheen and Laurence Fishburne are already listed, so no additional names are provided in the excerpt."}」。
+- **trajectory** Final answer "Michael Sheen and Laurence Fishburne are already listed, so the answer is no additional actors are mentioned."，EM 0。Retrieve "Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"", top four are Passengers (2016 film), The Gospel of Us, The Hunger Games (film), Ant-Man and the Wasp → "{"thought":"The excerpt mentions other actors in 'Passengers' besides the listed ones.","action":"finish","answer":"Michael Sheen and Laurence Fishburne are already listed, so the answer is no additional actors are mentioned."}".
+- **seed42** Final Answer "Gene Serdena"，EM 1。Retrieval "Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?""，top four are Passengers (2016 film)、The Gospel of Us、The Hunger Games (film)、Ant-Man and the Wasp → 「{"thought":"The excerpt mentions Gene Serdena as a set decorator nominated for an Academy Award for 'Passengers' but does not list any other actors.","action":"finish","answer":"Gene Serdena"}」。
+- **seed43** Final Answer "Gene Serdena", EM 1. Retrieve "Besides Jennifer Lawrence, Chris Pratt, Michael Sheen, and Laurence Fishburne, who else acted in the movie, "Passengers?"", top four are Passengers (2016 film), The Gospel of Us, The Hunger Games (film), Ant-Man and the Wasp → "{"thought":"The excerpt mentions Gene Serdena as a set decorator nominated for an Academy Award for 'Passengers' but does not list any other actors.","action":"finish","answer":"Gene Serdena"}".
 
 
 ```bash
 python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 ```
 
-[冻结协议](../outputs/step_dpo/semantic_preferences/dpo/protocol.json) · [逐题统计](../outputs/step_dpo/semantic_preferences/dpo/comparison.json) · [完整轨迹](../outputs/step_dpo/semantic_preferences/dpo/improved_cases.json)
+[Frozen Protocol](../outputs/step_dpo/semantic_preferences/dpo/protocol.json) · [Question-wise Statistics](../outputs/step_dpo/semantic_preferences/dpo/comparison.json) · [Full Trajectory](../outputs/step_dpo/semantic_preferences/dpo/improved_cases.json)
 
 <!-- step-dpo-semantic-mixed-end -->
 
 <!-- step-dpo-semantic-hard-start -->
 
-### 语义复核后的单步 DPO（难题训练集）
+### Step-level DPO (Challenge Training Set) after Semantic Review
 
-训练题共 500 道。入选 309 对，覆盖 44 道题。其中终答 203 对，第二跳检索 106 对。其中 309 对的两侧都从完整消息前缀直接采样。选中分支共重放 431 条。所有样本均通过协议及答案评分复核。其中 44 对采用同组内会产生已核实错答的另一个不同动作，训练按题平衡总权重。训练使用 Qwen3-8B、LoRA r=16、alpha=32、BF16、学习率 1e-5 和两轮训练，偏好损失对比同前缀的完整单步动作，正动作 NLL 权重为 0.1。对照 β=0.1 与 0.3，每组使用两个随机种子。
+The training questions total 500. 309 pairs are selected, covering 44 questions. Among them, 203 pairs reach the final answer, and 106 pairs perform second-hop retrieval. Among them, 309 pairs sample directly from the full message prefix on both sides. A total of 431 selected branches are replayed. All samples pass protocol and answer scoring verification. Among them, 44 pairs use a different action within the same group that would generate a verified wrong answer, and training balances the total weight per question. Training uses Qwen3-8B, LoRA r=16, alpha=32, BF16, learning rate 1e-5, and two training epochs, with preference loss comparing against the same prefix of full single-step actions, with positive action NLL weight 0.1. The control uses β=0.1 and 0.3, with two random seeds per group.
 
-开发集选出 β=0.1。独立确认集使用 700 道问答和 300 道算术。在独立确认集上，未获得两个种子配对区间下界均大于零的证据。
+Development set selects β=0.1. Independent validation set uses 700 question-answer pairs and 300 arithmetic problems. On the independent validation set, there is no evidence of lower bounds greater than zero for both seed pairings.
 
-原 400 题为探索性复测。链路成功要求答对且至少成功调用一次工具。错误占比以题为分母，置信区间由 10,000 次分层配对 Bootstrap 计算。
+Original 400 is exploratory retest. Chain success requires correct answer and at least one successful tool call. Error proportion uses the question as denominator, with confidence interval calculated by 10,000 times stratified paired Bootstrap.
 
-| 原 400 题探索性复测 | Holdout | Confirmation | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Exploratory Re-test 400 | Holdout | Confirmation | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.60% | 56.43% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.68% | 56.43% | 100.00% | 2.00 | 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -867,7 +867,7 @@ python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 | b0.3-s42 | 141/200 | 137/200 | 278/400 (69.50%) | 69.50% | 80.71% | 56.43% | 100.00% | 2.00 | 1.00 | 2 / 2 | +0.00 [-1.00, +1.00] |
 | b0.3-s43 | 141/200 | 139/200 | 280/400 (70.00%) | 70.00% | 80.71% | 57.14% | 100.00% | 2.00 | 1.00 | 4 / 2 | +0.50 [-0.75, +1.75] |
 
-| 原 400 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Original 400 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -876,23 +876,23 @@ python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 | b0.3-s42 | 30.50% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 30.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-启用模型的第二跳查询后，仍使用原 400 题，配对基准为同一流程下的基座。
+After enabling the second-hop query of the model, the original 400 question is still used, with the baseline being the same process.
 
-| 两跳流程诊断 | Holdout | Confirmation | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Two-hop process diagnosis | Holdout | Confirmation | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 141/200 | 139/200 | 280/400 (70.00%) | 70.00% | 81.25% | 57.14% | 100.00% | 2.70 | 1.70 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 142/200 | 139/200 | 281/400 (70.25%) | 70.25% | 81.43% | 57.50% | 100.00% | 2.70 | 1.70 | 7 / 6 | +0.25 [-1.50, +2.00] |
 | b0.1-s42 | 142/200 | 139/200 | 281/400 (70.25%) | 70.25% | 81.75% | 57.50% | 100.00% | 2.70 | 1.70 | 4 / 3 | +0.25 [-1.00, +1.50] |
 | b0.1-s43 | 145/200 | 138/200 | 283/400 (70.75%) | 70.75% | 81.91% | 58.21% | 100.00% | 2.70 | 1.70 | 6 / 3 | +0.75 [-0.75, +2.25] |
 
-| 两跳流程诊断 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| Two-hop process diagnosis | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 30.00% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 29.75% | 0.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.1-s42 | 29.75% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.1-s43 | 29.25% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-| 新 1,000 题 | 成功 | EM | F1 | 问答 EM | 算术 EM | 平均步数 | 平均工具调用 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New 1,000 Question | Success | EM | F1 | Question Answering EM | Arithmetic EM | Average Steps | Average tool call | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | base | 722/1000 (72.20%) | 72.20% | 82.67% | 60.29% | 100.00% | 2.00 | 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 728/1000 (72.80%) | 72.80% | 82.94% | 61.14% | 100.00% | 2.00 | 1.00 | 9 / 3 | +0.60 [+0.00, +1.30] |
@@ -901,7 +901,7 @@ python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 | b0.3-s42 | 725/1000 (72.50%) | 72.50% | 82.66% | 60.71% | 100.00% | 2.00 | 1.00 | 7 / 4 | +0.30 [-0.30, +0.90] |
 | b0.3-s43 | 730/1000 (73.00%) | 73.00% | 83.20% | 61.43% | 100.00% | 2.00 | 1.00 | 8 / 0 | +0.80 [+0.30, +1.40] |
 
-| 新 1,000 题 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |
+| New 1,000 Question | Answered incorrectly or not answered | Invalid JSON | Tool Hallucination | Parameter error | Tool execution failed | Loop invocation | Exceeded step limit |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | base | 27.80% | 0.10% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | trajectory | 27.20% | 0.20% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
@@ -910,7 +910,7 @@ python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 | b0.3-s42 | 27.50% | 0.10% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 | b0.3-s43 | 27.00% | 0.20% | 0.00% | 0.00% | 0.00% | 0.00% | 0.00% |
 
-| 新确认集 HotpotQA 配对 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| New Confirmation Set HotpotQA Pairs | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|
 | base | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 9 / 3 | +0.86 [-0.14, +1.86] |
@@ -919,103 +919,103 @@ python3 -m scripts.compare_step_dpo_semantically_reviewed mixed --metadata-only
 | b0.3-s42 | 7 / 4 | +0.43 [-0.43, +1.43] |
 | b0.3-s43 | 8 / 0 | +1.14 [+0.43, +2.00] |
 
-下表取训练最后 20 次优化更新的均值。对数概率的变化以冻结基座为参照。
+The table below shows the average of the last 20 optimization updates during training. The change in log probability is referenced against the frozen base.
 
-| 模型 | 正动作 NLL | 正动作 log 概率变化 | 负动作 log 概率变化 |
+| Model | Positive Action NLL | Log Probability Change of the Action | Negative Action Log Probability Change |
 |---|---:|---:|---:|
 | b0.1-s42 | 0.093 | +0.099 | -0.351 |
 | b0.1-s43 | 0.097 | +0.129 | -0.317 |
 | b0.3-s42 | 0.093 | +0.103 | -0.242 |
 | b0.3-s43 | 0.097 | +0.127 | -0.317 |
 
-#### 原 400 题的纠错轨迹
+#### Corrected Trajectory of 400 Question
 
 **hotpot-5ae057fd55429945ae959328（holdout）**  Robert Smith founded the multinational company headquartered in what city?
 
-参考答案为 **Golden Valley, Minnesota,**。
+The reference answer is **Golden Valley, Minnesota**.
 
-- **base** 终答「Golden Valley」，EM 0。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}」。
-- **trajectory** 终答「Golden Valley」，EM 0。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}」。
-- **seed42** 终答「Golden Valley, Minnesota」，EM 1。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}」。
-- **seed43** 终答「Golden Valley, Minnesota」，EM 1。检索「 Robert Smith founded the multinational company headquartered in what city?」，排名前四为 Robert Smith (Illinois politician)、Corey Smith (artist)、Hyrum W. Smith、Equinix → 「{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}」。
+- **base** Final answer "Golden Valley", EM 0. Retrieval "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}".
+- **trajectory** Final answer "Golden Valley", EM 0. Retrieval "Robert Smith founded the multinational company headquartered in what city?" top four are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"The text states Robert Smith founded General Mills in 1856. The General Mills headquarters is in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley"}".
+- **seed42** Final Answer "Golden Valley, Minnesota" with EM 1. Retrieval for "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}".
+- **seed43** Final Answer "Golden Valley, Minnesota" with EM 1. Retrieval for "Robert Smith founded the multinational company headquartered in what city?" top four results are Robert Smith (Illinois politician), Corey Smith (artist), Hyrum W. Smith, Equinix → "{"thought":"Robert Smith founded General Mills, which is headquartered in Golden Valley, Minnesota.","action":"finish","answer":"Golden Valley, Minnesota"}".
 
 **hotpot-5a8f03855542997ba9cb3186（confirmation）** The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?
 
-参考答案为 **hydrogenated**。
+The reference answer is **hydrogenated**.
 
-- **base** 终答「hydrogenated fats」，EM 0。检索「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，排名前四为 The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated fats"}」。
-- **trajectory** 终答「hydrogenated」，EM 1。检索「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，排名前四为 The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}」。
-- **seed42** 终答「hydrogenated」，EM 1。检索「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，排名前四为 The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}」。
-- **seed43** 终答「hydrogenated」，EM 1。检索「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，排名前四为 The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}」。
+- **base** Final answer「hydrogenated fats」，EM 0。Retrieve「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，top four are The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated fats"}」。
+- **trajectory** Final answer "hydrogenated", EM 1. Retrieve "The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?" with top four results: The Collection at RiverPark, Whole Foods Market, Shun Fat Supermarket, WinCo Foods → "{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}".
+- **seed42** Final Answer「hydrogenated」，EM 1。Retrieval「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，top four are The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}」。
+- **seed43** Final Answer「hydrogenated」，EM 1。Retrieval「The Collection at RiverPark is anchored by Target and an American supermarket chain that features foods without what type of fat?」，top four are The Collection at RiverPark、Whole Foods Market、Shun Fat Supermarket、WinCo Foods → 「{"thought":"The Collection at RiverPark is anchored by Target and Whole Foods Market. Whole Foods Market features foods without hydrogenated fats.","action":"finish","answer":"hydrogenated"}」。
 
 
 ```bash
 python3 -m scripts.compare_step_dpo_semantically_reviewed hard --metadata-only
 ```
 
-[冻结协议](../outputs/step_dpo/hard_level/semantic_review/dpo/protocol.json) · [逐题统计](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [完整轨迹](../outputs/step_dpo/hard_level/semantic_review/dpo/improved_cases.json)
+[Frozen Protocol](../outputs/step_dpo/hard_level/semantic_review/dpo/protocol.json) · [Question-wise Statistics](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [Full Trajectory](../outputs/step_dpo/hard_level/semantic_review/dpo/improved_cases.json)
 
 <!-- step-dpo-semantic-hard-end -->
 
-#### 完整动作 DPO 的逐题诊断
+#### Per-Question Diagnosis of Full Action DPO
 
-开发集选中的 β=0.1 两个种子在原 400 题上共同修正 2 题。两题分别补出 `Golden Valley, Minnesota` 的州名，以及把 `hydrogenated fats` 缩为参考答案 `hydrogenated`。两组同时出现把 `Zack Snyder` 写成 `Zack Snyder's 2004 remake` 的 EM 回退。这几题仍按同一参考答案评分，案例中的事实和答案范围变化可以从轨迹直接核对。[原 400 题的逐题结果](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json)
+The selected β=0.1 two seeds jointly correct 400 questions on the original 2 question. Each question separately fills in `Golden Valley, Minnesota` state names, and reduces `hydrogenated fats` to the reference answer `hydrogenated`. Both groups simultaneously exhibit an EM regression by writing `Zack Snyder` as `Zack Snyder's 2004 remake`. These questions are still scored according to the same reference answer, and the factual changes and answer range variations in the examples can be directly verified from the trajectory. [Results of each question from the original 400 question](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json)
 
-按题核对基座首次成功检索的观察，原 400 题里答错的 122 道问答都返回了全部标注支持文档。其中 120 道为非是非题，规范化后的参考答案在这 120 道题的支持文档中都有连续词匹配。独立确认集答错的 278 道问答也全部返回了支持文档，274 道非是非题中 273 道有相同的词面覆盖。词面覆盖衡量证据进入观察的情况，串联证据和确定终答仍由模型完成。[原题基座统计](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [确认集基座轨迹](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-base.jsonl)
+Observations on the first successful retrieval of the base model for the original 400 question, where the 122 incorrect QA pairs all returned all annotated supporting documents. Among them, 120 were non-yes/no questions, and the normalized reference answers for these 120 questions all had continuous word matches in their supporting documents. The 278 incorrect QA pairs in the independent confirmation set also all returned supporting documents, with 273 out of 274 non-yes/no questions having identical word coverage. Word coverage measures the situation of evidence entering the observation, while linking evidence and determining the final answer are still completed by the model. [Original Question Base Statistics](../outputs/step_dpo/hard_level/semantic_review/dpo/comparison.json) · [Confirmation Set Base Trajectory](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-base.jsonl)
 
-1,000 题确认集也包含可核实的内容修正与回退。下列组别用题面发起同一次 BM25 检索，两种子在所列题目上给出相同终答。
+1,000 The confirmation set also includes verifiable content corrections and rollbacks. The following groups use the question text to initiate the same BM25 retrieval, and both subgroups provide the same final answer on the listed questions.
 
-| 已核对的问答 | 观测到的证据 | 基座终答 → 两个 Step-DPO 种子的终答 |
+| Verified Question-Answer Pair | Observed evidence | Base Final Answer → Final Answers from Two Step-DPO Seeds |
 |---|---|---|
-| Morrie Schwartz 生前葬礼的电影由谁执导 | `Living funeral` 将葬礼关联到 `Tuesdays with Morrie`，电影条目标出导演 Mick Jackson | Mitch Albom → Mick Jackson |
-| Champlain Canal 与 Warren County Canal 哪条更靠东 | 观察分别给出纽约州与俄亥俄州的位置 | 认为无法判断 → Champlain Canal |
-| 2013 年 6 Hours of Silverstone 的一位获胜者为哪家媒体解说 | `Allan McNish` 给出其解说工作为 BBC Formula One | BBC Formula One → Allan McNish |
+| Who directed the movie about Morrie Schwartz's funeral? | `Living funeral` Associate the funeral with `Tuesdays with Morrie`, the movie title credits list director Mick Jackson | Mitch Albom → Mick Jackson |
+| Which canal is further east, Champlain Canal or Warren County Canal? | Observe the locations of New York State and Ohio State respectively | Cannot determine → Champlain Canal |
+| 2013 year 6 Hours of Silverstone winner's media commentary for which outlet | `Allan McNish` Give its explanation as BBC Formula One | BBC Formula One → Allan McNish |
 
-原轨迹 DPO 在这三道题上也给出了与 Step-DPO 相同的终答。在训练动作上，两个选中种子的正例平均对数概率分别增加 0.099 和 0.129。给定 36 对复现基座错误的终答前缀时，两种子分别在 5 对和 6 对上把正确 token 排到首位。这 36 对来自 12 道训练题，合并重复后共有 21 个不同前缀，两种子分别在 3 个和 4 个前缀上把已核实的正分支 token 排首位。[基座确认集轨迹](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-base.jsonl) · [种子 42](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-b0.1-s42.jsonl) · [种子 43](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-b0.1-s43.jsonl)
+The original trajectory DPO also gives the same final answer as Step-DPO on these three questions. In terms of training actions, the average log probabilities of the selected seed positive examples increase by 0.099 and 0.129, respectively. Given 36 pairs of the final answer prefixes that reproduce the base model's errors, the two seeds respectively rank the correct token first on 5 pairs and 6 pairs. These 36 pairs come from 12 training questions, and after merging duplicates, there are 21 different prefixes in total, with the two seeds respectively ranking the verified positive branch token first on 3 and 4 prefixes. [Base Confirmation Set Trajectory](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-base.jsonl) · [Seed 42](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-b0.1-s42.jsonl) · [Seed 43](../outputs/step_dpo/hard_level/semantic_review/dpo/eval/fresh-b0.1-s43.jsonl)
 
-500 道难题中，基座贪心终答答错 182 道。完整动作采样执行过全部 500 道。在这 182 道错题中，50 道在完整动作采样记录中至少有一个无协议错误、EM 为 1 的分支，132 道没有这样的分支。最终训练集覆盖 15 道基座答错题和 29 道基座答对题。按题平衡权重可以降低重复分支的影响，实际用来学习纠错的题面仍然有限。[基座训练题动作](../outputs/step_dpo/hard_level/seed_decisions.jsonl) · [人工复核记录](../outputs/step_dpo/hard_level/semantic_review/complete/semantic_decisions.jsonl) · [偏好集](../outputs/step_dpo/preferences.jsonl)
+500 On the difficult questions, the base greedy final answer is wrong 182 questions. Complete action sampling has executed all 500 questions. Among these 182 wrong questions, 50 questions have at least one branch without protocol error and EM of 1 in the complete action sampling records, 132 questions do not have such branches. The final training set covers 15 base wrong answer questions and 29 base correct answer questions. Balancing the weights by question can reduce the impact of repeated branches, but the actual number of question texts used for learning correction is still limited. [Base Training Question Actions](../outputs/step_dpo/hard_level/seed_decisions.jsonl) · [Human Review Records](../outputs/step_dpo/hard_level/semantic_review/complete/semantic_decisions.jsonl) · [Preference Set](../outputs/step_dpo/preferences.jsonl)
 
-#### 追加实验的冻结设置
+#### Appendix Experiment Freezing Setup
 
-复查原始 token 后，36 对错误复现样本的首次分歧都在 `thought` 字段。追加两组实验。第一组对比首次分歧处的 token，并在这 36 对上增加定向正例监督。第二组保留各自的动作上下文，对终答的 `answer` 或第二跳的 `query` 字段计算偏好和正例 NLL。两组用同一批 309 对样本、两个 β 和两个种子。新确认集有 1,000 题，按 ID 和规范化题文与此前用过的各划分互斥。两组共享这批题和对照，组内 β 依据开发集确定，三种训练方法也按开发集的预定规则比较。[错误分歧监督协议](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/protocol.json) · [字段评分协议](../outputs/step_dpo/hard_level/semantic_review/dpo_fields/protocol.json) · [方法选择规则](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection_protocol.json)
+After rechecking the original tokens, 36 found that the first divergence in error reproduction samples was all in the `thought` field. Two additional experiments were conducted. The first group compared the tokens at the first divergence point and added directed positive example supervision on this 36 pair. The second group retained their respective action contexts and calculated preferences and positive example NLL for the `answer` of the final answer or the `query` field of the second hop. Both groups used the same batch of 309 samples, two β values, and two seeds. The newly confirmed set contains 1,000 questions, divided mutually exclusively by ID and normalized question text from those previously used. Both groups shared this set of questions and controls, with β values determined based on the development set, and the three training methods were also compared according to the predetermined rules of the development set. [Error Divergence Supervision Protocol](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/protocol.json) · [Field Scoring Protocol](../outputs/step_dpo/hard_level/semantic_review/dpo_fields/protocol.json) · [Method Selection Rules](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection_protocol.json)
 
-两种追加方法都选出 β=0.3。两种子在开发集的成功数合计分别为完整动作 150/200、定向分歧 152/200、字段评分 151/200，因此定向分歧进入主要确认比较。定向分歧在 21 个训练错答前缀上将已核实的正确 token 排到首位的次数为 3 和 5。同一评测对完整动作权重得到 3 和 4，局部贪心行为的变化很小。[开发集选择记录](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection.json) · [定向种子 42 的 token 检查](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/learned-forks-s42.json) · [定向种子 43 的 token 检查](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/learned-forks-s43.json)
+Both append methods selected β=0.3. The combined success counts on the development set for the two subs were respectively 150/200 for full action, 152/200 for directional divergence, and 151/200 for field score, thus directional divergence entered the main confirmation comparison. Directional divergence ranked the already verified correct tokens first on 21 training wrong answer prefixes, with 3 and 5 occurrences. The same evaluation pair gave 3 and 4 for full action weights, with little change in local greedy behavior. [Development set selection records](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection.json) · [Token check for directional seed 42](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/learned-forks-s42.json) · [Token check for directional seed 43](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/learned-forks-s43.json)
 
 <!-- matched-reviewed-methods-start -->
 
-### 追加实验的同题配对复盘
+### Paired review of follow-up experiments
 
-三种单步方法各自用开发集确定 β，再按两种子开发集表现提前确定比较口径。下面三种方法使用完全相同的确认题、基座、轨迹 DPO 和评测流程。原 400 题在此前已使用，配对区间按相同题目和划分计算。
+Three single-step methods each determine β using the development set, and the comparison criteria are established in advance based on the performance on two sub-development sets. The following three methods use exactly the same confirmation questions, base model, trajectory DPO, and evaluation process. The original 400 questions have been used previously, and the pairing intervals are calculated using the same questions and splits.
 
-| 模型 | 原 400 题成功 | 修正 / 丢失 | 净变化与 95% 区间（百分点） | 独立 1,000 题成功 | 修正 / 丢失 | 净变化与 95% 区间（百分点） |
+| Model | 400 question successfully answered | Correct / Lost | Net Change and 95% Interval (Percentage Points) | Independent 1,000 question success | Correct / Lost | Net Change and 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|
-| 改进版 ReAct | 278/400 | 0 / 0 | +0.00 [+0.00, +0.00] | 729/1000 | 0 / 0 | +0.00 [+0.00, +0.00] |
-| 轨迹 DPO | 278/400 | 3 / 3 | +0.00 [-1.25, +1.25] | 721/1000 | 4 / 12 | -0.80 [-1.60, -0.10] |
-| 完整动作 β=0.1，42 | 278/400 | 2 / 2 | +0.00 [-1.00, +1.00] | 727/1000 | 4 / 6 | -0.20 [-0.90, +0.40] |
-| 完整动作 β=0.1，43 | 280/400 | 3 / 1 | +0.50 [-0.50, +1.50] | 727/1000 | 4 / 6 | -0.20 [-0.80, +0.40] |
-| 定向分歧 β=0.3，42 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 727/1000 | 5 / 7 | -0.20 [-0.90, +0.50] |
-| 定向分歧 β=0.3，43 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 729/1000 | 5 / 5 | +0.00 [-0.60, +0.60] |
-| 字段评分 β=0.3，42 | 279/400 | 3 / 2 | +0.25 [-0.75, +1.50] | 727/1000 | 4 / 6 | -0.20 [-0.80, +0.40] |
-| 字段评分 β=0.3，43 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 729/1000 | 4 / 4 | +0.00 [-0.60, +0.60] |
+| Improved ReAct | 278/400 | 0 / 0 | +0.00 [+0.00, +0.00] | 729/1000 | 0 / 0 | +0.00 [+0.00, +0.00] |
+| Trajectory DPO | 278/400 | 3 / 3 | +0.00 [-1.25, +1.25] | 721/1000 | 4 / 12 | -0.80 [-1.60, -0.10] |
+| Complete action β=0.1, 42 | 278/400 | 2 / 2 | +0.00 [-1.00, +1.00] | 727/1000 | 4 / 6 | -0.20 [-0.90, +0.40] |
+| Complete action β=0.1, 43 | 280/400 | 3 / 1 | +0.50 [-0.50, +1.50] | 727/1000 | 4 / 6 | -0.20 [-0.80, +0.40] |
+| Directed divergence β=0.3, 42 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 727/1000 | 5 / 7 | -0.20 [-0.90, +0.50] |
+| Directed divergence β=0.3, 43 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 729/1000 | 5 / 5 | +0.00 [-0.60, +0.60] |
+| Field score β=0.3, 42 | 279/400 | 3 / 2 | +0.25 [-0.75, +1.50] | 727/1000 | 4 / 6 | -0.20 [-0.80, +0.40] |
+| Field score β=0.3, 43 | 279/400 | 2 / 1 | +0.25 [-0.50, +1.25] | 729/1000 | 4 / 4 | +0.00 [-0.60, +0.60] |
 
-开发集选出定向分歧。原 400 题未通过双种子配对区间下界大于零的标准，独立 1,000 题未通过该标准。方法内超参及跨方法排序均按冻结的开发集规则确定。[方法选择](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection.json) · [确认集共用对照](../outputs/step_dpo/hard_level/semantic_review/dpo_fields/shared_controls.json)
+Development set selects directional divergence. Original 400 questions did not pass the criterion of lower bound of paired interval being greater than zero, independent 1,000 questions also did not pass this criterion. Method internal hyperparameters and cross-method ranking are determined according to the frozen development set rules. [Method Selection](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/method_selection.json) · [Shared Control Set Confirmation](../outputs/step_dpo/hard_level/semantic_review/dpo_fields/shared_controls.json)
 
 <!-- matched-reviewed-methods-end -->
 
-追加复验以上表的开发集选定模型直接流程收尾。完整动作发布版的两组 β 消融和两跳诊断在前文给出。
+Append the re-validation of the development set selection model direct process completion. The complete action release version of two β ablation and two-hop diagnosis groups are given in the previous text.
 
-### 强制正确分支后的贪心续写
+### Greedy continuation after forced correct branch
 
-在正式偏好集里找到 36 对终答偏好，涉及 12 道训练题和 21 个不同的动作前缀。逐对重建 BM25 观察并比较完整消息，确认这 36 对的负分支从与基座相同的消息开始，且直到首次分歧 token 都复现基座路径。用冻结基座在相同历史下分别保留负分歧 token、替换为正分歧 token、保留正例到终答字段起始处，并以温度 0 生成剩余动作。最后一项直接回放此前通过复核的完整正动作。保留正例思考的条件未填入终答字段内容，思考文本本身可能已写出相关事实或答案。
+Find 36 preference pairs in the official preference set, involving 12 training questions and 21 different action prefixes. Reconstruct BM25 observations pairwise and compare full messages, confirming that the 36 pairs' negative branches start with the same message as the base and replicate the base path up to the first divergence token. With the frozen base, retain the negative divergence token under the same history, replace it with the positive divergence token, retain the positive example to the start of the final answer field, and generate the remaining actions with temperature 0. The last step directly replays the previously reviewed complete positive actions. The condition of retaining the positive example thinking is not filled into the final answer field content, as the thinking text itself may have already written relevant facts or answers.
 
-| 给基座的动作前缀 | 符合正式正例标准的配对 | 至少有一条正确续写的独立前缀 |
+| Action prefix for the base model | Pairs that meet the formal positive example standard | At least one correct continuation with an independent prefix |
 |---|---:|---:|
-| 保留原负分歧 token | 0/36 | 0/21 |
-| 只替换首次分歧 token | 27/36 | 16/21 |
-| 保留采样正例的思考 | 31/36 | 17/21 |
-| 回放完整采样正动作 | 36/36 | 21/21 |
+| Keep the original negative divergence token | 0/36 | 0/21 |
+| Replace only the first divergence token | 27/36 | 16/21 |
+| Retention of Sampling Positives Consideration | 31/36 | 17/21 |
+| Playback complete sampled positive actions | 36/36 | 21/21 |
 
-负分歧对照有 34/36 条复现原终答。另两条来自同一道题，终答发生变化，评分仍为错误。冻结基座在 36 对上的正负分歧 token 对数概率差中位数为 −1.125。定向训练使两个种子的中位数分别变为 −0.500 和 −0.750。在 16 个可以靠一个 token 恢复的前缀中，按同一前缀的全部缓存预测都选中可恢复 token 的口径，完整动作和定向训练的两个种子均只有 **3/16 和 4/16**。这说明已采到的部分纠错分支可以靠贪心续写走通，训练后仍很少成为首选。这些计数只描述 12 道训练题，主评测继续使用冻结的原始推理流程。[诊断协议](../outputs/step_dpo/hard_level/semantic_review/continuation_diagnostic/protocol.json) · [逐分支结果](../outputs/step_dpo/hard_level/semantic_review/continuation_diagnostic/comparison.json) · [冻结基座分歧概率](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/reference_logps.json)
+Negative divergence controls have 34/36 instances reproducing the original final answer. The other two come from the same question, with the final answer changing, yet still scored as incorrect. The median of the positive-negative divergence token pair probability differences in the frozen base on 36 is −1.125. Directed training makes the medians of the two seeds respectively become −0.500 and −0.750. Among 16 prefixes recoverable by a single token, under the criterion of selecting all cached predictions for the same prefix that can recover the token, both the complete action and directed training seeds only have **3/16 and 4/16**. This indicates that some already sampled error-correction branches can be traversed via greedy continuation, yet remain rarely preferred after training. These counts only describe 12 training questions, while the main evaluation continues to use the frozen original reasoning process. [Diagnosis Protocol](../outputs/step_dpo/hard_level/semantic_review/continuation_diagnostic/protocol.json) · [Branch-wise Results](../outputs/step_dpo/hard_level/semantic_review/continuation_diagnostic/comparison.json) · [Frozen Base Divergence Probability](../outputs/step_dpo/hard_level/semantic_review/dpo_targeted/reference_logps.json)
 
 ```bash
 python3 -m scripts.diagnose_step_dpo_continuations
@@ -1023,48 +1023,48 @@ python3 -m scripts.diagnose_step_dpo_continuations
 
 <!-- recovery-margin-dpo-start -->
 
-### 在训练回放确认的分歧处增加排名损失
+### Ranking loss at replay-verified divergences
 
-沿用正式发布的 309 对偏好。在已有首次分歧 DPO、正例 NLL 与答对样本保留约束上，对 27 对回放可纠错样本增加损失，使同一前缀下任一个经过回放验证的 token 至少领先其余词表 token 0.5 个 logit。额外损失系数为 4，β 固定为此前开发集选中的 0.3。
+The experiment uses the published 309 preference pairs and retains first-divergence DPO, chosen NLL, and the constraint for retaining correct answers. The added loss covers 27 replay-correctable pairs. Under each shared prefix, it pushes the highest-logit verified corrective token at least 0.5 logit above the highest-logit remaining token. The added loss has coefficient 4 and uses the previously selected β=0.3.
 
-| 模型 | 原 400 题成功 | EM | F1 | 平均步数 / 调用 | 修正 / 丢失 | 净变化与配对 95% 区间（百分点） | 纠错 token 首位 |
+| Model | 400 question successfully answered | EM | F1 | Average Steps / Calls | Correct / Lost | Net Change and Pair 95% Interval (Percentage Points) | Correct the first token |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 改进版 ReAct | 278/400 | 69.50% | 80.60% | 2.00 / 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] | — |
-| 轨迹 DPO | 278/400 | 69.50% | 80.68% | 2.00 / 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] | — |
+| Improved ReAct | 278/400 | 69.50% | 80.60% | 2.00 / 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] | — |
+| Trajectory DPO | 278/400 | 69.50% | 80.68% | 2.00 / 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] | — |
 | b0.3-s42 | 280/400 | 70.00% | 80.98% | 2.00 / 1.00 | 3 / 1 | +0.50 [-0.50, +1.50] | 4/16 |
 | b0.3-s43 | 277/400 | 69.25% | 80.56% | 2.00 / 1.00 | 1 / 2 | -0.25 [-1.25, +0.50] | 6/16 |
 
-上一版定向训练的两个种子在同一批前缀上分别为 3/16 和 4/16。两种子在开发集的答对数合计从 152/200 变为 151/200。
+The two seeds from the previous version of directed training had 3/16 and 4/16 respectively on the same prefix. The total number of correct answers on the development set changed from 152/200 to 151/200.
 
-原 400 题复测未达到独立确认的预设门槛。
+The 400 question retest did not reach the pre-set threshold for independent confirmation.
 
-[协议](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/protocol.json) · [完整统计与同种子对照](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/comparison.json)
+[Protocol](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/protocol.json) · [Complete Statistics and Same Seed Control](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/comparison.json)
 
-用原始提示重新贪心作答时，两个种子在这些训练错题上分别答对 4/12 和 5/12。该统计检查模型是否自然走到可修复的路径。[训练题直接回放](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/training_diagnostic.json)
+When greedily answering with the original prompt, the two seeds answered correctly 4/12 and 5/12 on these training errors. This statistic checks whether the model naturally proceeds to a fixable path. [Training Question Replay](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/training_diagnostic.json)
 
 <!-- recovery-margin-dpo-end -->
 
-逐题复核两个种子相对基座的成功状态变化，共涉及 5 道题。新增成功来自补出州名、把 `hydrogenated fats` 缩短为 `hydrogenated`，以及把 `Germany` 写成参考答案的 `German`。回退来自把 `Zack Snyder` 写成电影版本，以及把 `Marvel` 写成 `Marvel Comics`。这五题的基座和新模型使用了相同的关键事实。所有组的 JSON、工具幻觉、参数、执行、循环和超步数错误率均为 0。[holdout 种子 42 轨迹](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/eval/holdout-b0.3-s42.jsonl) · [confirmation 种子 43 轨迹](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/eval/confirmation-b0.3-s43.jsonl)
+Reviewing the success status changes of two seed relative baselines, involving 5 questions. New successes come from adding state names, shortening `hydrogenated fats` to `hydrogenated`, and writing `Germany` as the reference answer's `German`. Rollbacks come from writing `Zack Snyder` as the movie version and writing `Marvel` as `Marvel Comics`. The five questions' baselines and new models use the same key facts. All groups have the same JSON, tool hallucination, parameter, execution, loop, and step error rates of 0. [holdout seed 42 trajectory](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/eval/holdout-b0.3-s42.jsonl) · [confirmation seed 43 trajectory](../outputs/step_dpo/hard_level/semantic_review/dpo_recovery_margin/eval/confirmation-b0.3-s43.jsonl)
 
-### 在原偏好集未覆盖的基座错题上补采
+### Additional sampling on uncovered base errors
 
-在原 500 道训练题中按文件顺序冻结 167 道题。这些题的基座贪心终答未通过 EM、首次观察含支持证据，且题面未进入已发布的 309 对。使用两份冻结的监督 LoRA 各在同一套未改写的全文 BM25 提示下采 4 条完整动作，温度 0.8、top-p 0.98。两份 LoRA 的训练示范来自另一份 HotpotQA 训练划分，经 ID 和规范化题文核对与这批难题互斥。生成新的动作时，模型获取题面与原 BM25 观察。[单轮监督采样协议](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised/protocol.json) · [两轮监督采样协议](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised-intensive/protocol.json)
+In the original 500 training questions, freeze 167 questions in file order. These questions have base greedy final answers that did not pass EM, first observations contain supporting evidence, and the question texts are not in the already published 309 pairs. Use two frozen supervision LoRAs to sample 4 complete actions under the same unmodified full BM25 prompt, temperature 0.8, top-p 0.98. The training examples for both LoRAs come from another HotpotQA training split, verified for mutual exclusivity through ID and normalized question-text matching with this set of difficult questions. When generating new actions, the model receives the question text and original BM25 observation. [Single-round supervision sampling protocol](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised/protocol.json) · [Two-round supervision sampling protocol](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/supervised-intensive/protocol.json)
 
-此前三路基座直接采样合计在其中 22 道题产生过合格正动作。两路监督模型分别在 42 道和 51 道题产生正动作，合并有 60 道，其中 41 道在上述基座记录中没有合格正例。58 道题有原评分下的正负动作。继承原有歧义排除并过滤表面差异后，复核池含 35 道题和 52 个独立错答提案。比如早期核查的演员题可以串起人物关系，题干把角色的亲属关系写成演员本人的关系，按原有歧义规范排除。[补采统计和数据指纹](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/review_protocol.json) · [复核提案](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/review_questions.jsonl)
+Previously, three base models directly sampled and generated valid positive actions on 22 questions. Two supervised models generated positive actions on 42 and 51 questions respectively, resulting in a total of 60 questions, among which 41 questions did not have valid positive examples in the aforementioned base model records. 58 questions had positive and negative actions under the original scoring. After inheriting the original ambiguity resolution and filtering surface differences, the review pool contains 35 questions and 52 independent incorrect answer proposals. For example, early-verified actor questions can link character relationships, where the question stem writes the character's family relationship as the actor's own relationship, which is excluded according to the original ambiguity guidelines. [Complementary Sampling Statistics and Data Fingerprint](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/review_protocol.json) · [Review Proposals](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/review_questions.jsonl)
 
-原文支持四道新增事实纠错，每道保留 1 对。四个负分支均复现基座错答，正负动作共 8 条已重放并通过协议及评分检查。实例包括将 `Grendel` 改为题目所问的相似水灵 `Grindylow`，以及用两部电影的年份判断 `Planes` 上映较晚。候选版共 **313 对、48 道独立题**，其中终答 207 对、第二跳 106 对。正式发布版与此次数据加量对照分别保留，以便复算原 309 对实验。[人工证据和判定](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/manual_confirmations.json) · [新增样本清单](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/manifest.json) · [313 对候选偏好](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/preferences.jsonl)
+The original supports four new fact correction tasks, each retaining 1 pairs. All four negative branches reproduce the base model's incorrect answers, and the total of positive and negative actions, 8 pairs, have been replayed and passed protocol and scoring checks. Examples include changing `Grendel` to the similar water-spirit `Grindylow` asked in the question, and determining which `Planes` was released later based on the years of two movies. The candidate version includes **313 pairs, 48 independent questions**, among which the final answer 207 pairs and the second hop 106 pairs. The official release version and this data increase version are kept separately for recalculating the original 309 pairs of experiments. [Artificial Evidence and Judgment](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/manual_confirmations.json) · [New Sample List](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/manifest.json) · [313 Candidate Preferences](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/preferences.jsonl)
 
-此前三路基座直接采样在这四道题上均未生成合格正例。四对新增样本占按题平衡后总训练权重的 8.33%，均复现相同的基座错答文本。在正负样本的首次分歧位置，与基座实际贪心 token 路径精确一致的有 0 对。这一轮测试的是完整动作偏好能否迁移到基座的自然解码路径。[训练权重](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/weights.json) · [基座的训练题记录](../outputs/step_dpo/hard_level/seed_decisions.jsonl)
+Previously, three base models directly sampled and generated no valid positive examples on these four questions. The four newly added samples account for 8.33% of the total training weight after balancing by question, and all reproduce the same base model incorrect answer texts. At the first divergence point between positive and negative samples, there are 0 pairs that exactly match the base model's actual greedy token path. This round tests whether the complete action preference can be transferred to the base model's natural decoding path. [Training Weight](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/weights.json) · [Base Model's Training Question Records](../outputs/step_dpo/hard_level/seed_decisions.jsonl)
 
-313 对模型的两个种子均完成 80 次优化步。用原始提示贪心复答时，两个种子都给出了与基座完全相同的四个错答。这四对新增偏好的正动作可在采样时出现，训练后自然解码仍沿用原错答。[种子 42 的复答轨迹](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/added-training-b0.1-s42.jsonl) · [种子 43 的复答轨迹](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/added-training-b0.1-s43.jsonl)
+Both seeds trained on 313 pairs completed 80 optimization steps. With the original prompts and greedy decoding, both repeated the base model’s four incorrect answers exactly. The chosen actions for the four added pairs occurred in sampling, but free decoding after training still reproduced the original errors. [Seed 42 retest trajectories](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/added-training-b0.1-s42.jsonl) · [Seed 43 retest trajectories](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/added-training-b0.1-s43.jsonl)
 
 <!-- coverage-step-dpo-start -->
 
-#### 新增内容纠错偏好后的原题复测
+#### Retest of the original question after adding content correction preferences
 
-固定此前在开发集选出的 β=0.1。两种子均沿用完整动作 DPO、正例 NLL 0.1、学习率 1e-5、两轮和按题平衡的训练权重。
+Fix the β selected previously on the development set 0.1. Both subtasks use the full action DPO, positive example NLL 0.1, learning rate 1e-5, two rounds and per-question balanced training weights.
 
-| 模型 | 成功 | EM | F1 | 平均步数 / 调用 | 修正 / 丢失 | 净变化与配对 95% 区间（百分点） |
+| Model | Success | EM | F1 | Average Steps / Calls | Correct / Lost | Net Change and Pair 95% Interval (Percentage Points) |
 |---|---:|---:|---:|---:|---:|---:|
 | base | 278/400 | 69.50% | 80.60% | 2.00 / 1.00 | 0 / 0 | +0.00 [+0.00, +0.00] |
 | trajectory | 278/400 | 69.50% | 80.68% | 2.00 / 1.00 | 3 / 3 | +0.00 [-1.25, +1.25] |
@@ -1073,21 +1073,21 @@ python3 -m scripts.diagnose_step_dpo_continuations
 | original-s43 | 280/400 | 70.00% | 80.71% | 2.00 / 1.00 | 3 / 1 | +0.50 [-0.50, +1.50] |
 | b0.1-s43 | 281/400 | 70.25% | 81.23% | 2.00 / 1.00 | 4 / 1 | +0.75 [-0.25, +2.00] |
 
-用原提示直接复答 4 道新增基座错题，两个模型分别答对 0/4 和 0/4。
-两种子未共同达到独立确认门槛。
-[完整结果](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · [训练协议](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/protocol.json)
+Use the original prompt to directly answer 4 new base error questions, with the two models answering correctly 0/4 and 0/4 respectively.
+The two subs have not jointly reached the independent confirmation threshold.
+[Complete Results](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · [Training Protocol](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/protocol.json)
 
 <!-- coverage-step-dpo-end -->
 
-和同种子的 309 对模型逐题配对后，种子 42 的成功题完全一致。种子 43 修正 2 道并丢失 1 道，净变化 +0.25 个百分点，配对 95% 区间为 −0.50 至 +1.25。修正包括把同为伊丽莎白一世别名的 `Gloriana` 换成参考用语 `The Virgin Queen`，以及 `Germany` 到 `German`。回退发生在靴子材质题，终答从 `sheepskin` 扩为 `sheepskin and Merino Wool`。表中各组的工具及协议错误率均为 0。[逐题对照](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · [种子 43 的 holdout 轨迹](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/holdout-b0.1-s43.jsonl)
+With the same seed 309, the successful questions of seed 42 are completely consistent. Seed 43 corrected 2 and lost 1, resulting in a net change of +0.25 percentage points, with a pairing interval of −0.50 to +1.25 for 95%. Corrections included replacing `Gloriana`, an alias of Elizabeth I, with the reference term `The Virgin Queen`, as well as `Germany` to `German`. A rollback occurred in the boot material question, expanding the final answer from `sheepskin` to `sheepskin and Merino Wool`. The tool and protocol error rates for each group in the table are all 0. [Question-by-question comparison](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/comparison.json) · [Holdout trajectory of seed 43](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/dpo/eval/holdout-b0.1-s43.jsonl)
 
 <!-- coverage-decision-start -->
 
-#### 新增四道题的完整动作概率与实际贪心分歧
+#### Complete action probabilities and actual greedy divergences for four new questions
 
-在相同的全文 BM25 提示下，对采样正动作、采样负动作、基座原贪心动作做逐 token 评分。从正动作与基座原贪心动作首次不同的位置读取正 token 的排名，并回放干预后剩余的动作。只保留首次分歧时，强制给出正例到该 token 为止。保留思考时，强制给出正例到终答字段开头，终答由各模型自行生成。
+Under the same full BM25 prompt, score each token for sampled positive actions, sampled negative actions, and the base original greedy action. Read the ranking of the positive token from the first position where the positive action diverges from the base original greedy action, and replay the intervened remaining actions. Only retain the positive example up to the token where the first divergence occurs. When retaining thinking, force the positive example up to the start of the final answer field, and the final answer is generated independently by each model.
 
-| 模型 | 对照 | 正动作对数概率变化中位数 | 正动作对采样负动作的对数概率差变化 | 正动作对原贪心动作的对数概率差变化 | 正 token 首位 | 自由 / 首次分歧 / 思考后答对 |
+| Model | Compare | Median of Log Probability Changes in Action Pairs | Log probability difference between the positive action and the sampled negative action | Log Probability Difference Between the Correct Action and the Greedy Action | First token position | Free / First Divergence / Answer Correct After Thinking |
 |---|---|---:|---:|---:|---:|---:|
 | base | base | +0.00 | +0.00 | +0.00 | 0/4 | 0 / 0 / 3 |
 | 309-s42 | base | +0.43 | +0.33 | +0.17 | 0/4 | 0 / 0 / 3 |
@@ -1095,25 +1095,25 @@ python3 -m scripts.diagnose_step_dpo_continuations
 | 313-s42 | 309-s42 | +0.30 | +1.45 | +0.21 | 0/4 | 0 / 0 / 3 |
 | 313-s43 | 309-s43 | +1.74 | +1.97 | +1.96 | 1/4 | 0 / 0 / 3 |
 
-对照使用相同种子的 309 对模型或冻结基座。[逐题概率、首位 token 与续写结果](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/comparison.json)
+Compare using the same seed 309 for the model or frozen base. [Per-question probability, first token, and continuation results](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/comparison.json)
 
-从真实分歧位置逐 token 增加正例思考的前缀，冻结基座最早在额外预填 12、6、13 个 token 后答对三道题。第四道题在终答字段开始前的各个长度上均答错。预填文本包含候选思考，结果衡量人工干预下的续写能力。[逐长度回放](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/prefix-sweep.json)
+Adding positive examples as prefixes token by token from the position of the first divergence, freezing the base model earliest after filling in 12, 6, 13 tokens extra and answering three questions correctly. The fourth question is answered incorrectly at all lengths before the final answer field. The filled-in text includes candidate thinking, and the result measures the model's ability to continue writing under human intervention. [Length-wise replay](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/prefix-sweep.json)
 
 <!-- coverage-decision-end -->
 
-新增样本训练后，两个种子的正动作对数概率中位数分别上移 0.30 和 1.74。它们相对采样负动作的优势分别增加 1.45 和 1.97。两种子在真正贪心分歧处把正 token 排到首位的题数是 0 和 1。唯一首位案例是两部电影的上映先后。强制给出这个 token 时，模型后续仍答成上映较早的电影。四道题都需要后续动作内容才能走到正确答案。[模型概率和回放轨迹](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/313-s43.json)
+After adding new samples for training, the median of the positive action log probabilities for the two seeds increased by 0.30 and 1.74, respectively. Their relative advantage over negative actions in sampling increased by 1.45 and 1.97. The number of questions where the positive token was ranked first at the true greedy divergence for the two seeds is 0 and 1. The only case where the token was first was the release order of two movies. When forced to give this token, the model still answered with the movie released earlier in the subsequent steps. Four questions require subsequent action content to reach the correct answer. [Model Probability and Replay Trajectory](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/313-s43.json)
 
-#### 新增正例的思考证据复核
+#### Thought Evidence Recheck for Adding Positive Examples
 
-四个新增正动作都通过原来的终答和协议标准。额外查对思考内容时，发现一条正例声称 Heller 处理了第十四修正案。其观察明确说判决未处理相关条款是否对各州适用的问题。这是三道通过前缀干预答对的题之一。其余三条新增思考的关键事实都能在原观察中找到依据。以上判断只依据训练记录中的检索文段。[四条正例及其证据](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/positive_rationale_review.json)
+Four newly added positive actions all pass through the original final answer and protocol standards. During additional verification of the thinking content, one positive example was found claiming that Heller addressed the Fourteenth Amendment. Its observation clearly states that the decision did not address the question of whether the relevant provisions apply to the states. This is one of the three questions that were correctly answered before prefix intervention. The key facts of the remaining three new thinking steps can all be found supported in the original observations. The above judgment is based solely on the retrieval passages in the training records. [Four positive examples and their evidence](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/decision_diagnostic/positive_rationale_review.json)
 
-移除这条思考缺乏支持的正例后，供后续训练的候选版为 **312 对、47 道题**，含 206 对终答和 106 对第二跳检索。该版本沿用原来复核过的 309 对与 3 对新增样本。本次概率和配对结果仍对应实际训练过的 313 对模型。[312 对候选集版本清单](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/rationale_reviewed/manifest.json) · [候选偏好文件](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/rationale_reviewed/preferences.jsonl)
+After removing this unsupported positive example, the candidate version for subsequent training is **312 correct, 47 questions**, containing 206 pairs of final answers and 106 pairs of second-hop retrieval. This version retains the originally reviewed 309 pairs and 3 newly added pairs. The probability and pairing results still correspond to the actually trained 313 pairs of models. [312 Candidate set version list](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/rationale_reviewed/manifest.json) · [Candidate preference file](../outputs/step_dpo/hard_level/semantic_review/coverage_sampling/rationale_reviewed/preferences.jsonl)
 
-#### 既有正例的思考证据复核
+#### Rechecking the evidence for positive examples
 
-对 312 对、47 道训练题的候选数据去重后，得到 222 个正动作。逐个验证用于复核的文段原文存在于该动作采样的观察中。冻结的 Qwen3-8B 用两种提示和排序分别筛查。两轮各完成 47 次生成，其中分别有 14 次和 6 次未产生有效审查格式。合并有效输出后，66 个动作进入人工核查，涉及 27 道题、104 对偏好。筛查误报较多，例如，把证据直接支持的 Saki 出生日期标成冲突。该筛查只记录有证据确认的问题，无法估计其漏报率。[范围和摘要](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/protocol.json) · [筛查统计](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/shortlist_stats.json)
+After deduplication of the candidate data for 312 pairs and 47 training questions, we obtained 222 positive actions. Each text segment used for verification was checked to confirm its existence in the observation of the action sampling. The frozen Qwen3-8B was screened using two prompts and sorting. Two rounds of generation were completed, with 47 generations each, among which 14 and 6 times respectively failed to produce valid review formats. After merging valid outputs, 66 actions entered manual verification, involving 27 questions and 104 preference pairs. The screening had many false positives, for example, marking the birth date of Saki directly supported by evidence as conflicting. This screening only records issues confirmed by evidence and cannot estimate its false negative rate. [Scope and Summary](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/protocol.json) · [Screening Statistics](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/shortlist_stats.json)
 
-确认一个正动作的思考没有支持其终答。题目问 Faxe 和 Heineken 共同在哪个国家酿造。正例思考把两者分别归到丹麦和荷兰，终答却填丹麦。观察中的 Royal Unibrew 文段明确说明该公司也在丹麦酿造 Heineken，这是这个终答需要的证据。同一思考因对应三个负动作而出现在三对偏好里。原前缀的同组采样无可用替代正动作，移除这三对。得到 **309 对、46 道题** 的候选版，含 203 对终答和 106 对第二跳。正式评测所用的数据仍可通过原路径回放，本次候选数据未训练、未做测试集评测。[人工核查凭据](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manual_review.json) · [数据版本清单](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manifest.json)
+A thought with a positive action lacks support for its final answer. The question asks in which country Faxe and Heineken are both brewed. The positive example thought assigns Faxe to Denmark and Heineken to the Netherlands, but the final answer is Denmark. The observed text about Royal Unibrew clearly states that the company also brews Heineken in Denmark, which is the evidence needed for this final answer. The same thought appears in three negative action pairs due to corresponding to three negative actions. The original prefix's same group sampling has no available alternative to the positive action, so these three pairs are removed. We obtain **309 pairs, 46 questions** as the candidate version, containing 203 pairs of final answers and 106 pairs of second hops. The official evaluation data can still be replayed through the original path, and this candidate data has not been trained or evaluated on the test set. [Manual verification evidence](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manual_review.json) · [Data version list](../outputs/step_dpo/hard_level/semantic_review/positive_reasoning/manifest.json)
 
 ```bash
 python3 -m scripts.audit_positive_reasoning --shortlist

@@ -199,31 +199,31 @@ def report_diagnosis(result):
     train = result["training"]
     oracle_train = train["oracle"]
     evidence = result["evidence_ranker_development"]["support_documents_in_top_two"]
-    labels = {"all_documents": "BM25 全文，原顺序", "oracle": "只读标注支持文档（诊断）",
-              "oracle-sentences": "只读标注支持句（诊断）", "bm25-top2": "只读 BM25 前两篇",
-              "learned-top2": "只读训练集排序器选出的两篇", "learned-first": "排序器选出的两篇优先，保留全文",
-              "native": "BM25 全文，启用 Qwen 原生思考"}
-    lines = [START, "", "### 问答错误诊断与证据排序对照", "",
-             f"500 道训练题中，贪心基座答错 {train['greedy_errors']} 道。"
-             f"其中 {train['evidence_seen']} 道已满足支持文档与答案可见检查。"
-             f"六份采样台账合并后，{train['sampled_valid_positive']} 道错题产生过符合原条件的正例。"
-             f"只读标注支持文档时，基座在这些错题中答对 {oracle_train['correct']} 道，"
-             f"其中 {oracle_train['correct_without_a_prior_sampled_positive']} 道此前没有采到过合格正例。", "",
-             "公开的 HotpotQA 支持标签只用于证据诊断和在训练题上训练文档排序器。"
-             f"在 70 道问答开发题上，BM25 前两篇同时命中两份支持文档的题有 {evidence['bm25']['2']} 道，"
-             f"排序器选出的两篇同时命中 {evidence['learned']['2']} 道。"
-             "全部答对数沿用原 EM 规则和观察答案补全。原生思考组增加到 1024 个生成 token。"
-             "开发集用于探索，数字只描述这批题的表现。", "",
-             "开发轨迹里也有同一实体因写法不同而算错的例子，例如 `Marks & Spencer` 对 `Marks and Spencer plc`，"
-             "以及 `Yoruba people` 对 `The Yoruba`。这些题仍按冻结参考答案计分。", "",
-             "| 读文档方式 | 答对数 | 修正 / 丢失 | 净变化 95% 区间（百分点） |", "|---|---:|---:|---:|"]
+    labels = {"all_documents": "BM25 Full Text, Original Order", "oracle": "Read-only annotated documentation (diagnosis)",
+              "oracle-sentences": "Read-only annotated support sentence (diagnosis)", "bm25-top2": "Read BM25 first two passages",
+              "learned-top2": "Two articles selected by the read-only training set sorter", "learned-first": "The top two selected by the sorter are retained in full text",
+              "native": "BM25 Full Text, Enable Qwen Native Thinking"}
+    lines = [START, "", "### Question-Answer Error Diagnosis and Evidence Ranking Comparison", "",
+             f"In the 500 training questions, the greedy base answered {train['greedy_errors']} incorrectly. "
+             f"Among {train['evidence_seen']} roads, the support document and answer visibility check have been satisfied. "
+             f"After merging six sampling ledgers, {train['sampled_valid_positive']} question has generated positive examples that meet the original conditions. "
+             f"When reading the annotated support documents only, the base model answered correctly {oracle_train['correct']} questions in these mistakes, "
+             f"Among {oracle_train['correct_without_a_prior_sampled_positive']} there have been no previously collected valid positive examples.", "",
+             "The public HotpotQA labels are only used for evidence diagnosis and training the document ranker on the training questions. "
+             f"On 70 question-answering development tasks, there are {evidence['bm25']['2']} questions where BM25 retrieves the top two documents that both hit two supporting documents. "
+             f"The retriever selected two documents that both hit {evidence['learned']['2']} questions. "
+             "The number of all correct answers follows the original EM rules and completes the observed answers. The native thinking group is increased to 1024 generated tokens. "
+             "Development set for exploration, numbers only describe the performance of this batch of questions.", "",
+             "There are also examples in the development trajectory where the same entity is counted incorrectly due to different writing styles, for example `Marks & Spencer` for `Marks and Spencer plc`, "
+             "As well as `Yoruba people` for `The Yoruba`. These questions are still scored based on the frozen reference answers.", "",
+             "| Reading Method | Correct Answers | Corrections / Losses | Net Change 95% Interval (Percentage Points) |", "|---|---:|---:|---:|"]
     for mode, label in labels.items():
         row = result["development"][mode]
         pair = row.get("paired", {"improved": 0, "regressed": 0})
         lo, hi = row.get("ci95", [0, 0])
         lines.append(f"| {label} | {row['correct']}/{row['n']} | {pair['improved']} / {pair['regressed']} | "
                      f"[{100 * lo:+.2f}, {100 * hi:+.2f}] |")
-    lines.extend(["", "[候选覆盖率与逐题变化](../outputs/step_dpo/evidence_diagnosis/comparison.json)", "", END])
+    lines.extend(["", "[Candidate Coverage and Per-Question Variation](../outputs/step_dpo/evidence_diagnosis/comparison.json)", "", END])
     write_report_section(START, END, lines)
 
 

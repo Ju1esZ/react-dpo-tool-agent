@@ -36,11 +36,11 @@ def run_name(beta, seed):
 
 def display_name(name):
     if name == "base":
-        return "Qwen3-8B 基座"
+        return "Qwen3-8B Base Model"
     if name == "trajectory":
         return "Trajectory DPO β=0.3"
     beta, seed = name.removeprefix("step-b").split("-s")
-    return f"Step-DPO β={beta}，种子 {seed}"
+    return f"Step-DPO β={beta}, seed {seed}"
 
 
 def input_path(mode, name, split):
@@ -198,9 +198,9 @@ def render_modes(results):
     lines = []
     for mode, records in results.items():
         lines += [
-            "", "### 原改进流程，第一跳检索后直接作答" if mode == "direct"
-                else "### 完整文档流程，增加模型决策的第二跳检索", "",
-            "| 模型 | Holdout | Confirmation | 共计成功 | EM | F1 | HotpotQA EM | 算术 EM | 平均步数 | 平均工具数 | 新增 / 丢失 | 净增益与 95% 区间 |",
+            "", "### Original Improvement Process, Answer Directly After First Jump Retrieval" if mode == "direct"
+                else "### Full Document Flow, Adding a Second Retrieval for Model Decision Making", "",
+            "| Model | Holdout | Confirmation | Total Success | EM | F1 | HotpotQA EM | Arithmetic EM | Average Steps | Average Tools | Added / Lost | Net Gain Compared to 95% Interval |",
             "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
         ]
         for name, row in records.items():
@@ -217,7 +217,7 @@ def render_modes(results):
                 f"{paired['improved']} / {paired['regressed']}" if name != "base" else "—", ci,
             ]
             lines.append("| " + " | ".join(fields) + " |")
-        lines += ["", "| 模型 | 答错或未答 | JSON 无效 | 工具幻觉 | 参数错误 | 工具运行失败 | 循环调用 | 超出步数 |",
+        lines += ["", "| Model | Wrong or Unanswered | JSON Invalid | Tool Hallucination | Parameter Error | Tool Execution Failed | Loop Call | Exceed Step Limit |",
                   "|---|---:|---:|---:|---:|---:|---:|---:|"]
         for name, row in records.items():
             fields = [display_name(name), f"{row['outcomes']['wrong_or_missing_answer'] / row['n']:.2%}",
@@ -231,22 +231,22 @@ def show_step(step):
     if action == "retriever" and step["observation"] and step["observation"]["ok"]:
         documents = "、".join(doc["title"] for doc in step["observation"]["result"][:4])
         query = step["tool_args"]["query"]
-        return f'检索「{query}」，排名前四为 {documents}'
+        return f'Retrieve 「{query}」, top four are {documents}'
     content = step["raw_output"].replace("\n", " ").replace(chr(96), "'")
     return f"「{content}」"
 
 
 def render_cases(cases):
-    lines = ["", "### 原基座答错与 Step-DPO 答对的案例", "",
-             "两例根据可核对的支持文档选取，分别涉及答案粒度与跨文档证据漏读。", ""]
+    lines = ["", "### Case of Original Base Answering Wrong and Step-DPO Answering Correctly", "",
+             "Two examples were selected based on verifiable supporting documents, each involving answer granularity and cross-document evidence omission.", ""]
     for case in cases:
         original = case["traces"]["base"]
         lines.extend([
             f"#### {case['id']}（{case['split']}，{case['mode']}）", "",
-            original["question"], "", f"参考答案为 **{original['gold_answer']}**。", "",
+            original["question"], "", f"The reference answer is **{original['gold_answer']}**.", "",
         ])
         for label, trace in case["traces"].items():
-            lines.append(f"- **{label}**　终答「{trace['final_answer']}」，EM {trace['em']:.0f}。"
+            lines.append(f"- **{label}** Final answer 「{trace['final_answer']}」, EM {trace['em']:.0f}."
                          + " → ".join(show_step(step) for step in trace["steps"]) + "。")
         lines.append("")
     return lines
@@ -256,28 +256,28 @@ def render_report(stats, selected, cases, results, diagnostics):
     official = results["direct"]
     selected_runs = [official[run_name(selected["beta"], seed)] for seed in SEEDS]
     if all(row["gain_uncertainty_95"][0] > 0 for row in selected_runs):
-        statement = "原改进流程下，开发集选定配置的两种子都提高了盲测成功率，且各自配对区间下界都大于零。"
+        statement = "Under the original improved process, both subsets of the development set selected with the configured settings improved the blind test success rate, and the lower bounds of their respective pairing intervals are all greater than zero."
     elif all(row["paired"]["net"] > 0 for row in selected_runs):
-        statement = "原改进流程下，两种子都观察到点估计增益，但至少一个配对区间包含零。现有证据仍不足以确认稳定增益。"
+        statement = "Under the current improved process, both subgroups observed point estimate gains, but at least one paired interval includes zero. The existing evidence is still insufficient to confirm stable gains."
     else:
-        statement = "原改进流程下，开发集选定配置的两个种子未同时取得正的盲测增益。现有证据仍不足以确认稳定增益。"
+        statement = "Under the current improved process, the two selected seeds on the development set did not simultaneously achieve positive blind test gains. Existing evidence is still insufficient to confirm stable gains."
     lines = [
-        START, "", "## Step-level DPO 实验结果", "",
+        START, "", "## Step-level DPO results", "",
         statement, "",
-        f"额外训练集含 {stats['sampled_questions']} 道 HotpotQA 题。"
-        f"筛得 {stats['pairs']} 对样本，覆盖 {stats['unique_questions']} 道独立题。",
-        f"终答提取占 {stats['by_decision_type']['finish']} 对（"
+        f"The additional training set contains {stats['sampled_questions']} HotpotQA questions. "
+        f"Filtered {stats['pairs']} samples, covering {stats['unique_questions']} independent questions.",
+        f"Final answer extraction occupies {stats['by_decision_type']['finish']} pair ("
         f"{stats['by_decision_type']['finish'] / stats['pairs']:.1%}），"
-        f"第二跳检索占 {stats['by_decision_type']['second_hop']} 对（"
+        f"Second-hop retrieval occupies {stats['by_decision_type']['second_hop']} pair(s) ("
         f"{stats['by_decision_type']['second_hop'] / stats['pairs']:.1%}）。"
-        "协议类混合样本为 0，全部入选负例均为终答判错。",
-        f"入选样本中有 {stats['greedy_wrong_questions_covered']} 道独立题的初始贪心终答判错。"
-        f"{stats['partial_overlap_wrong_finishes']} 对终答负例与参考答案存在词重叠，"
-        f"{stats['second_hop_pairs_ranking_support_earlier']} 对第二跳的正例把支持文档排得更靠前。",
-        f"开发集预先选择 β={selected['beta']:g}，两个种子都进入下面的盲测。",
-        "链路成功同时要求 EM 正确和至少一次工具调用成功。错误表分母为每组 400 题，同一题可有多个错误。"
-        "配对 Bootstrap 按测试批次及题型分层，不拆开同一道题的两个模型结果，重采样 10,000 次。区间和净增益单位为百分点。",
-        "", "| 开发集配置 | 成功 | F1 |", "|---|---:|---:|",
+        "Protocol-mixed samples are 0, and all selected negative examples are final answer errors.",
+        f"There were {stats['greedy_wrong_questions_covered']} initial greedy final answer errors in the selected samples for independent questions. "
+        f"{stats['partial_overlap_wrong_finishes']} The negative example for the final answer overlaps with the reference answer in terms of words, "
+        f"{stats['second_hop_pairs_ranking_support_earlier']} The supporting documents are ranked higher for the second hop's positive examples.",
+        f"The development set pre-selects β={selected['beta']:g}, and both seeds enter the following blind test.",
+        "Chain success requires both EM correctness and at least one successful tool call. The denominator of the error table is per group 400 question, and the same question can have multiple errors. "
+        "Pairwise Bootstrap stratified by test batch and question type, without splitting the two model results for the same question, resampling 10,000 times. The interval and net gain are in percentage points.",
+        "", "| Development Set Configuration | Success | F1 |", "|---|---:|---:|",
     ]
     for name, row in selected["dev"].items():
         lines.append(f"| {display_name(name)} | {row['pipeline_success_count']}/{row['n']} | {row['overall_f1']:.2%} |")
@@ -285,18 +285,18 @@ def render_report(stats, selected, cases, results, diagnostics):
     rejected = [value["last_20"]["rejected_logp_shift_vs_ref"] for value in diagnostics.values()]
     lines.extend([
         "",
-        f"最后 20 个优化步中，四组训练的正例动作平均对数概率相对参考模型变化 "
-        f"{min(chosen):+.2f} 至 {max(chosen):+.2f}，负例变化 {min(rejected):+.2f} 至 {max(rejected):+.2f}。"
-        "偏好间隔的扩大主要来自负例概率降低。这些数字来自训练批次。",
+        f"In the last 20 optimization steps, the average log probability change of the four groups of training positive action pairs relative to the reference model "
+        f"{min(chosen):+.2f} to {max(chosen):+.2f}, negative examples change {min(rejected):+.2f} to {max(rejected):+.2f}. "
+        "The expansion of preference gaps mainly comes from the reduction in negative example probabilities. These numbers come from the training batches.",
     ])
     lines.extend(render_modes(results))
     lines.extend(render_cases(cases))
     notes = "../outputs/step_dpo"
-    lines += [f"[偏好样本]({notes}/{initial_preferences().name}) · [采样统计]({notes}/preference_stats.json) · "
-              f"[完整逐题统计及置信区间]({notes}/comparison.json) · "
-              f"[案例完整轨迹]({notes}/improved_cases.json) · "
-              f"[偏好数据审计]({notes}/preference_audit.json) · "
-              f"[开发集选择和权重哈希]({notes}/selection.json)", "", END]
+    lines += [f"[Preference Samples]({notes}/{initial_preferences().name}) · [Sampling Statistics]({notes}/preference_stats.json) · "
+              f"[Complete Question-by-Question Statistics and Confidence Intervals]({notes}/comparison.json) · "
+              f"[Case Full Trajectory]({notes}/improved_cases.json) · "
+              f"[Preference Data Audit]({notes}/preference_audit.json) · "
+              f"[Development Set Selection and Weight Hashing]({notes}/selection.json)", "", END]
     write_report_section(START, END, lines)
 
 

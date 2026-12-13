@@ -74,10 +74,10 @@ def main():
             "reference": args.baseline_label, "records": records}
     args.output.with_suffix(".json").write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n")
     lines = [
-        "# 补充评测", "",
-        f"{len(tasks)} 道题，达到 {args.target:.0%} 需要至少 {target_n} 题链路成功。",
-        "链路成功要求答案正确且至少一次工具调用成功。配对区间按题型分层重采样 10,000 次。",
-        "", "| 配置 | 链路成功 | HotpotQA | 算术 | 总体 F1 | 新增 / 丢失 | 增益 95% 区间 |",
+        "# Follow-up evaluation", "",
+        f"{len(tasks)} questions. The {args.target:.0%} target requires at least {target_n} successful chains.",
+        "Chain success requires a correct answer and at least one successful tool call. Paired intervals use 10,000 bootstrap resamples stratified by question type.",
+        "", "| Configuration | Chain success | HotpotQA | Arithmetic | Overall F1 | Gained / lost | 95% interval for gain |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for label, rec in records.items():
@@ -87,10 +87,10 @@ def main():
         values = [label, f"{rec['pipeline_success_count']}/{rec['n']} ({rec['pipeline_success_rate']:.1%})",
                   f"{qa['pipeline_success_count']}/{qa['n']}", f"{num['pipeline_success_count']}/{num['n']}",
                   f"{rec['overall_f1']:.2%}", f"{paired['improved']} / {paired['regressed']}" if paired else "—",
-                  f"{interval[0] * 100:+.1f} 至 {interval[1] * 100:+.1f} 个百分点" if interval else "—"]
+                  f"{interval[0] * 100:+.1f} to {interval[1] * 100:+.1f} percentage points" if interval else "—"]
         lines.append("| " + " | ".join(values) + " |")
     if any(rec["settings_changes"] for rec in records.values()):
-        lines.extend(["", "各配置的提示词及检索参数变动见配套 JSON。"])
+        lines.extend(["", "See the companion JSON for prompt and retrieval settings by configuration."])
     args.output.with_suffix(".md").write_text("\n".join(lines) + "\n")
     print(args.output.with_suffix(".md"), flush=True)
 

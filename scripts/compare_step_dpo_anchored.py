@@ -167,35 +167,35 @@ def main():
               "reasoning_pilot": pilot}
     (OUT / "comparison.json").write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n")
 
-    lines = ["", START, "", "### 长短偏好平衡与正例概率保护", "",
-             "原终答训练对中，正例更短 186 对、等长 114 对、更长 56 对。复测使用原 400 个偏好对，"
-             "将较短组与较长组的总权重各设为 121，等长组为 114。同组中，基座原先答错的题权重翻倍后再归一化。"
-             "第二跳每对权重为 1。", "",
-             f"原对中 {diagnosis['shared_thought']}/{diagnosis['pairs']} 对共享同一 thought。"
-             f"冻结参考模型已经给 {diagnosis['reference_prefers_chosen']} 对的正例更高的动作概率。"
-             f"只看复现基座实际错误终答的 {diagnosis['reject_matches_greedy_finish']} 对时，"
-             f"参考模型仅在 {diagnosis['reference_prefers_chosen_on_greedy_rejects']} 对中更偏好正例。", "",
-             "两组保留 0.1 的正例 NLL，并在正例概率低于冻结参考模型时加入系数 0.15 的单边惩罚。"
-             "一组对完整动作计分，另一组只对 JSON 的答案或查询值及结束引号计分。后者仍保留完整上下文。", "",
-             f"开发集选定配置为 `{choice}`。新确认集与已用数据按 ID 和规范化题文互斥。"
-             "预设确认标准要求获选配置两个种子的配对区间下界均大于零。"
-             + ("本次达到该标准。" if confirmed else "本次未达到该标准。"), "",
-             "| 配置 | 开发集成功 | 末 20 步正例对数概率差 | 末 20 步负例对数概率差 | 新确认集 QA 平均答案词数 |",
+    lines = ["", START, "", "### Balanced Long-Short Preferences and Positive Example Probability Protection", "",
+             "In the original final answer training, positive examples are shorter 186 pairs, equal length 114 pairs, and longer 56 pairs. The re-evaluation uses the original 400 preference pairs. "
+             "Set the total weight of the shorter group and the longer group each to 121, and the equal-length group to 114. Within the same group, the weight of the questions originally answered incorrectly by the base model is doubled and then normalized. "
+             "Each pair has a weight of 1.", "",
+             f"The original pair {diagnosis['shared_thought']}/{diagnosis['pairs']} share the same thought. "
+             f"The frozen reference model already assigns higher action probabilities to the positive examples in {diagnosis['reference_prefers_chosen']} pair. "
+             f"When only looking at the {diagnosis['reject_matches_greedy_finish']} pairs where the base model's actual errors lead to the final answer, "
+             f"The reference model prefers the positive example more in {diagnosis['reference_prefers_chosen_on_greedy_rejects']} pairs.", "",
+             "Two groups retain 0.1 positive example NLL and add a one-sided penalty of 0.15 when the positive probability is below the frozen reference model. "
+             "A group scores for complete actions, while another group scores only the answer or query value and closing quotation mark in JSON. The latter still retains the full context.", "",
+             f"The development set is selected with configuration `{choice}`. The newly confirmed set is mutually exclusive with the used data by ID and normalized question-text. "
+             "The preset confirmation criteria require that the selected configuration has both seed pair lower bounds greater than zero."
+             + ("This meets the standard." if confirmed else "This did not meet the standard."), "",
+             "| Configuration | Development Set Success | Final 20 Step Positive Log Probability Difference | Final 20 Step Negative Log Probability Difference | New Confirmation Set QA Average Answer Word Count |",
              "|---|---:|---:|---:|---:|"]
     for label, stat in train.items():
         lines.append(f"| {label} | {selection['metrics'][label]['pipeline_success_count']}/100 | "
                      f"{stat['chosen_logp_shift_last_20']:+.3f} | {stat['rejected_logp_shift_last_20']:+.3f} | "
                      f"{records[label]['qa_answer_words']:.2f} |")
-    lines.extend(["", f"新确认集基座回答平均 {records['base']['qa_answer_words']:.2f} 词。"
-                  "对数概率差相对各组对应的冻结参考计算，完整动作与字段计分的范围不同。", "",
-             "| 新确认集配置 | 成功 | EM | F1 | 平均步数 | 新增 / 丢失 | 配对 95% 区间（百分点） |",
+    lines.extend(["", f"New confirmation set base answer average {records['base']['qa_answer_words']:.2f} words. "
+                  "The log probability difference varies relative to the frozen reference for each group, with the full action and field scoring having different ranges.", "",
+             "| New Validation Set Configuration | Success | EM | F1 | Average Steps | Added / Lost | Pair 95% Interval (Percentage Points) |",
              "|---|---:|---:|---:|---:|---:|---:|"])
     for label, rec in records.items():
         pairs, (lo, hi) = rec["paired"], rec["ci95"]
         lines.append(f"| {label} | {rec['pipeline_success_count']}/400 | {rec['overall_em']:.2%} | "
                      f"{rec['overall_f1']:.2%} | {rec['avg_steps']:.2f} | {pairs['improved']} / {pairs['regressed']} | "
                      f"[{100 * lo:+.2f}, {100 * hi:+.2f}] |")
-    lines.extend(["", "| 原 400 题探索性复测 | 成功 | F1 | 新增 / 丢失 | 配对 95% 区间（百分点） |",
+    lines.extend(["", "| Original 400 Exploratory Re-test | Success | F1 | New / Lost | Paired 95% Interval (Percentage Points) |",
                   "|---|---:|---:|---:|---:|"])
     for label, rec in original.items():
         pairs = rec["paired"]
@@ -203,17 +203,17 @@ def main():
         lines.append(f"| {label} | {rec['pipeline_success_count']}/400 | {rec['overall_f1']:.2%} | "
                      f"{pairs['improved']} / {pairs['regressed']} | [{100 * lo:+.2f}, {100 * hi:+.2f}] |")
     if pilot:
-        lines.extend(["", f"另在 {pilot['attempted']} 道基座原本答错的训练题上，从相同观察前缀的 thought 早段分支。"
-                      f"通过回放审计的偏好有 {pilot['different_thought_pairs']} 对，覆盖 "
-                      f"{pilot['different_thought_coverage']} 题。相对原 400 对新增 "
-                      f"{len(pilot['new_beyond_training_set'])} 道基座答错的题。"
-                      f"预设覆盖门槛为 {pilot['coverage_gate']} 题。"
-                      + ("试采通过门槛。" if pilot["passed"] else "试采低于门槛，本节四组仍训练原 400 对。"),
-                      "[分支试采审计](../outputs/step_dpo/anchored/reasoning_pilot/decision.json)"])
-    lines.extend(["", "原 400 题在前几轮已开盲，因此本节的原题分数用于探索性对照。结果 JSON 包含"
-                  "所有开发分数、错误占比、训练末段正负例概率变化和逐题变动。", "",
-                  "[划分与训练协议](../outputs/step_dpo/anchored/protocol.json) · "
-                  "[详细结果](../outputs/step_dpo/anchored/comparison.json)", "",
+        lines.extend(["", f"Another branch from the early part of the thought with the same observation prefix is taken on the training questions originally answered incorrectly by the base model in {pilot['attempted']}. "
+                      f"Preference pairs from replay audit are {pilot['different_thought_pairs']}, covering "
+                      f"{pilot['different_thought_coverage']} Title. Relative to the original 400 for new additions "
+                      f"{len(pilot['new_beyond_training_set'])} Questions where the base model answered incorrectly. "
+                      f"Predefined coverage threshold is {pilot['coverage_gate']} questions."
+                      + ("Pass the threshold." if pilot["passed"] else "The sampling is below the threshold, and the four groups are still training the original 400 pair."),
+                      "[Branch Trial Audit](../outputs/step_dpo/anchored/reasoning_pilot/decision.json)"])
+    lines.extend(["", "The original 400 question was unblinded in previous rounds, so the original question score in this section is used for exploratory comparison. The results JSON contains "
+                  "All development scores, error proportions, probability changes of positive and negative examples at the end of training, and per-question variations.", "",
+                  "[Splitting and Training Protocol](../outputs/step_dpo/anchored/protocol.json) · "
+                  "[Detailed Results](../outputs/step_dpo/anchored/comparison.json)", "",
                   END, ""])
     write_report_section(START, END, lines)
     print(OUT / "comparison.json", flush=True)

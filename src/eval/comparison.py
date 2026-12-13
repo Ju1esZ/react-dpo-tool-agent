@@ -70,13 +70,13 @@ def percent(value: float) -> str:
 
 def markdown(comparison: dict, folder: Path) -> str:
     lines = [
-        "# 冻结测试集评测",
+        "# Frozen Test Set Evaluation",
         "",
-        f"测试集共 {comparison['test_n']} 题。四组使用相同的题目顺序、检索上下文、种子、最多五轮和贪心解码。",
-        "链路成功要求答案正确且至少一次工具执行成功。EM/F1 使用整个测试集，算术题按绝对误差不超过 1e-4 判分。",
-        "三个错误比例以各模型的全部生成轮次为分母。平均调用统计模型尝试调用两个注册工具的轮次，平均轮次包含 finish 和错误重试。",
+        f"The test set consists of {comparison['test_n']} questions. Four groups use the same question order, retrieval context, seed, maximum of five rounds, and greedy decoding.",
+        "Chain success requires the answer to be correct and at least one tool execution to be successful. EM and F1 cover the entire test set. Arithmetic answers are correct within an absolute error of 1e-4.",
+        "The error rates use all generated turns for each model. Average tool calls count attempts to use either registered tool. Average turns include finish and error-retry turns.",
         "",
-        "| 模型 | 链路成功 | 总体 EM | 总体 F1 | 幻觉 / 轮 | 循环 / 轮 | 参数错 / 轮 | 平均轮次 | 平均工具调用 |",
+        "| Model | Chain Success | Overall EM | Overall F1 | Hallucination / Round | Loop / Round | Parameter Error / Round | Average Rounds | Average Tool Calls |",
         "|---|---:|---:|---:|---:|---:|---:|---:|---:|",
     ]
     for label, metrics in comparison["models"].items():
@@ -88,8 +88,8 @@ def markdown(comparison: dict, folder: Path) -> str:
         ]
         lines.append("| " + " | ".join(values) + " |")
     lines.extend([
-        "", "## 分题型结果", "",
-        "| 模型 | HotpotQA EM | HotpotQA F1 | 算术准确率 | 相对基线新增成功 | 相对基线丢失成功 |",
+        "", "## Results by Question Type", "",
+        "| Model | HotpotQA EM | HotpotQA F1 | Arithmetic Accuracy | Gains over baseline | Losses from baseline |",
         "|---|---:|---:|---:|---:|---:|",
     ])
     for label, metrics in comparison["models"].items():
@@ -99,13 +99,13 @@ def markdown(comparison: dict, folder: Path) -> str:
                   str(paired["improved"]) if paired is not None else "—",
                   str(paired["regressed"]) if paired is not None else "—"]
         lines.append("| " + " | ".join(fields) + " |")
-    lines.extend(["", "## 失败与恢复计数", "",
-                  "| 模型 | 答错或未答 | 答错或未答且无协议错误 | 答对但未执行工具 | 有错误但成功恢复 |",
+    lines.extend(["", "## Failure and recovery counts", "",
+                  "| Model | Wrong or Unanswered | Wrong or Unanswered and No Protocol Error | Correct but No Tool Execution | Error but Successfully Recovered |",
                   "|---|---:|---:|---:|---:|"])
     for label, metrics in comparison["models"].items():
         lines.append("| " + " | ".join([label, *map(str, metrics["outcomes"].values())]) + " |")
-    lines.extend(["", "每组的完整轨迹包含原始输出、工具观察和逐步 PRM 分。", ""])
+    lines.extend(["", "Full trajectories for each configuration include raw outputs, tool observations, and step-level PRM scores.", ""])
     links = [f"[{label}]({os.path.relpath(metrics['rollouts_file'], folder)})"
              for label, metrics in comparison["models"].items()]
-    lines.append(" · ".join([*links, "[指标和错误计数](comparison.json)", "[失败与恢复案例](failure_cases.jsonl)"]))
+    lines.append(" · ".join([*links, "[Metrics and Error Count](comparison.json)", "[Failures and Recovery Cases](failure_cases.jsonl)"]))
     return "\n".join(lines) + "\n"
